@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T17:32-05:00",
+ "generated": "2026-11-28T10:02-05:00",
  "last_session": "2026-11-27",
  "items": [
   {
@@ -720,7 +720,7 @@
    },
    "interpretation": "Daily reads bearish, but monthly reads bullish; weekly reads bullish. Price is inside the confirmed weekly range ($164.55\u2013$212.94). Nearest confirmed weekly resistance $188.20 is 9.3% above.",
    "rs": {
-    "pct": 61,
+    "pct": 60,
     "ret6m": 0.09984668455346868,
     "universe": 499,
     "member": true
