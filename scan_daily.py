@@ -1345,6 +1345,12 @@ def falling3(v):
     return len(v) >= 4 and v[-1] < v[-2] < v[-3] < v[-4]
 
 
+def sessions_only(rows, days):
+    """Pure. Bars dated on a stock-market session only. Yahoo prints a VIX bar on market holidays
+    (2026-11-26, Thanksgiving, 26.80); that reading is not a close and must not count as a lower day."""
+    return [x for x in rows if x[0] in days]
+
+
 def gap_numbers(bb):
     """Phase-3 -> Phase-4 progress: (pct, qqq share, vix share, checks ok list). Pure."""
     off, vmax, v3 = bb["qqq_off"], bb.get("vix_max") or 15, bb.get("vix3") or []   # vix3 = the last 4 closes (3 lower days need 4)
@@ -1509,7 +1515,7 @@ def bubble(d):
     off = (qc[-1] / hi - 1) * 100
     v = bars("^VIX", "6mo"); vc = [x[1] for x in v]
     # The Phase 4 gate reads finished closes only; the display numbers (qqq, off, vix) stay live.
-    vcc = [x[1] for x in closes_only(v)]; qcc = [x[1] for x in closes_only(q)]
+    vcc = [x[1] for x in sessions_only(closes_only(v), {x[0] for x in q})]; qcc = [x[1] for x in closes_only(q)]
     vix_buy = max(vcc[-11:]) >= 25 and falling3(vcc)
     phase = 1 + bool(st_.get("cpi")) + bool(st_.get("ipo"))
     past = {k: x for k, x in (st_.get("gap_hist") or {}).items() if k < d["date"]}   # today's saved reading may be a live one
