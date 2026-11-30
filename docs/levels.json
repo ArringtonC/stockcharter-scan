@@ -258,5 +258,28 @@
    "price": 416.76,
    "at": "2026-10-16 11:10"
   }
+ },
+ {
+  "symbol": "SPY",
+  "pattern": "wave count kill lines: a close over 750.36 ends path 1 (down); a close under 686.75 ends path 2 (up). a drawing, not a signal",
+  "tf": "1W",
+  "logged": "2026-11-30",
+  "up": 750.36,
+  "down": 686.75,
+  "target_up": 781.62,
+  "target_down": 660.9,
+  "close": true,
+  "note": "Arrington 2026-11-30: 'set discord alerts for those'. Up = wave 1 low, target = the Oct 6 top. Down = wave 3 low, target = 1.272 x the whole drop. Chart: StockCharter thesis/waves/wavepath.py"
+ },
+ {
+  "symbol": "SPY",
+  "pattern": "wave zone edges: 741.70 = 61.8% of wave 3 (top of the wave 4 zone); 694.00 = wave 5 level and channel bottom. a drawing, not a signal",
+  "tf": "1W",
+  "logged": "2026-11-30",
+  "up": 741.7,
+  "down": 694.0,
+  "target_up": 750.36,
+  "target_down": 686.75,
+  "note": "Arrington 2026-11-30: 'set discord alerts for those'. Fires during the day, once."
  }
 ]
