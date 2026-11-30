@@ -92,6 +92,7 @@ h2{font:600 var(--t-h2) var(--mono);margin:0}
     <div class="chartwrap"><div class="chart" id="chart"></div><div class="tip" id="tip"></div></div>
     <div class="react" id="fbox"></div>
     <div class="react" id="react"></div>
+    <div id="paths"></div>
   </div>
   <div class="panel"><div class="chhd"><h2>📰 Events</h2><span class="sub" id="ncount"></span></div><div class="feed" id="feed"></div>
     <div class="defs" id="defs"></div></div>
@@ -178,6 +179,7 @@ function events(s){
 }
 function draw(){
   document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.s===cur));
+  {const ps=cur==='S&P 500'?'SPY':cur; $('#paths').innerHTML=`<p class="sub" style="margin:14px 0 6px">Two-path drawing. A drawing, not a signal. The date is in the picture; it is redrawn by hand, not each day.</p><img src="paths/${encodeURIComponent(ps)}.png" alt="${ps} two-path drawing" style="width:100%;display:block" onerror="this.parentNode.innerHTML=''">`;}
   document.querySelectorAll('#ranges button').forEach(b=>b.classList.toggle('on',+b.dataset.r===range));
   document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   const s=d.charts[cur==='S&P 500'?'^GSPC':cur]; if(!s){$('#chart').innerHTML='<p class="sub">No bars for this name.</p>';return;}
