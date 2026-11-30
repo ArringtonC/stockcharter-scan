@@ -1924,14 +1924,15 @@
  },
  {
   "date": "2026-11-30",
-  "vix": 23.31999969482422,
+  "vix": 22.31999969482422,
   "regime": "ELEVATED",
   "vix_fires": true,
   "F": [],
   "D": [
    "MRNA",
-   "PANW",
+   "PYPL",
    "U",
+   "PANW",
    "OKTA"
   ],
   "C": [
