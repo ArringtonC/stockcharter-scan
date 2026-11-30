@@ -281,5 +281,65 @@
   "target_up": 750.36,
   "target_down": 686.75,
   "note": "Arrington 2026-11-30: 'set discord alerts for those'. Fires during the day, once."
+ },
+ {
+  "symbol": "QQQ",
+  "pattern": "two-path kill lines: a close over 666.06 wins back 38.2% of the drop (657.53 is a soft earlier line); a close under 606.23 ends path 2 (up). a drawing, not a signal",
+  "tf": "1W",
+  "logged": "2026-11-30",
+  "up": 666.06,
+  "down": 606.23,
+  "target_up": 684.54,
+  "target_down": 582.62,
+  "close": true,
+  "note": "Arrington 2026-11-30: 'alerts for all and right to the discord'. Chart: StockCharter thesis/waves/wavepath_any.py. Targets = the next line on the drawing."
+ },
+ {
+  "symbol": "SG",
+  "pattern": "two-path kill lines: a close over the 13.89 top ends path 1 (down); a close under 11.18 ends path 2 (up). a drawing, not a signal",
+  "tf": "1W",
+  "logged": "2026-11-30",
+  "up": 13.89,
+  "down": 11.18,
+  "target_up": 15.56,
+  "target_down": 10.44,
+  "close": true,
+  "note": "Arrington 2026-11-30: 'alerts for all and right to the discord'. Chart: StockCharter thesis/waves/wavepath_any.py. Targets = the next line on the drawing."
+ },
+ {
+  "symbol": "AMZN",
+  "pattern": "two-path kill lines: a close over the 275.34 lower high ends path 1 (down); a close under 229.36 ends path 2 (up). a drawing, not a signal",
+  "tf": "1W",
+  "logged": "2026-11-30",
+  "up": 275.34,
+  "down": 229.36,
+  "target_up": 287.2,
+  "target_down": 224.29,
+  "close": true,
+  "note": "Arrington 2026-11-30: 'alerts for all and right to the discord'. Chart: StockCharter thesis/waves/wavepath_any.py. Targets = the next line on the drawing."
+ },
+ {
+  "symbol": "GOOG",
+  "pattern": "two-path kill lines: a close over the 301.62 lower high ends path 1 (down); a close under 260.69 ends path 2 (up). a drawing, not a signal",
+  "tf": "1W",
+  "logged": "2026-11-30",
+  "up": 301.62,
+  "down": 260.69,
+  "target_up": 315.62,
+  "target_down": 242.67,
+  "close": true,
+  "note": "Arrington 2026-11-30: 'alerts for all and right to the discord'. Chart: StockCharter thesis/waves/wavepath_any.py. Targets = the next line on the drawing."
+ },
+ {
+  "symbol": "AAPL",
+  "pattern": "two-path kill lines: a close over the 360.83 top ends path 1 (down); a close under 340.56 ends path 2 (up). a drawing, not a signal",
+  "tf": "1W",
+  "logged": "2026-11-30",
+  "up": 360.83,
+  "down": 340.56,
+  "target_up": 373.36,
+  "target_down": 335.05,
+  "close": true,
+  "note": "Arrington 2026-11-30: 'alerts for all and right to the discord'. Chart: StockCharter thesis/waves/wavepath_any.py. Targets = the next line on the drawing."
  }
 ]
