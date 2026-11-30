@@ -1,129 +1,27 @@
 {
  "rule_version": "1.0",
- "updated": "2026-11-30T08:35-06:00",
+ "updated": "2026-11-30T10:03-06:00",
  "day": "2026-11-30",
  "market": {
-  "state": "MIXED",
-  "score": 0,
-  "confirmed": false,
-  "at": "2026-11-30T08:35-06:00",
-  "data_time": "2026-11-30T08:35-06:00",
+  "state": "CHOPPY",
+  "score": 2,
+  "confirmed": true,
+  "at": "2026-11-30T10:00-06:00",
+  "data_time": "2026-11-30T10:00-06:00",
   "parts": {
-   "es": 0,
+   "es": 1,
    "es_mid": 7342.5,
-   "nq": 0,
+   "nq": 1,
    "nq_mid": 26974.5,
-   "spy": 0,
-   "qqq": 0,
+   "spy": -1,
+   "qqq": 1,
    "breadth_vix": 0,
-   "spy_vwap_crosses": 0,
-   "qqq_vwap_crosses": 0,
+   "spy_vwap_crosses": 2,
+   "qqq_vwap_crosses": 3,
    "vix_rising": false
   }
  },
  "market_history": [
-  {
-   "at": "2026-11-27T13:45-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T13:50-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T13:55-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:00-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:05-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:10-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:15-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:20-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:25-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:30-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:35-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:40-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:45-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:50-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-27T14:55-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-11-30T08:15-06:00",
-   "state": "MIXED",
-   "score": -1,
-   "confirmed": false
-  },
-  {
-   "at": "2026-11-30T08:20-06:00",
-   "state": "MIXED",
-   "score": -1,
-   "confirmed": false
-  },
   {
    "at": "2026-11-30T08:25-06:00",
    "state": "MIXED",
@@ -141,6 +39,108 @@
    "state": "MIXED",
    "score": 0,
    "confirmed": false
+  },
+  {
+   "at": "2026-11-30T08:40-06:00",
+   "state": "MIXED",
+   "score": 2,
+   "confirmed": false
+  },
+  {
+   "at": "2026-11-30T08:45-06:00",
+   "state": "BULLISH",
+   "score": 4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T08:50-06:00",
+   "state": "BULLISH",
+   "score": 3,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T08:55-06:00",
+   "state": "CHOPPY",
+   "score": 4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:00-06:00",
+   "state": "CHOPPY",
+   "score": 0,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:05-06:00",
+   "state": "CHOPPY",
+   "score": -1,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:10-06:00",
+   "state": "CHOPPY",
+   "score": -4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:15-06:00",
+   "state": "CHOPPY",
+   "score": -4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:20-06:00",
+   "state": "CHOPPY",
+   "score": -4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:25-06:00",
+   "state": "CHOPPY",
+   "score": -4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:30-06:00",
+   "state": "CHOPPY",
+   "score": -2,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:35-06:00",
+   "state": "CHOPPY",
+   "score": -2,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:40-06:00",
+   "state": "CHOPPY",
+   "score": 0,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:45-06:00",
+   "state": "CHOPPY",
+   "score": -1,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:50-06:00",
+   "state": "CHOPPY",
+   "score": 2,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T09:55-06:00",
+   "state": "CHOPPY",
+   "score": 3,
+   "confirmed": true
+  },
+  {
+   "at": "2026-11-30T10:00-06:00",
+   "state": "CHOPPY",
+   "score": 2,
+   "confirmed": true
   }
  ],
  "pins": [],
@@ -1928,13 +1928,11 @@
     ]
    },
    "state": {
-    "state": "NO TRADE",
+    "state": "MISSED",
     "codes": [
-     "COST_FAIL",
-     "RISK_FAIL",
-     "SPREAD_FAIL"
+     "CHASE_EXCEEDED"
     ],
-    "at": "2026-11-30T08:35-06:00"
+    "at": "2026-11-30T08:36-06:00"
    }
   }
  ]
