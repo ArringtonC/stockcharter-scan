@@ -32,5 +32,22 @@
   "chase": 766.71,
   "asof": "8:30 AM CT",
   "valid": "9:30 AM CT"
+ },
+ {
+  "sym": "SPY",
+  "tf": "30-MIN",
+  "at": "2026-11-30 09:30",
+  "entry": 732.44,
+  "neck": 731.89,
+  "head": 686.75,
+  "stop": 695.47,
+  "target": 777.03,
+  "trail": 7.98,
+  "qty": 1,
+  "cap": 1000,
+  "risk": 36.97,
+  "chase": 741.68,
+  "asof": "8:30 AM CT",
+  "valid": "9:30 AM CT"
  }
 ]
