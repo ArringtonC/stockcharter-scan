@@ -1475,14 +1475,16 @@ def direction_row(sym, dd, dc):
 
 def _dir_row(s, dn, k, since):
     """Pure. One scan line: dot, ticker, side, days held, start date; NEW TREND on the first close of a new side."""
-    return f"{'🔴' if dn else '🟢'} <b>{s}</b> {'DOWN' if dn else 'UP'} · {k}d · since {since[5:]}" + (" · <b>NEW TREND</b>" if k == 1 else "")
+    try: when = datetime.date.fromisoformat(since).strftime("%b %-d")
+    except ValueError: when = since[5:]
+    return f"{'🔴' if dn else '🟢'} <b>{s}</b> {'DOWN' if dn else 'UP'} · {k} day{'s' * (k != 1)} · since {when}" + (" · <b>NEW TREND</b>" if k == 1 else "")
 
 
 def direction_index_lines(rows):
     """Pure. QQQ and SPY rows of the DIRECTION CHECK, apart from the stocks. A label, not a rule and not a forecast."""
     ix = sorted((r for r in rows if r[0] in ("QQQ", "SPY")), key=lambda r: r[0])
     if not ix: return []
-    L = ["<b>Direction check</b> (10-day average against the 30-day, finished closes)"] + [_dir_row(*r) for r in ix]
+    L = ["<b>Direction check</b> · 10-day average vs the 30-day"] + [_dir_row(*r) for r in ix]
     q = next((r for r in ix if r[0] == "QQQ"), None)
     if q: L.append(f"QQQ is {'DOWN' if q[1] else 'UP'}: {'puts' if q[1] else 'calls'} go WITH the trend, {'calls' if q[1] else 'puts'} go AGAINST it")
     return L
@@ -1493,10 +1495,10 @@ def direction_stock_lines(rows):
     st_ = sorted((r for r in rows if r[0] not in ("QQQ", "SPY")), key=lambda r: r[0])
     if not st_: return []
     up = sum(1 for r in st_ if not r[1])
-    return [f"Breadth: 🟢 {up} up · 🔴 {len(st_) - up} down (of {len(st_)} tracked)"] + [_dir_row(*r) for r in st_]
+    return [f"{up} of {len(st_)} stocks are UP · {len(st_) - up} are DOWN"] + [_dir_row(*r) for r in st_]
 
 
-DIRECTION_NOTE = "<i>A label, not a forecast.</i>"
+DIRECTION_NOTE = "<i>A label for your trades, not a forecast.</i>"
 
 
 def direction_lines(rows):
@@ -2053,13 +2055,13 @@ def writeup(d, m, pre=True):
     rows = d.get("direction") or []
     if rows: W += [""] + direction_index_lines(rows)
     if (d.get("trend") or {}).get("state"):   # a different rule from the direction check: daily AND 4-hour EMAs, held 3 days
-        W += ["", "<b>EMA trend flag</b> (separate rule)"] + trend_lines(d["trend"])[:1]
+        W += ["", "<b>Trend flag</b> · a separate, slower rule"] + trend_lines(d["trend"])[:1]
     if rows and direction_stock_lines(rows): W += ["", "<b>2 · STOCK DIRECTION</b>"] + direction_stock_lines(rows) + [DIRECTION_NOTE]
     bb = d.get("bubble")
     if bb and bb["phase"] > 1:
         ph = bb["phases"][bb["phase"] - 1]
         W += ["", "<b>3 · MARKET PHASES</b>", f"<b>AI BUBBLE PLAN · PHASE {bb['phase']}: {ph['name'].upper()}</b> (since {bb['since'][5:]})"] \
-             + [f"<i>Phase {bb['phase']} = {ph['when']}.</i>"] + [f"· {x}" for x in ph["do"]] + phase_gap(bb)
+             + [f"Why: {ph['when']}.", "What to do:"] + [f"· {x}" for x in ph["do"]] + [""] + phase_gap(bb)
     f = [x["sym"] for x in d.get("F", [])]
     W += ["", "<b>4 · TRADE SETUPS</b>", f"<b>Setup F:</b> {', '.join(f)}. Details in the trade report." if f else "<b>Setup F:</b> nothing fires."]
     if pre and nq is not None and abs(nq) >= 1:
@@ -2177,7 +2179,7 @@ def market_report(d):
     F_ = [f"· <b>{x['sym']}</b> {x['form']} {x['date'][5:]}: {x['what']} · <a href=\"{x['url']}\">filing</a>" for x in d.get("filings", [])]
     G_ = ([f"· <b>{s}</b> {g:+.1f}%" for s, g in m.get("gaps") or []] + ["<i>A gap does not tell which way the day goes.</i>"]) if pre and m.get("gaps") else []
     M += [f"<b>{head}</b>", ""] + writeup(d, m, pre) + (["", "<b>GAPS</b> (premarket vs yesterday's close, 1%+, watch list + Setup F)"] + G_ if G_ else []) \
-         + (["", "<b>COMPANY FILINGS</b> (your stocks + Setup F, last 3 days)"] + F_ if F_ else []) + ["", f"<i>not a signal · test history and background: <a href=\"{REFERENCE_URL}\">reference</a></i>"]
+         + (["", "<b>COMPANY FILINGS</b> (your stocks + Setup F, last 3 days)"] + F_ if F_ else []) + ["", f"<i>Not a signal. Test history: <a href=\"{REFERENCE_URL}\">reference page</a></i>"]
     if weekend:
         try: M += [""] + weekly_trend()
         except Exception as e: print(f"weekly trend failed: {str(e)[:60]}")
