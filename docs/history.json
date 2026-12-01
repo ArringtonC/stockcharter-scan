@@ -1941,5 +1941,25 @@
    "ZS"
   ],
   "S": []
+ },
+ {
+  "date": "2026-12-01",
+  "vix": 20.649999618530273,
+  "regime": "ELEVATED",
+  "vix_fires": true,
+  "F": [],
+  "D": [
+   "MRNA",
+   "SG",
+   "OKTA",
+   "PYPL",
+   "PANW",
+   "LLY",
+   "U"
+  ],
+  "C": [
+   "ZS"
+  ],
+  "S": []
  }
 ]
