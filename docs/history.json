@@ -1944,18 +1944,18 @@
  },
  {
   "date": "2026-12-01",
-  "vix": 20.649999618530273,
+  "vix": 21.100000381469727,
   "regime": "ELEVATED",
   "vix_fires": true,
   "F": [],
   "D": [
    "MRNA",
    "SG",
+   "COP",
    "OKTA",
    "PYPL",
    "PANW",
-   "LLY",
-   "U"
+   "LLY"
   ],
   "C": [
    "ZS"
