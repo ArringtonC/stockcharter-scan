@@ -292,7 +292,12 @@
   "target_up": 684.54,
   "target_down": 582.62,
   "close": true,
-  "note": "Arrington 2026-11-30: 'alerts for all and right to the discord'. Chart: StockCharter thesis/waves/wavepath_any.py. Targets = the next line on the drawing."
+  "note": "Arrington 2026-11-30: 'alerts for all and right to the discord'. Chart: StockCharter thesis/waves/wavepath_any.py. Targets = the next line on the drawing.",
+  "fired": {
+   "way": "up",
+   "price": 670.01,
+   "at": "2026-12-01 17:31"
+  }
  },
  {
   "symbol": "SG",

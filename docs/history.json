@@ -1949,12 +1949,11 @@
   "vix_fires": true,
   "F": [],
   "D": [
-   "META",
-   "MRNA",
    "PLTR",
+   "MRNA",
+   "TSLA",
    "PANW",
-   "PYPL",
-   "SG"
+   "PYPL"
   ],
   "C": [],
   "S": []
