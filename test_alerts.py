@@ -199,6 +199,12 @@ _up = [100 * 1.01 ** i for i in range(80)]; _dn = _up + [_up[-1] * .97 ** k for 
 assert S.direction_row("QQQ", _dd[:80], _up)[1] is False
 r = S.direction_row("QQQ", _dd, _dn); assert r[1] is True and 1 <= r[2] <= 11 and r[3] == _dd[-r[2]]
 t = "\n".join(S.direction_lines([r, ("SPY", False, 5, "2026-11-18"), ("NVDA", True, 29, "2026-10-16"), ("AAPL", False, 3, "2026-11-20")]))
-assert "QQQ</b> DOWN day" in t and "SPY</b> UP day 5, since 11-18" in t and "Stocks DOWN: NVDA 29d" in t and "Stocks UP: AAPL 3d" in t and "puts go WITH the trend, calls go AGAINST" in t
+assert "🔴 <b>QQQ</b> DOWN · " in t and "🟢 <b>SPY</b> UP · 5d · since 11-18" in t and "puts go WITH the trend, calls go AGAINST" in t
+assert "Breadth: 🟢 1 up · 🔴 1 down (of 2 tracked)" in t and "🔴 <b>NVDA</b> DOWN · 29d · since 10-16" in t and "🟢 <b>AAPL</b> UP · 3d · since 11-20" in t
+assert t.index("<b>AAPL</b>") < t.index("<b>NVDA</b>") and t.index("<b>SPY</b>") < t.index("Breadth") and "NEW TREND" not in t   # A to Z, indexes first
+assert "NEW TREND" in S._dir_row("TSLA", False, 1, "2026-11-30") and "NEW TREND" not in S._dir_row("TSLA", False, 2, "2026-11-27")
 assert S.direction_lines([]) == [] and "calls go WITH" in "\n".join(S.direction_lines([("QQQ", False, 4, "2026-01-05")]))
+assert S.direction_stock_lines([("QQQ", False, 4, "2026-01-05")]) == []
+_w = "\n".join(S.writeup(base(direction=[r, ("SPY", False, 5, "2026-11-18"), ("NVDA", True, 29, "2026-10-16")], trend=dict(state="down", since="2026-11-05")), {}, True))
+assert _w.index("1 · MARKET DIRECTION") < _w.index("EMA trend flag") < _w.index("2 · STOCK DIRECTION") < _w.index("4 · TRADE SETUPS") and "QQQ TREND: DOWN" in _w
 print("direction ok")

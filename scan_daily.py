@@ -1462,6 +1462,7 @@ def weekly_trend(syms=("QQQ", "SPY")):
            ["<i>Where the trend is, not a forecast. The weekly cross is late: in Nov 2026 it came at the low. The daily cross is earlier and wrong more often.</i>"]
 
 
+REFERENCE_URL = "https://arringtonc.github.io/stockcharter-scan/reference.html"   # built by reference.py
 DIRECTION_SYMS = "QQQ SPY NVDA GOOGL AMZN META MSFT AAPL TSLA".split()   # the two indexes + the names the owner trades options on
 
 
@@ -1472,19 +1473,37 @@ def direction_row(sym, dd, dc):
     return sym, down, k, dd[-k]
 
 
+def _dir_row(s, dn, k, since):
+    """Pure. One scan line: dot, ticker, side, days held, start date; NEW TREND on the first close of a new side."""
+    return f"{'🔴' if dn else '🟢'} <b>{s}</b> {'DOWN' if dn else 'UP'} · {k}d · since {since[5:]}" + (" · <b>NEW TREND</b>" if k == 1 else "")
+
+
+def direction_index_lines(rows):
+    """Pure. QQQ and SPY rows of the DIRECTION CHECK, apart from the stocks. A label, not a rule and not a forecast."""
+    ix = sorted((r for r in rows if r[0] in ("QQQ", "SPY")), key=lambda r: r[0])
+    if not ix: return []
+    L = ["<b>Direction check</b> (10-day average against the 30-day, finished closes)"] + [_dir_row(*r) for r in ix]
+    q = next((r for r in ix if r[0] == "QQQ"), None)
+    if q: L.append(f"QQQ is {'DOWN' if q[1] else 'UP'}: {'puts' if q[1] else 'calls'} go WITH the trend, {'calls' if q[1] else 'puts'} go AGAINST it")
+    return L
+
+
+def direction_stock_lines(rows):
+    """Pure. One row per stock, A to Z, with the breadth count on top."""
+    st_ = sorted((r for r in rows if r[0] not in ("QQQ", "SPY")), key=lambda r: r[0])
+    if not st_: return []
+    up = sum(1 for r in st_ if not r[1])
+    return [f"Breadth: 🟢 {up} up · 🔴 {len(st_) - up} down (of {len(st_)} tracked)"] + [_dir_row(*r) for r in st_]
+
+
+DIRECTION_NOTE = "<i>A label, not a forecast.</i>"
+
+
 def direction_lines(rows):
-    """Pure. The DIRECTION CHECK block of the market report (2026-11-25, the owner's ask): a label for his own trades.
-    Not a rule and not a forecast (thesis/direction/study.py: the next 5 days rise as often after a DOWN day as after an UP day)."""
+    """Pure. The whole DIRECTION CHECK (2026-11-25, the owner's ask; one row per symbol since 2026-12-01).
+    The long test history moved to reference.py (thesis/direction/study.py)."""
     if not rows: return []
-    side = lambda dn: "DOWN" if dn else "UP"
-    L = ["<b>DIRECTION CHECK</b> (10-day average against the 30-day, finished closes)"]
-    L += [f"· <b>{s}</b> {side(dn)} day {k}, since {since[5:]}" for s, dn, k, since in rows if s in ("QQQ", "SPY")]
-    for lab, want in (("Stocks DOWN", True), ("Stocks UP", False)):
-        g = [f"{s} {k}d" for s, dn, k, _ in rows if dn == want and s not in ("QQQ", "SPY")]
-        if g: L.append(f"· {lab}: {', '.join(g)}")
-    q = next((r for r in rows if r[0] == "QQQ"), None)
-    if q: L.append(f"· QQQ is {side(q[1])}: {'puts' if q[1] else 'calls'} go WITH the trend, {'calls' if q[1] else 'puts'} go AGAINST it")
-    return L + ["<i>A label, not a forecast. 2013–2026: QQQ rose over the next 5 days 61% of the time after a DOWN day and 60% after an UP day. Moves are bigger in a down trend.</i>"]
+    return direction_index_lines(rows) + direction_stock_lines(rows) + [DIRECTION_NOTE]
 
 
 def direction(syms=DIRECTION_SYMS, now=None):
@@ -1966,7 +1985,7 @@ def notify(text, route=None, discord_too=True):
 def writeup(d, m, pre=True):
     """Plain sentences from the numbers, the way a person would brief it. Rules, not AI.
     Before the open it leads with futures; during the day with QQQ's move so far."""
-    W, P = [], []
+    W, P = ["<b>1 · MARKET DIRECTION</b>"], []
     # the 15-minute futures series knows about the Sunday open; the daily quote does not
     nq = next((c for n, p, c, live in m.get("fut") or [] if n == "Nasdaq"), m.get("NQ=F")) if pre else None
     q = m.get("QQQ")
@@ -2031,15 +2050,18 @@ def writeup(d, m, pre=True):
         if c["added"]: W.append(f"<b>S&P 500:</b> {who(c['added'])} joins {'' if days < 0 else 'effective '}{when}"
                                 + (f", replacing {who(c['removed'])}" if c["removed"] else "") + ".")
         elif c["removed"]: W.append(f"<b>S&P 500:</b> {who(c['removed'])} leaves {when}.")
+    rows = d.get("direction") or []
+    if rows: W += [""] + direction_index_lines(rows)
+    if (d.get("trend") or {}).get("state"):   # a different rule from the direction check: daily AND 4-hour EMAs, held 3 days
+        W += ["", "<b>EMA trend flag</b> (separate rule)"] + trend_lines(d["trend"])[:1]
+    if rows and direction_stock_lines(rows): W += ["", "<b>2 · STOCK DIRECTION</b>"] + direction_stock_lines(rows) + [DIRECTION_NOTE]
     bb = d.get("bubble")
     if bb and bb["phase"] > 1:
         ph = bb["phases"][bb["phase"] - 1]
-        W += ["", f"<b>AI BUBBLE PLAN · PHASE {bb['phase']}: {ph['name'].upper()}</b> (since {bb['since'][5:]})"] \
-             + [f"<i>A 4-step plan for a possible AI bubble. Phase {bb['phase']} = {ph['when']}.</i>"] + [f"· {x}" for x in ph["do"]] + phase_gap(bb)
-    if (d.get("trend") or {}).get("state"): W += [""] + trend_lines(d["trend"])[:1]
-    if d.get("direction"): W += [""] + direction_lines(d["direction"])
+        W += ["", "<b>3 · MARKET PHASES</b>", f"<b>AI BUBBLE PLAN · PHASE {bb['phase']}: {ph['name'].upper()}</b> (since {bb['since'][5:]})"] \
+             + [f"<i>Phase {bb['phase']} = {ph['when']}.</i>"] + [f"· {x}" for x in ph["do"]] + phase_gap(bb)
     f = [x["sym"] for x in d.get("F", [])]
-    W += ["", f"<b>Setup F:</b> {', '.join(f)}. Details in the trade report." if f else "<b>Setup F:</b> nothing fires."]
+    W += ["", "<b>4 · TRADE SETUPS</b>", f"<b>Setup F:</b> {', '.join(f)}. Details in the trade report." if f else "<b>Setup F:</b> nothing fires."]
     if pre and nq is not None and abs(nq) >= 1:
         W.append("<b>Big open expected. Do not trade the first 30 minutes.</b>")
     return W
@@ -2153,9 +2175,9 @@ def market_report(d):
             "PREMARKET REPORT" if pre else
             f"{'▲' if (m.get('QQQ') or 0) > 0 else '▼'} BIG MOVE TODAY" if move_bucket(m) else "MARKET REPORT")
     F_ = [f"· <b>{x['sym']}</b> {x['form']} {x['date'][5:]}: {x['what']} · <a href=\"{x['url']}\">filing</a>" for x in d.get("filings", [])]
-    G_ = ([f"· <b>{s}</b> {g:+.1f}%" for s, g in m.get("gaps") or []] + ["<i>Tested 2016–26: a gap does not tell which way the day goes. 1–2% gaps fill back to yesterday's close about 45% of days; 4%+ gaps only about 15%.</i>"]) if pre and m.get("gaps") else []
+    G_ = ([f"· <b>{s}</b> {g:+.1f}%" for s, g in m.get("gaps") or []] + ["<i>A gap does not tell which way the day goes.</i>"]) if pre and m.get("gaps") else []
     M += [f"<b>{head}</b>", ""] + writeup(d, m, pre) + (["", "<b>GAPS</b> (premarket vs yesterday's close, 1%+, watch list + Setup F)"] + G_ if G_ else []) \
-         + (["", "<b>COMPANY FILINGS</b> (your stocks + Setup F, last 3 days)"] + F_ if F_ else []) + ["", "<i>not a signal</i>"]
+         + (["", "<b>COMPANY FILINGS</b> (your stocks + Setup F, last 3 days)"] + F_ if F_ else []) + ["", f"<i>not a signal · test history and background: <a href=\"{REFERENCE_URL}\">reference</a></i>"]
     if weekend:
         try: M += [""] + weekly_trend()
         except Exception as e: print(f"weekly trend failed: {str(e)[:60]}")
