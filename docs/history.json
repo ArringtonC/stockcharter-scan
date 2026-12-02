@@ -1960,18 +1960,19 @@
  },
  {
   "date": "2026-12-02",
-  "vix": 19.18000030517578,
+  "vix": 18.770000457763672,
   "regime": "NORMAL",
   "vix_fires": true,
   "F": [],
   "D": [
+   "HPQ",
    "PLTR",
    "MRNA",
-   "XYZ",
-   "PANW",
+   "OKTA",
    "BMY",
    "COP",
-   "ZS",
+   "PANW",
+   "DOCU",
    "PYPL"
   ],
   "C": [],
