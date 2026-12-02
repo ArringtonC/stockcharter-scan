@@ -202,6 +202,14 @@ def check(sym, F, D, C, S, blocked):
         C.append(dict(sym=sym, px=px, tgt=hi252, up=up))
     if 0.05 <= dd < 0.20 and i >= 126 and px > c[i - 126] and r14 and r14 > 55:
         D.append(dict(sym=sym, px=px, dd=dd * 100, rsi=r14, up=up))
+    if px < lo20 and e50[i] < e200[i]:
+        S.append(dict(sym=sym, px=px, lo20=lo20, below=(px / lo20 - 1) * 100))
+    # Setup F and F FORMING read FINISHED closes only (2026-12-02): F was tested on daily closes, and 16 of 118 live readings
+    # since Sep 10 were gone by the close. In market hours the last bar is live, so F stays on the prior close until 4:15pm ET.
+    fb = closes_only(b)
+    if len(fb) != len(b):
+        c = [x[1] for x in fb]; i = len(c) - 1; px = c[i]; hi252 = max(x[2] for x in fb[-252:]); dd = 1 - px / hi252; up = (hi252 / px - 1) * 100
+        e10, e30, e50, e200 = ema(c, 10), ema(c, 30), ema(c, 50), ema(c, 200); trend = e10[i] > e30[i] and e50[i] > e200[i]
     if 0.20 <= dd < 0.45:
         if trend:
             rg = revenue_growth(sym)
@@ -216,8 +224,6 @@ def check(sym, F, D, C, S, blocked):
             near = e50[i] > e200[i] and e10[i] <= e30[i] and (e30[i] - e10[i]) / e30[i] <= 0.015 and e10[i] > e10[i - 3]
             blocked.append(dict(sym=sym, px=px, dd=dd * 100, up=up, why="trend broken", forming=near, tgt=hi252,
                                 gap=(e30[i] - e10[i]) / e30[i] * 100))
-    if px < lo20 and e50[i] < e200[i]:
-        S.append(dict(sym=sym, px=px, lo20=lo20, below=(px / lo20 - 1) * 100))
 
 
 def scan():

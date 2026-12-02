@@ -227,6 +227,19 @@ try:
 finally:
     S.urllib.request.urlopen, S.notify = _real_open, _real_notify; os.environ.pop("TEXTBELT_KEY"); os.environ.pop("SMS_TO")
 print("sms ok")
+# Setup F reads finished closes: a live bar can neither make a fire nor remove one (the pinned clock is noon ET on 2026-09-24)
+_c = [20 + i * 80 / 259 for i in range(260)] + [100 - 4 * k for k in range(1, 11)] + [60 + 19 * k / 40 for k in range(1, 41)]   # long rise, drop to 60, 40 days back up to 79
+_days = [str(datetime.date(2026, 9, 23) - datetime.timedelta(days=len(_c) - 1 - k)) for k in range(len(_c))]
+_rows = lambda live: [(d, v, v, v, v, 1) for d, v in zip(_days, _c)] + [("2026-09-24", live, live, live, live, 1)]
+_rg, _b = S.revenue_growth, S.bars; S.revenue_growth = lambda s: 0.4
+try:
+    def _f(live):
+        S.bars = lambda s: _rows(live); F, Bl = [], []; S.check("X", F, [], [], [], Bl); return F, Bl
+    F0, _ = _f(79.0); assert len(F0) == 1 and F0[0]["px"] == 79.0 and round(F0[0]["tgt"]) == 100, F0          # the finished closes fire
+    assert _f(200.0)[0] == F0 and _f(40.0)[0] == F0                                                           # a live spike or crash changes nothing
+    _c[-10:] = [_c[-11] - 0.8 * k for k in range(1, 11)]; F1, B1 = _f(95.0); assert not F1 and B1 and B1[0]["why"] == "trend broken", (F1, B1)   # no fire on closes: a live jump cannot make one
+finally: S.revenue_growth, S.bars = _rg, _b
+print("F closes ok")
 print("ihs ok")
 
 # company filings show in the market report, with plain words for the 8-K items
