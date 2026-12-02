@@ -1960,7 +1960,7 @@
  },
  {
   "date": "2026-12-02",
-  "vix": 18.56999969482422,
+  "vix": 18.360000610351562,
   "regime": "NORMAL",
   "vix_fires": true,
   "F": [],
@@ -1968,8 +1968,9 @@
    "TSLA",
    "PLTR",
    "HPQ",
-   "MRNA",
    "OKTA",
+   "MRNA",
+   "BMY",
    "PYPL",
    "PANW",
    "DOCU"
