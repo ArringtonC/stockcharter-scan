@@ -181,6 +181,19 @@ hi = [x + 1 for x in lo]; hi[5] = 100.0                                   # the 
 cl = [x + 0.5 for x in lo]; cl[28] = 100.6; hi[28] = 101.0                # first close over it
 f = S.ihs(hi, lo, cl)
 assert f and f[0]["neck"] == 100 and f[0]["b"] == 28 and f[0]["target"] == 110 and f[0]["stop"] == 93.5, f
+from zoneinfo import ZoneInfo
+_NY = ZoneInfo("America/New_York"); _k = lambda h, m: datetime.datetime(2026, 11, 30, h, m, tzinfo=_NY)
+assert S.bar_close(_k(9, 30), "30-MIN") == _k(10, 0) and S.bar_close(_k(9, 30), "4-HOUR") == _k(13, 30) and S.bar_close(_k(13, 30), "4-HOUR") == _k(16, 0)
+def _live(mins):   # the same shape as 15-minute bars over 3 days; the break is the newest 30-minute bar, `mins` old
+    ts = [datetime.datetime(2026, 11, 23 + j // 26, 9, 30, tzinfo=_NY) + datetime.timedelta(minutes=15 * (j % 26)) for j in range(58)]
+    q = dict(close=[cl[j // 2] for j in range(58)], high=[hi[j // 2] for j in range(58)], low=[lo[j // 2] for j in range(58)])
+    tmp = tempfile.mkdtemp(); S.IHS_STATE, S.IHS_LOG = os.path.join(tmp, "s"), os.path.join(tmp, "l"); real = S.get
+    S.get = lambda u: dict(chart=dict(result=[dict(timestamp=[int(t.timestamp()) for t in ts], indicators=dict(quote=[q]))]))
+    try: return [x for x in S.check_ihs(("SPY",), now=ts[56] + datetime.timedelta(minutes=mins)) if x["tf"] == "30-MIN"]
+    finally: S.get = real
+assert not _live(2), "a 2-minute-old bar must not alert"
+_x = _live(32); assert len(_x) == 1 and _x[0]["asof"] == "10:00 AM CT" and _x[0]["valid"] == "10:30 AM CT", _x
+assert "already passed" in _live(95)[0]["valid"]
 print("ihs ok")
 
 # company filings show in the market report, with plain words for the 8-K items
@@ -199,10 +212,12 @@ _up = [100 * 1.01 ** i for i in range(80)]; _dn = _up + [_up[-1] * .97 ** k for 
 assert S.direction_row("QQQ", _dd[:80], _up)[1] is False
 r = S.direction_row("QQQ", _dd, _dn); assert r[1] is True and 1 <= r[2] <= 11 and r[3] == _dd[-r[2]]
 t = "\n".join(S.direction_lines([r, ("SPY", False, 5, "2026-11-18"), ("NVDA", True, 29, "2026-10-16"), ("AAPL", False, 3, "2026-11-20")]))
-assert "🔴 <b>QQQ</b> DOWN · " in t and "🟢 <b>SPY</b> UP · 5 days · since Nov 18" in t and "puts go WITH the trend, calls go AGAINST" in t
-assert "1 of 2 stocks are UP · 1 are DOWN" in t and "🔴 <b>NVDA</b> DOWN · 29 days · since Oct 16" in t and "🟢 <b>AAPL</b> UP · 3 days · since Nov 20" in t
+assert "🔴 <b>QQQ</b> DOWN · " in t and "🟢 <b>SPY</b> UP · 5 trading days · since Nov 18" in t and "puts go WITH the trend, calls go AGAINST" in t
+assert "1 of 2 stocks are UP · 1 are DOWN" in t and "🔴 <b>NVDA</b> DOWN · 29 trading days · since Oct 16" in t and "🟢 <b>AAPL</b> UP · 3 trading days · since Nov 20" in t
 assert t.index("<b>AAPL</b>") < t.index("<b>NVDA</b>") and t.index("<b>SPY</b>") < t.index("stocks are UP") and "NEW TREND" not in t   # A to Z, indexes first
-assert "1 day · since Nov 30 · <b>NEW TREND" in S._dir_row("TSLA", False, 1, "2026-11-30") and "NEW TREND" not in S._dir_row("TSLA", False, 2, "2026-11-27")
+_b = S.direction_row("X", _dd + ["d999-999"], _dn + [_dn[-1] * 1.4]); assert _b[1] is True and _b[4] == "price above both averages" and r[4] == ""
+assert "30 trading days · since Oct 20 · price above both averages" in S._dir_row("GOOGL", True, 30, "2026-10-20", "price above both averages")
+assert "1 trading day · since Nov 30 · <b>NEW TREND" in S._dir_row("TSLA", False, 1, "2026-11-30") and "NEW TREND" not in S._dir_row("TSLA", False, 2, "2026-11-27")
 assert S.direction_lines([]) == [] and "calls go WITH" in "\n".join(S.direction_lines([("QQQ", False, 4, "2026-01-05")]))
 assert S.direction_stock_lines([("QQQ", False, 4, "2026-01-05")]) == []
 _w = "\n".join(S.writeup(base(direction=[r, ("SPY", False, 5, "2026-11-18"), ("NVDA", True, 29, "2026-10-16")], trend=dict(state="down", since="2026-11-05")), {}, True))

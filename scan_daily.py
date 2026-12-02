@@ -923,11 +923,16 @@ def new_forming(d):
 IHS_STATE = os.path.join(DOCS, ".ihs-state.json"); IHS_LOG = os.path.join(DOCS, "ihs-paper.json")
 
 
-def check_ihs(syms=("QQQ", "SPY")):
+def bar_close(k, tf):
+    """Pure. When the 30-minute or 4-hour bar that starts at `k` (New York time) ends."""
+    return k + datetime.timedelta(minutes=30) if tf == "30-MIN" else k.replace(hour=13, minute=30) if k.hour < 13 else k.replace(hour=16, minute=0)
+
+
+def check_ihs(syms=("QQQ", "SPY"), now=None):
     """Live #7 alerts (2026-10-06, paper test): a NEW inverse H&S neckline break on the 30-minute
     or 4-hour chart, in the last 2 bars, once each. Logged to docs/ihs-paper.json for the review."""
     from zoneinfo import ZoneInfo
-    NY = ZoneInfo("America/New_York"); seen = set(json.load(open(IHS_STATE))) if os.path.exists(IHS_STATE) else set()
+    NY = ZoneInfo("America/New_York"); now = now or datetime.datetime.now(NY); seen = set(json.load(open(IHS_STATE))) if os.path.exists(IHS_STATE) else set()
     log = json.load(open(IHS_LOG)) if os.path.exists(IHS_LOG) else []; hits = []
     for sym in syms:
         q = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=60d&interval=15m")["chart"]["result"][0]
@@ -944,7 +949,9 @@ def check_ihs(syms=("QQQ", "SPY")):
                 if k not in g: g[k] = [k, hi, lo, cl]
                 else: g[k][1] = max(g[k][1], hi); g[k][2] = min(g[k][2], lo); g[k][3] = cl
             bb = [g[k] for k in sorted(g)]
-            # ponytail: the bar in progress counts as closed; a later bar can only confirm or drop it
+            # 2026-12-02: finished bars only, as tested; on 11-30 a 2-minute-old bar sent a break that its close did not keep
+            # shortcut: on an early-close day the last 4-hour bar waits for the usual 4pm end; use a market calendar if that matters
+            bb = [x for x in bb if bar_close(x[0], tf) <= now]
             for p in ihs([x[1] for x in bb], [x[2] for x in bb], [x[3] for x in bb], since=len(bb) - 2):
                 when = bb[p["b"]][0].strftime("%Y-%m-%d %H:%M"); k = f"{sym}|{tf}|{when}"
                 if k in seen: continue
@@ -956,8 +963,8 @@ def check_ihs(syms=("QQQ", "SPY")):
                 x = dict(sym=sym, tf=tf, at=when, entry=round(e, 2), neck=round(p["neck"], 2), head=round(bb[p["hd"]][2], 2),
                          stop=round(p["stop"], 2), target=round(p["target"], 2), trail=round(2 * p["atr"], 2),
                          qty=int(cap // e), cap=cap, risk=round(risk, 2), chase=round(e + 0.25 * risk, 2),
-                         asof=bb[p["b"]][0].astimezone(CT).strftime("%-I:%M %p CT"),
-                         valid=bar_end.astimezone(CT).strftime("%-I:%M %p CT"))
+                         asof=bar_close(bb[p["b"]][0], tf).astimezone(CT).strftime("%-I:%M %p CT"),
+                         valid=bar_end.astimezone(CT).strftime("%-I:%M %p CT") + (" (already passed)" if bar_end <= now else ""))
                 hits.append(x); log.append(x)
     json.dump(sorted(seen), open(IHS_STATE, "w")); json.dump(log, open(IHS_LOG, "w"), indent=1)
     return hits
@@ -1470,14 +1477,15 @@ def direction_row(sym, dd, dc):
     """Pure. (sym, down, days, since) from finished daily closes: the 10/30 EMA side, how many closes it has held, its first date."""
     a, b = ema(dc, 10), ema(dc, 30); down = a[-1] < b[-1]
     k = next((k for k in range(1, len(dc)) if (a[-1 - k] < b[-1 - k]) != down), len(dc) - 1)
-    return sym, down, k, dd[-k]
+    px = dc[-1]; against = "price above both averages" if down and px > max(a[-1], b[-1]) else "price below both averages" if not down and px < min(a[-1], b[-1]) else ""
+    return sym, down, k, dd[-k], against
 
 
-def _dir_row(s, dn, k, since):
+def _dir_row(s, dn, k, since, against=""):
     """Pure. One scan line: dot, ticker, side, days held, start date; NEW TREND on the first close of a new side."""
     try: when = datetime.date.fromisoformat(since).strftime("%b %-d")
     except ValueError: when = since[5:]
-    return f"{'🔴' if dn else '🟢'} <b>{s}</b> {'DOWN' if dn else 'UP'} · {k} day{'s' * (k != 1)} · since {when}" + (" · <b>NEW TREND</b>" if k == 1 else "")
+    return f"{'🔴' if dn else '🟢'} <b>{s}</b> {'DOWN' if dn else 'UP'} · {k} trading day{'s' * (k != 1)} · since {when}" + (f" · {against}" if against else "") + (" · <b>NEW TREND</b>" if k == 1 else "")
 
 
 def direction_index_lines(rows):
@@ -2347,7 +2355,7 @@ def summary(d, open_, closed=(), parts=False, title="TRADE REPORT", closed_days=
                f"INITIAL STOP ${x['stop']:,.2f} · RISK ${x['risk']:,.2f}/SHARE · ${q * x['risk']:,.0f} TOTAL",
                f"TRAIL ACTIVATES ${x['target']:,.2f} · then trail ${x['trail']:,.2f} under the highest {x['tf'].lower()} close",
                f"VALID UNTIL {x.get('valid', 'the next bar')} · " + '<a href="https://arringtonc.github.io/stockcharter-scan/#charts">chart</a>',
-               "<i>paper test until the Oct 28 review scores it · not a buy card · place any order yourself</i>", ""]
+               "<i>paper test · not a buy card · place any order yourself</i>", ""]
     for w in d.get("watch", []):
         W_ += [f"<b>👀 SETUP G · WATCH {w['sym']} ${w['close']:,.2f}</b>" + (" · CORE" if w["sym"] in CORE else ""),
                f"CHANNEL BREAKOUT {w['date'][5:]} · OVER ${w['base_high']:,.2f}",
