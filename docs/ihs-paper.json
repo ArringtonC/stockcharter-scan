@@ -14,7 +14,8 @@
   "risk": 21.73,
   "chase": 785.13,
   "asof": "8:30 AM CT",
-  "valid": "3:00 PM CT"
+  "valid": "3:00 PM CT",
+  "ended": "stop 2026-10-30 13:30"
  },
  {
   "sym": "SPY",
@@ -31,7 +32,8 @@
   "risk": 10.56,
   "chase": 766.71,
   "asof": "8:30 AM CT",
-  "valid": "9:30 AM CT"
+  "valid": "9:30 AM CT",
+  "ended": "stop 2026-11-05 10:30"
  },
  {
   "sym": "SPY",
