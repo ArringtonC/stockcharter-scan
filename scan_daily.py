@@ -1866,7 +1866,7 @@ def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, 
             # a pattern whose valid time has passed still shows in Discord but does not text
             for x in nd.get("ihs", []):
                 if x.get("qty", 0) >= 1 and "passed" not in x.get("valid", ""): (send_sms or sms)(streaks.sms_pattern(x, (nd.get("streaks") or {}).get(x["sym"])))
-            for r in nd["F"]: (send_sms or sms)(f"LEDGER TESTED SETUP F: {r['sym']} bullish, ${r['px']:,.2f}, target ${r['tgt']:,.0f}, no stop, sell after 1 year. Full card in Discord. You place any order yourself. {streaks.CHART}")
+            for r in nd["F"]: (send_sms or sms)(f"LEDGER TESTED SETUP F: {r['sym']} bullish, ${r['px']:,.2f}, target ${r['tgt']:,.0f}, no stop, sell after 1 year. Chart and full card in Discord. You place any order yourself.")
             for x in nd.get("ihs_gone", []): (send_sms or sms)(f"LEDGER: {x['sym']} Pattern #7 ({x['tf']}, alerted {x['at'][5:10]}) INVALIDATED. Closed ${x['close']:,.2f} under the stop ${x['stop']:,.2f}.")
             msg = summary(nd, ev_open, ev_closed, title=("NEW TRADE" if (nd["F"] or nd.get("vix_fires")) else "UPDATE")
                           + (" · AFTER CLOSE · for tomorrow" if late else ""))

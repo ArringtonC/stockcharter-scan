@@ -211,7 +211,7 @@ _dd = base(ihs=[x, {**x, "sym": "SPY", "valid": _old["valid"]}], ihs_gone=[dict(
            F=[dict(sym="CHEAP", px=19, tgt=25, up=30)], streaks=_sk)
 S.dispatch(_dd, [], [], 0, send_tg=lambda t: None, send_dc=lambda t, r: None, send_sms=_txt.append)
 assert len(_txt) == 3 and "PAPER TEST: QQQ Pattern #7" in _txt[0] and "TESTED SETUP F: CHEAP" in _txt[1] and "INVALIDATED" in _txt[2] and all(len(t) < 450 for t in _txt), _txt
-assert "#charts" in _txt[0] and "stop $735.05" in _txt[0] and "valid until 9:30 AM CT" in _txt[0]
+assert not any("http" in t for t in _txt) and "stop $735.05" in _txt[0] and "valid until 9:30 AM CT" in _txt[0]
 assert S.sms("x") is False   # no Textbelt settings: nothing is sent
 # Textbelt says no (quota used up) or is down: the same words go to Telegram at once; a yes sends nothing extra
 _real_open, _real_notify, _tg = S.urllib.request.urlopen, S.notify, []
