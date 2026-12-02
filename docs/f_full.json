@@ -1,16 +1,16 @@
 {
- "date": "2026-12-01",
- "generated": "2026-12-01T16:32-06:00",
+ "date": "2026-12-02",
+ "generated": "2026-12-02T16:32-06:00",
  "rule": "setup-f research rule, full S&P 500",
  "members_source": "wikipedia",
  "counts": {
   "members": 502,
   "bars": 502,
-  "stale": 0,
+  "stale": 2,
   "short": 3,
-  "chart": 2,
+  "chart": 3,
   "rev_pass": 0,
-  "rev_fail": 2,
+  "rev_fail": 3,
   "rev_unknown": 0
  },
  "F": [],
@@ -18,19 +18,27 @@
  "chart_only": [
   {
    "sym": "ADSK",
-   "px": 247.66,
-   "dd": 20.8,
+   "px": 246.87,
+   "dd": 21.0,
    "tgt": 312.62,
-   "up": 26.2,
+   "up": 26.6,
    "rev": 17.6
   },
   {
    "sym": "BR",
-   "px": 180.66,
-   "dd": 21.0,
+   "px": 182.14,
+   "dd": 20.3,
    "tgt": 228.65,
-   "up": 26.6,
+   "up": 25.5,
    "rev": 7.1
+  },
+  {
+   "sym": "NXPI",
+   "px": 263.51,
+   "dd": 22.0,
+   "tgt": 337.68,
+   "up": 28.1,
+   "rev": 14.6
   }
  ]
 }
