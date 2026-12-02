@@ -331,32 +331,37 @@ def ticket(sym, p, opt, risk, label="PAPER"):
                       f"_{t} · {label} · {(p.get('source') or {}).get('type', '')} · quote valid 2 minutes · limit order only_"])
 
 
-MARKET_PLAIN = {"BULLISH": "most of the 5 checks point up (S&P and Nasdaq futures, SPY, QQQ, breadth with VIX)",
-                "BEARISH": "most of the 5 checks point down (S&P and Nasdaq futures, SPY, QQQ, breadth with VIX)",
-                "MIXED": "the 5 checks do not agree (S&P and Nasdaq futures, SPY, QQQ, breadth with VIX)",
+MARKET_PLAIN = {"BULLISH": "most of the 5 market checks point up",
+                "BEARISH": "most of the 5 market checks point down",
+                "MIXED": "the 5 market checks do not agree",
                 "CHOPPY": "SPY and QQQ disagree, or price keeps crossing its average. Version 1 takes no new trade."}
 
 
-def card(state, sym, p, mk, codes, risk=None, opt=None, label="PAPER"):
+def card(state, sym, p, mk, codes, risk=None, opt=None, label="PAPER", pos=None):
     """The Discord card: the decision first, one plain reason, then the time, market, PAPER/LIVE and source."""
     m = p["m15"]; side = m["direction"]; t = dt.datetime.now(CT).strftime("%-I:%M %p CT")
     src = (p.get("source") or {}).get("type", "none")
     if state == "NOW" and opt: return ticket(sym, p, opt, risk, label)
     head = f"**{state}  {sym} {side}**"
     L = [head]
+    up = side == "CALLS"; opened = (pos or {}).get("opened")
+    if opened:   # when the paper buy happened and why (owner 2026-12-02: a card never said when he got in or when to exit)
+        o = dt.datetime.fromisoformat(opened)
+        L += [f"**BOUGHT:** {o.strftime('%b %-d, %-I:%M %p CT')} · 1× {sym} {pos['exp'][5:].replace('-', '/')} ${pos['k']:g} {'call' if up else 'put'} at ${pos['fill']:.2f} (paper)",
+              f"**WHY:** {sym} closed {'above' if up else 'below'} ${m['trigger']:,.2f} · {(p.get('daily') or {}).get('thesis') or 'the plan trigger'}"]
     if state == "HOLD":
-        L += [f"Still {'above' if side == 'CALLS' else 'below'} ${m['trigger']:,.2f}", f"Target ${m['targets'][0]:,.2f} then ${m['targets'][1]:,.2f} · thesis fails at ${m['stop']:,.2f}",
-              "Do not add · do not move the stop"]
+        L += ["**DO:** hold. Do not add. Do not move the stop."]
+        L += [f"**EXIT:** sell at ${pos['take_profit']:.2f} (+50%) · cut at ${pos['premium_stop']:.2f} (-50%) · cut if {sym} {'under' if up else 'over'} ${pos['chart_stop']:,.2f} · "
+              f"sell by 2:45 PM CT on {pos['exp'][5:].replace('-', '/')}"] if opened else [f"Target ${m['targets'][0]:,.2f} then ${m['targets'][1]:,.2f} · thesis fails at ${m['stop']:,.2f}"]
     elif state == "OUT":
-        L += [f"{plain(codes).capitalize()} -- exit or confirm the fill", "Cancel the rest of the bracket after the fill. No re-entry without a new trigger."]
-    elif state == "MISSED":
-        up = side == "CALLS"   # plain words (owner 2026-12-02: "MISSED" read like a trade he was never told about)
-        L[0] += " · NO TRADE WAS TAKEN"
-        L += [f"The plan: buy 1 {'call' if up else 'put'} if {sym} closed a 5-minute bar {'above' if up else 'below'} ${m['trigger']:,.2f}.",
-              "The option price rose more than 15% over the alert price. Too expensive to buy." if risk else
-              f"{sym} ran past ${m['chase']:,.2f} first. That is too far past the entry (the chase line).",
-              "You hold nothing from this plan. There is nothing to exit.",
-              "Do not enter today. No cheaper, farther strike. This plan is done for today."]
+        L += ["**DO:** sell now, or confirm the fill. Cancel the rest of the bracket.", f"**WHY OUT:** {plain(codes)}"
+              + (f" · result ${pos['pl']:+,.0f}" if (pos or {}).get("pl") is not None else ""), "**NEXT:** no re-entry without a new trigger."]
+    elif state == "MISSED":   # plain words: "MISSED" read like a trade he was never told about
+        L[0] += " · NO TRADE TAKEN"
+        L += ["**DO:** nothing. You hold nothing, so there is nothing to exit.",
+              "**WHY:** " + ("the option price rose more than 15% over the alert price." if risk else f"{sym} ran past ${m['chase']:,.2f} before the buy.")
+              + f" Plan was 1 {'call' if up else 'put'} {'above' if up else 'below'} ${m['trigger']:,.2f}.",
+              "**NEXT:** no entry today. No cheaper, farther strike."]
     else:
         L += [f"Plan {side} {'above' if side == 'CALLS' else 'below'} ${m['trigger']:,.2f} · trade stop ${m['stop']:,.2f} · thesis fails ${(p.get('daily') or {}).get('failure', m['stop']):,.2f}",
               f"Targets ${m['targets'][0]:,.2f} then ${m['targets'][1]:,.2f} · {plain(codes)}"]
@@ -439,7 +444,7 @@ def step(sym, p, mk, st, say, now, equity, bs=None, quote_fn=None, chain=None):
         else:
             pos["best"] = max(pos.get("best") or 0, q[0] or 0); pos["worst"] = min(pos.get("worst") or 9e9, q[0] or 9e9)
         key = f"{sym}:{state}"
-        if not st["sent"].get(key): st["sent"][key] = now.isoformat(timespec="minutes"); say(card(state, sym, p, mk, [code]))
+        if not st["sent"].get(key): st["sent"][key] = now.isoformat(timespec="minutes"); say(card(state, sym, p, mk, [code], pos=pos))
         return
     shadow(sym, p, mk, st, now, equity, bs, quote_fn, chain)
     if (pos and str(pos.get("closed", ""))[:10] == day) or (st.get("states", {}).get(sym) or {}).get("state") == "MISSED": return   # OUT or MISSED today: no re-entry until tomorrow's prepared trigger
@@ -850,8 +855,12 @@ if __name__ == "__main__":
         assert decide(dict(sym="X"), mk, p, src, o, [], "TRIGGER_WAITING", 12000, now)[:2] == ("WAIT", ["TRIGGER_WAITING"])
         assert decide(dict(sym="X"), mk, p, src, o, [], "CHASE_EXCEEDED", 12000, now)[0] == "MISSED"
         mk2 = dict(state="CHOPPY", data_time=now.isoformat()); mc = card("MISSED", "X", p, mk2, ["CHASE_EXCEEDED"])
-        assert "NO TRADE WAS TAKEN" in mc and "ran past $100.25" in mc and "nothing to exit" in mc and "Market CHOPPY = SPY and QQQ disagree" in mc, mc
+        assert "NO TRADE TAKEN" in mc and "ran past $100.25" in mc and "nothing to exit" in mc and "Market CHOPPY = SPY and QQQ disagree" in mc, mc
         assert "option price rose" in card("MISSED", "X", p, mk2, ["CHASE_EXCEEDED"], risk=dict(limit=1))
+        ps = dict(opened="2026-12-02T09:05-06:00", exp="2026-12-11", k=100, right="C", fill=1.2, take_profit=1.8, premium_stop=0.6, chart_stop=99.0)
+        hc = card("HOLD", "X", p, mk2, ["THESIS_VALID"], pos=ps); assert "**BOUGHT:** Dec 2, 9:05 AM CT · 1× X 12/11 $100 call at $1.20" in hc and "sell at $1.80 (+50%) · cut at $0.60" in hc, hc
+        oc_ = card("OUT", "X", p, mk2, ["TARGET_HIT"], pos=dict(ps, pl=57.0)); assert "**BOUGHT:**" in oc_ and "take-profit reached · result $+57" in oc_, oc_
+        assert "BOUGHT" not in card("HOLD", "X", p, mk2, ["THESIS_VALID"])                                 # an old position with no buy time still gets a card
         assert decide(dict(sym="X"), mk, p, src, o, [], "TRIGGER_CONFIRMED", 12000, now, alert_ask=1.30)[0] == "MISSED"   # ask +23%
         s, c, r = decide(dict(sym="X", right="P"), mk, p, src, o, [], "TRIGGER_CONFIRMED", 12000, now)
         assert s == "NOW" and c == ["TREND_CONFLICT", "TRIGGER_CONFIRMED"] and r["limit"] == 1.55 and r["planned_loss"] == 78
