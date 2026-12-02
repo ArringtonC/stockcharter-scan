@@ -1,6 +1,7 @@
 """Short-term direction (2026-12-02, the owner's ask): what the last finished sessions did, in arrows. Pure, no network.
 INFORMATION ONLY. Tested 2016-2026 on the same names (research repo, thesis/streaks): after 2 or 3 same-way closes the next
 session was no more likely to go the same way. No rule reads this.  python3 streaks.py = self-check."""
+CHART = "https://arringtonc.github.io/stockcharter-scan/#charts"
 LOOK = 20   # sessions for the "new high / new low close" flag: today's close vs the 20 closes before it
 
 
@@ -57,7 +58,7 @@ def sms_pattern(x, r=None):
     """Plain text under 300 characters for a phone alert on a pattern #7 break."""
     return (f"LEDGER PAPER TEST: {x['sym']} Pattern #7 bullish break, {x['tf']}. Closed over ${x['neck']:,.2f} at {x.get('asof', x['at'])}. "
             f"Limit ${x['entry']:,.2f}, stop ${x['stop']:,.2f}, valid until {x.get('valid', 'the next bar')}."
-            + (f" Last 3 days {''.join('+' if v > 0 else '-' if v < 0 else '0' for v in r[1])}." if r else "") + " Not a buy card.")
+            + (f" Last 3 days {''.join('+' if v > 0 else '-' if v < 0 else '0' for v in r[1])}." if r else "") + f" Not a buy card. {CHART}")
 
 
 if __name__ == "__main__":

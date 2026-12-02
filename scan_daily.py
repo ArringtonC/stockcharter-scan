@@ -13,7 +13,7 @@ trades.csv is the paper book. This script marks it to market and auto-closes:
           falls back to that floor, or at 252 sessions. (Tested: +6pp over closing at target.)
   calls   mark with a real quote (Schwab, then Alpaca), falling back to Black-Scholes; close at expiry at intrinsic
 """
-import urllib.request, urllib.parse, json, datetime, time, os, gzip, csv, math, html, base64
+import urllib.request, urllib.parse, json, datetime, time, os, gzip, csv, math, html
 import streaks
 from zoneinfo import ZoneInfo
 
@@ -1866,7 +1866,7 @@ def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, 
             # a pattern whose valid time has passed still shows in Discord but does not text
             for x in nd.get("ihs", []):
                 if x.get("qty", 0) >= 1 and "passed" not in x.get("valid", ""): (send_sms or sms)(streaks.sms_pattern(x, (nd.get("streaks") or {}).get(x["sym"])))
-            for r in nd["F"]: (send_sms or sms)(f"LEDGER SETUP F: {r['sym']} ${r['px']:,.2f}, target ${r['tgt']:,.0f}. The card is in Discord. You place any order yourself.")
+            for r in nd["F"]: (send_sms or sms)(f"LEDGER TESTED SETUP F: {r['sym']} bullish, ${r['px']:,.2f}, target ${r['tgt']:,.0f}, no stop, sell after 1 year. Full card in Discord. You place any order yourself. {streaks.CHART}")
             for x in nd.get("ihs_gone", []): (send_sms or sms)(f"LEDGER: {x['sym']} Pattern #7 ({x['tf']}, alerted {x['at'][5:10]}) INVALIDATED. Closed ${x['close']:,.2f} under the stop ${x['stop']:,.2f}.")
             msg = summary(nd, ev_open, ev_closed, title=("NEW TRADE" if (nd["F"] or nd.get("vix_fires")) else "UPDATE")
                           + (" · AFTER CLOSE · for tomorrow" if late else ""))
@@ -2000,18 +2000,19 @@ def discord_file(text, png, route=None, name="chart.png"):
 
 
 def sms(text):
-    """A text message through Twilio. Off until TWILIO_SID, TWILIO_TOKEN, TWILIO_FROM and SMS_TO are all in the env file
-    (never in the repo); until then Telegram is the phone alert, as before."""
-    sid, tok, frm, to = (os.environ.get(k) for k in ("TWILIO_SID", "TWILIO_TOKEN", "TWILIO_FROM", "SMS_TO"))
-    if not (sid and tok and frm and to): return False
+    """A real text message through Textbelt (2026-12-02). Off until TEXTBELT_KEY and SMS_TO are in the env file (never in the repo).
+    If Textbelt refuses (quota used up, bad number) or is down, the same words go to Telegram at once."""
+    key, to = os.environ.get("TEXTBELT_KEY"), os.environ.get("SMS_TO")
+    if not (key and to): return False
     try:
-        urllib.request.urlopen(urllib.request.Request(
-            f"https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json", data=urllib.parse.urlencode(dict(To=to, From=frm, Body=text[:300])).encode(),
-            headers={"Authorization": "Basic " + base64.b64encode(f"{sid}:{tok}".encode()).decode()}), timeout=20).read()
-        _SENT[0] += 1; return True
-    except Exception as e:
-        print(f"sms failed: {str(e)[:60]}"); _SENT[1] += 1
-        return False
+        r = json.loads(urllib.request.urlopen("https://textbelt.com/text", urllib.parse.urlencode(dict(phone=to, message=text[:450], key=key)).encode(), timeout=20).read())
+        if r.get("success"):
+            _SENT[0] += 1; print(f"sms sent · {r.get('quotaRemaining')} texts left"); return True
+        why = str(r.get("error"))[:60]
+    except Exception as e: why = type(e).__name__   # the name only: an error text could carry the request
+    print(f"sms failed: {why}"); _SENT[1] += 1
+    notify(f"{html.escape(text)}\n<i>(sent here because the text message failed: {html.escape(why)})</i>", discord_too=False)
+    return False
 
 
 def notify(text, route=None, discord_too=True):

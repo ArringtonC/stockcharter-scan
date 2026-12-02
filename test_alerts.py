@@ -210,8 +210,23 @@ S.SENT = os.path.join(tempfile.mkdtemp(), "sent.json"); _txt = []
 _dd = base(ihs=[x, {**x, "sym": "SPY", "valid": _old["valid"]}], ihs_gone=[dict(sym="SPY", tf="30-MIN", at="2026-11-30 09:30", stop=695.47, close=690.0, when="1:00 PM CT")],
            F=[dict(sym="CHEAP", px=19, tgt=25, up=30)], streaks=_sk)
 S.dispatch(_dd, [], [], 0, send_tg=lambda t: None, send_dc=lambda t, r: None, send_sms=_txt.append)
-assert len(_txt) == 3 and "QQQ Pattern #7" in _txt[0] and "SETUP F: CHEAP" in _txt[1] and "INVALIDATED" in _txt[2] and all(len(t) < 300 for t in _txt), _txt
-assert S.sms("x") is False   # no Twilio settings: nothing is sent
+assert len(_txt) == 3 and "PAPER TEST: QQQ Pattern #7" in _txt[0] and "TESTED SETUP F: CHEAP" in _txt[1] and "INVALIDATED" in _txt[2] and all(len(t) < 450 for t in _txt), _txt
+assert "#charts" in _txt[0] and "stop $735.05" in _txt[0] and "valid until 9:30 AM CT" in _txt[0]
+assert S.sms("x") is False   # no Textbelt settings: nothing is sent
+# Textbelt says no (quota used up) or is down: the same words go to Telegram at once; a yes sends nothing extra
+_real_open, _real_notify, _tg = S.urllib.request.urlopen, S.notify, []
+os.environ.update(TEXTBELT_KEY="k", SMS_TO="5550000000"); S.notify = lambda t, **k: _tg.append(t)
+try:
+    for _ans, _ok in ((b'{"success": false, "error": "Out of quota"}', False), (b'{"success": true, "quotaRemaining": 49}', True), (None, False)):
+        def _open(u, data=None, timeout=0, _a=_ans):
+            assert u == "https://textbelt.com/text" and b"phone=5550000000" in data and b"key=k" in data
+            if _a is None: raise OSError("down")
+            return type("R", (), {"read": lambda self: _a})()
+        S.urllib.request.urlopen = _open; assert S.sms("LEDGER <test>") is _ok
+    assert len(_tg) == 2 and "Out of quota" in _tg[0] and "LEDGER &lt;test&gt;" in _tg[0] and "OSError" in _tg[1], _tg
+finally:
+    S.urllib.request.urlopen, S.notify = _real_open, _real_notify; os.environ.pop("TEXTBELT_KEY"); os.environ.pop("SMS_TO")
+print("sms ok")
 print("ihs ok")
 
 # company filings show in the market report, with plain words for the 8-K items
