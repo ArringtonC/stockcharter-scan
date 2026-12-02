@@ -13,7 +13,8 @@ trades.csv is the paper book. This script marks it to market and auto-closes:
           falls back to that floor, or at 252 sessions. (Tested: +6pp over closing at target.)
   calls   mark with a real quote (Schwab, then Alpaca), falling back to Black-Scholes; close at expiry at intrinsic
 """
-import urllib.request, urllib.parse, json, datetime, time, os, gzip, csv, math, html
+import urllib.request, urllib.parse, json, datetime, time, os, gzip, csv, math, html, base64
+import streaks
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -933,7 +934,7 @@ def check_ihs(syms=("QQQ", "SPY"), now=None):
     or 4-hour chart, in the last 2 bars, once each. Logged to docs/ihs-paper.json for the review."""
     from zoneinfo import ZoneInfo
     NY = ZoneInfo("America/New_York"); now = now or datetime.datetime.now(NY); seen = set(json.load(open(IHS_STATE))) if os.path.exists(IHS_STATE) else set()
-    log = json.load(open(IHS_LOG)) if os.path.exists(IHS_LOG) else []; hits = []
+    log = json.load(open(IHS_LOG)) if os.path.exists(IHS_LOG) else []; hits = []; gone = []
     for sym in syms:
         q = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=60d&interval=15m")["chart"]["result"][0]
         o = q["indicators"]["quote"][0]; b = []
@@ -952,6 +953,14 @@ def check_ihs(syms=("QQQ", "SPY"), now=None):
             # 2026-12-02: finished bars only, as tested; on 11-30 a 2-minute-old bar sent a break that its close did not keep
             # shortcut: on an early-close day the last 4-hour bar waits for the usual 4pm end; use a market calendar if that matters
             bb = [x for x in bb if bar_close(x[0], tf) <= now]
+            # an alerted pattern is INVALIDATED by the first finished close under its stop; told once, and only while it is news (2 hours)
+            for x in log:
+                if x["sym"] != sym or x["tf"] != tf or x.get("ended"): continue
+                bad = next((y for y in bb if y[0].strftime("%Y-%m-%d %H:%M") > x["at"] and y[3] < x["stop"]), None)
+                if bad:
+                    end = bar_close(bad[0], tf); x["ended"] = f"stop {end:%Y-%m-%d %H:%M}"
+                    if now - end <= datetime.timedelta(hours=2): gone.append({**x, "close": round(bad[3], 2), "when": end.astimezone(ZoneInfo("America/Chicago")).strftime("%-I:%M %p CT")})
+                elif x["at"][:10] < str((now - datetime.timedelta(days=14)).date()): x["ended"] = "aged out"   # stop watching after two weeks
             for p in ihs([x[1] for x in bb], [x[2] for x in bb], [x[3] for x in bb], since=len(bb) - 2):
                 when = bb[p["b"]][0].strftime("%Y-%m-%d %H:%M"); k = f"{sym}|{tf}|{when}"
                 if k in seen: continue
@@ -967,7 +976,7 @@ def check_ihs(syms=("QQQ", "SPY"), now=None):
                          valid=bar_end.astimezone(CT).strftime("%-I:%M %p CT") + (" (already passed)" if bar_end <= now else ""))
                 hits.append(x); log.append(x)
     json.dump(sorted(seen), open(IHS_STATE, "w")); json.dump(log, open(IHS_LOG, "w"), indent=1)
-    return hits
+    return hits, gone
 
 
 def trendlines(D, h, l, c, look=252, w=10):
@@ -1524,6 +1533,15 @@ def direction(syms=DIRECTION_SYMS, now=None):
     return out
 
 
+def streak_rows(syms, now=None):
+    """{sym: streaks.streak_row} from finished daily closes. Information for the report and the signal cards."""
+    out = {}
+    for s in dict.fromkeys(syms):
+        try: b = closes_only(bars(s), now); out[s] = streaks.streak_row(s, [x[0] for x in b], [x[1] for x in b])
+        except Exception: pass   # one missing symbol must not drop the block
+    return out
+
+
 def bubble(d):
     """Current phase of the AI-bubble plan + the two chart series for the site."""
     st_ = json.load(open(BUBBLE_STATE)) if os.path.exists(BUBBLE_STATE) else {}
@@ -1809,7 +1827,7 @@ def position_events(open_, closed, d):
     return ev
 
 
-def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None):
+def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, send_sms=None):
     """Who gets what, when (Arrington 2026-10-03):
       every run   market report when it has news (first run of the day = the premarket briefing)
       weekdays    a trade message ONLY for new things: a new Setup F opportunity, a new Setup G watch,
@@ -1842,8 +1860,14 @@ def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None):
         ev = []   # position cards are weekly (Saturday) since 2026-10-17; the bot's live board and exit texts cover the week
         ids = {i for _, i in ev}
         ev_open = [r for r in open_ if r["id"] in ids]; ev_closed = [r for r in closed if r["id"] in ids]
-        if nd["F"] or nd["watch"] or nd.get("levels") or nd.get("ihs") or nd.get("forming") or nd.get("vix_fires") or ev:
+        if nd["F"] or nd["watch"] or nd.get("levels") or nd.get("ihs") or nd.get("ihs_gone") or nd.get("forming") or nd.get("vix_fires") or ev:
             late = datetime.datetime.now(ZoneInfo("America/Chicago")).hour >= 15   # the 16:30 run: act tomorrow
+            # phone texts (2026-12-02): each event reaches this block once (pattern state file, 30-day F memory), so each texts once;
+            # a pattern whose valid time has passed still shows in Discord but does not text
+            for x in nd.get("ihs", []):
+                if x.get("qty", 0) >= 1 and "passed" not in x.get("valid", ""): (send_sms or sms)(streaks.sms_pattern(x, (nd.get("streaks") or {}).get(x["sym"])))
+            for r in nd["F"]: (send_sms or sms)(f"LEDGER SETUP F: {r['sym']} ${r['px']:,.2f}, target ${r['tgt']:,.0f}. The card is in Discord. You place any order yourself.")
+            for x in nd.get("ihs_gone", []): (send_sms or sms)(f"LEDGER: {x['sym']} Pattern #7 ({x['tf']}, alerted {x['at'][5:10]}) INVALIDATED. Closed ${x['close']:,.2f} under the stop ${x['stop']:,.2f}.")
             msg = summary(nd, ev_open, ev_closed, title=("NEW TRADE" if (nd["F"] or nd.get("vix_fires")) else "UPDATE")
                           + (" · AFTER CLOSE · for tomorrow" if late else ""))
             send_tg(msg)
@@ -1975,6 +1999,21 @@ def discord_file(text, png, route=None, name="chart.png"):
         print(f"discord chart failed: {str(e)[:60]}"); return discord(text, route)
 
 
+def sms(text):
+    """A text message through Twilio. Off until TWILIO_SID, TWILIO_TOKEN, TWILIO_FROM and SMS_TO are all in the env file
+    (never in the repo); until then Telegram is the phone alert, as before."""
+    sid, tok, frm, to = (os.environ.get(k) for k in ("TWILIO_SID", "TWILIO_TOKEN", "TWILIO_FROM", "SMS_TO"))
+    if not (sid and tok and frm and to): return False
+    try:
+        urllib.request.urlopen(urllib.request.Request(
+            f"https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json", data=urllib.parse.urlencode(dict(To=to, From=frm, Body=text[:300])).encode(),
+            headers={"Authorization": "Basic " + base64.b64encode(f"{sid}:{tok}".encode()).decode()}), timeout=20).read()
+        _SENT[0] += 1; return True
+    except Exception as e:
+        print(f"sms failed: {str(e)[:60]}"); _SENT[1] += 1
+        return False
+
+
 def notify(text, route=None, discord_too=True):
     if discord_too: discord(text, route)
     tok, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT")
@@ -2064,7 +2103,8 @@ def writeup(d, m, pre=True):
     if rows: W += [""] + direction_index_lines(rows)
     if (d.get("trend") or {}).get("state"):   # a different rule from the direction check: daily AND 4-hour EMAs, held 3 days
         W += ["", "<b>Trend flag</b> · a separate, slower rule"] + trend_lines(d["trend"])[:1]
-    if rows and direction_stock_lines(rows): W += ["", "<b>2 · STOCK DIRECTION</b>"] + direction_stock_lines(rows) + [DIRECTION_NOTE]
+    sk = streaks.stock_lines([r for s, r in (d.get("streaks") or {}).items() if s in DIRECTION_SYMS])   # 2026-12-02: arrows and streaks, no averages
+    if sk: W += ["", "<b>2 · STOCK DIRECTION</b>"] + sk
     bb = d.get("bubble")
     if bb and bb["phase"] > 1:
         ph = bb["phases"][bb["phase"] - 1]
@@ -2327,6 +2367,7 @@ def summary(d, open_, closed=(), parts=False, title="TRADE REPORT", closed_days=
         else:
             B.append(shares)
         B.append(f"TARGET ${r['tgt']:,.0f} · +{r['up']:.0f}%")
+        B += streaks.card_lines((d.get("streaks") or {}).get(sym))
         B.append("EXIT: at the target the stop moves up to it · else sell after 1 year · calls: sell 30 days before expiry")
         p = panic_day(sym)
         if p: B.append(f"⚠ PANIC SELL {p[0][5:]}: {p[1]:.0f}% ON {p[2]:.1f}× VOLUME · <i>these usually keep lagging a month</i>")
@@ -2347,15 +2388,22 @@ def summary(d, open_, closed=(), parts=False, title="TRADE REPORT", closed_days=
                "<i>get ready, not a buy · check it in #ask-ledger when it fires</i>", ""]
     for x in d.get("ihs", []):   # a full ticket: what, how many, what price, when too late, stop, dollars at risk
         q = x.get("qty", 0)
-        W_ += [f"<b>📐 PATTERN #7 · PAPER TEST · {x['sym']} · SHARES · {x['tf']}</b>",
-               f"Inverse H&S broke ${x['neck']:,.2f} · price as of {x.get('asof', x['at'])}"]
+        sk = streaks.card_lines((d.get("streaks") or {}).get(x["sym"]))
+        W_ += [f"<b>🔔 PATTERN #7 · BULLISH BREAKOUT · PAPER TEST</b>",
+               f"<b>{x['sym']}</b> · Inverse head and shoulders · {x['tf']} · SHARES",
+               f"Closed over ${x['neck']:,.2f} · confirmed {x['at'][5:10]} {x.get('asof', x['at'])} (bar close)"]
         if q < 1:
             W_ += [f"<b>PASS</b> · 1 share ${x['entry']:,.2f} is over the ${x.get('cap', 0):,.0f} cap", ""]; continue
         W_ += [f"ORDER · BUY {q} SHARE{'S' if q != 1 else ''} · LIMIT ${x['entry']:,.2f} · DON'T CHASE ABOVE ${x['chase']:,.2f}",
                f"INITIAL STOP ${x['stop']:,.2f} · RISK ${x['risk']:,.2f}/SHARE · ${q * x['risk']:,.0f} TOTAL",
                f"TRAIL ACTIVATES ${x['target']:,.2f} · then trail ${x['trail']:,.2f} under the highest {x['tf'].lower()} close",
+               *sk,
                f"VALID UNTIL {x.get('valid', 'the next bar')} · " + '<a href="https://arringtonc.github.io/stockcharter-scan/#charts">chart</a>',
-               "<i>paper test · not a buy card · place any order yourself</i>", ""]
+               "<i>paper test · not validated · not a buy card · place any order yourself</i>", ""]
+    for x in d.get("ihs_gone", []):
+        W_ += [f"<b>❌ PATTERN #7 INVALIDATED · {x['sym']} · {x['tf']}</b>",
+               f"Closed ${x['close']:,.2f} at {x['when']}, under the stop ${x['stop']:,.2f}",
+               f"<i>the paper alert from {x['at'][5:10]} is over</i>", ""]
     for w in d.get("watch", []):
         W_ += [f"<b>👀 SETUP G · WATCH {w['sym']} ${w['close']:,.2f}</b>" + (" · CORE" if w["sym"] in CORE else ""),
                f"CHANNEL BREAKOUT {w['date'][5:]} · OVER ${w['base_high']:,.2f}",
@@ -2451,8 +2499,8 @@ if __name__ == "__main__":
     except Exception as e: d["filings"] = []; d["errors"].append(f"filings: {str(e)[:40]}")
     try: d["forming"] = new_forming(d)
     except Exception as e: d["forming"] = []; d["errors"].append(f"forming: {str(e)[:40]}")
-    try: d["ihs"] = check_ihs()
-    except Exception as e: d["ihs"] = []; d["errors"].append(f"ihs: {str(e)[:40]}")
+    try: d["ihs"], d["ihs_gone"] = check_ihs()
+    except Exception as e: d["ihs"] = []; d["ihs_gone"] = []; d["errors"].append(f"ihs: {str(e)[:40]}")
     try: d["levels"] = check_levels()
     except Exception as e: d["levels"] = []; d["errors"].append(f"levels: {str(e)[:40]}")
     try: d["watch"] = watch_patterns(d)
@@ -2466,6 +2514,7 @@ if __name__ == "__main__":
     try: d["trend"] = trend(d)
     except Exception as e: d["errors"].append(f"trend: {str(e)[:40]}")
     d["direction"] = direction()
+    d["streaks"] = streak_rows(DIRECTION_SYMS + [r["sym"] for r in d.get("F", [])])
     try: d["sp500"] = sp500_changes()
     except Exception as e: d["sp500"] = []; d["errors"].append(f"sp500: {str(e)[:40]}")
     hist = json.load(open(HIST)) if os.path.exists(HIST) else []

@@ -189,11 +189,29 @@ def _live(mins):   # the same shape as 15-minute bars over 3 days; the break is 
     q = dict(close=[cl[j // 2] for j in range(58)], high=[hi[j // 2] for j in range(58)], low=[lo[j // 2] for j in range(58)])
     tmp = tempfile.mkdtemp(); S.IHS_STATE, S.IHS_LOG = os.path.join(tmp, "s"), os.path.join(tmp, "l"); real = S.get
     S.get = lambda u: dict(chart=dict(result=[dict(timestamp=[int(t.timestamp()) for t in ts], indicators=dict(quote=[q]))]))
-    try: return [x for x in S.check_ihs(("SPY",), now=ts[56] + datetime.timedelta(minutes=mins)) if x["tf"] == "30-MIN"]
+    try:
+        hits, gone = S.check_ihs(("SPY",), now=ts[56] + datetime.timedelta(minutes=mins))
+        if mins == 32:   # one more finished bar closes under the stop: the same alert is invalidated, once
+            ts.append(ts[-1] + datetime.timedelta(minutes=15)); q["close"].append(90.0); q["high"].append(100.0); q["low"].append(90.0)
+            g0, g1, g2 = (S.check_ihs(("SPY",), now=ts[-1] + datetime.timedelta(minutes=m))[1] for m in (20, 35, 65))   # bar unfinished, finished, later
+            assert not g0 and [x["tf"] for x in g1].count("30-MIN") == 1 and g1[0]["close"] == 90.0 and not g2 and not gone, (g0, g1, g2)
+            assert "PATTERN #7 INVALIDATED · SPY" in S.summary(base(ihs_gone=g1), [], parts=True)["watch"]
+        return [x for x in hits if x["tf"] == "30-MIN"]
     finally: S.get = real
 assert not _live(2), "a 2-minute-old bar must not alert"
 _x = _live(32); assert len(_x) == 1 and _x[0]["asof"] == "10:00 AM CT" and _x[0]["valid"] == "10:30 AM CT", _x
-assert "already passed" in _live(95)[0]["valid"]
+_old = _live(95)[0]; assert "already passed" in _old["valid"]
+# the card carries the short-term direction; a live pattern, a Setup F fire and an invalidation each text the phone once; an expired one does not
+_sk = {"QQQ": ["QQQ", [1, 1, -1], -1, 2, "", "2026-12-01"], "CHEAP": ["CHEAP", [1, 1, 1], 3, 0, "high", "2026-12-01"]}
+w = S.summary(base(ihs=[x], streaks=_sk), [], parts=True)["watch"]
+assert "BULLISH BREAKOUT · PAPER TEST" in w and "🟢▲🟢▲🔴▼ · DOWN 1 day in a row · ended a 2-day UP streak" in w and "AGAINST the short-term direction" in w and "confirmed 10-02 8:30 AM CT" in w
+assert "WITH the short-term direction" in S.summary(base(F=[dict(sym="CHEAP", px=19, tgt=25, up=30)], streaks=_sk), [], parts=True)["trades"]
+S.SENT = os.path.join(tempfile.mkdtemp(), "sent.json"); _txt = []
+_dd = base(ihs=[x, {**x, "sym": "SPY", "valid": _old["valid"]}], ihs_gone=[dict(sym="SPY", tf="30-MIN", at="2026-11-30 09:30", stop=695.47, close=690.0, when="1:00 PM CT")],
+           F=[dict(sym="CHEAP", px=19, tgt=25, up=30)], streaks=_sk)
+S.dispatch(_dd, [], [], 0, send_tg=lambda t: None, send_dc=lambda t, r: None, send_sms=_txt.append)
+assert len(_txt) == 3 and "QQQ Pattern #7" in _txt[0] and "SETUP F: CHEAP" in _txt[1] and "INVALIDATED" in _txt[2] and all(len(t) < 300 for t in _txt), _txt
+assert S.sms("x") is False   # no Twilio settings: nothing is sent
 print("ihs ok")
 
 # company filings show in the market report, with plain words for the 8-K items
@@ -220,6 +238,8 @@ assert "30 trading days · since Oct 20 · price above both averages" in S._dir_
 assert "1 trading day · since Nov 30 · <b>NEW TREND" in S._dir_row("TSLA", False, 1, "2026-11-30") and "NEW TREND" not in S._dir_row("TSLA", False, 2, "2026-11-27")
 assert S.direction_lines([]) == [] and "calls go WITH" in "\n".join(S.direction_lines([("QQQ", False, 4, "2026-01-05")]))
 assert S.direction_stock_lines([("QQQ", False, 4, "2026-01-05")]) == []
-_w = "\n".join(S.writeup(base(direction=[r, ("SPY", False, 5, "2026-11-18"), ("NVDA", True, 29, "2026-10-16")], trend=dict(state="down", since="2026-11-05")), {}, True))
+_w = "\n".join(S.writeup(base(direction=[r, ("SPY", False, 5, "2026-11-18"), ("NVDA", True, 29, "2026-10-16")], trend=dict(state="down", since="2026-11-05"),
+                              streaks={"NVDA": ["NVDA", [-1, -1, 1], 1, -2, "", "2026-12-01"], "QQQ": ["QQQ", [1, 1, 1], 3, 0, "", "2026-12-01"]}), {}, True))
+assert "<b>NVDA</b> 🔴▼🔴▼🟢▲ · UP 1 day in a row · ended a 2-day DOWN streak" in _w and "1 of 1 closed UP last session" in _w and "stocks are UP" not in _w
 assert _w.index("1 · MARKET DIRECTION") < _w.index("Trend flag") < _w.index("2 · STOCK DIRECTION") < _w.index("4 · TRADE SETUPS") and "QQQ TREND: DOWN" in _w
 print("direction ok")
