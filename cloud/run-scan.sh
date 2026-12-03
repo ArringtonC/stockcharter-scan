@@ -35,6 +35,8 @@ python3 opportunities.py nightly || echo "opportunities failed"       # after th
 python3 hedge_watch.py nightly || echo "hedge watch failed"             # paper only: forward log of the Phase-3 put hedge idea (V2 vs V1 vs random) -> docs/hedge-log.json
 python3 calls_paper.py daily || echo "calls paper daily failed"   # paper only: new F episodes and G1 events -> queued call entries
 python3 portfolio_manager.py || echo "portfolio manager failed"   # paper only: F V1, Shadow C, F CAP 70, F FULL S&P books
+python3 signal_log.py || echo "signal log failed"                 # information only: dated log of every signal change -> docs/signal-changes.jsonl (a scan is read once)
+python3 catalysts.py || echo "catalysts failed"                   # information only: dated research reminders from catalysts.json, each sent once
 git add docs/ trades.csv
 git diff --cached --quiet && { echo "no change"; exit 0; }
 git commit -q -m "scan $(date -u '+%F %H:%M')"
