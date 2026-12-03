@@ -1979,5 +1979,27 @@
    "ZS"
   ],
   "S": []
+ },
+ {
+  "date": "2026-12-03",
+  "vix": 21.559999465942383,
+  "regime": "ELEVATED",
+  "vix_fires": false,
+  "F": [],
+  "D": [
+   "TSLA",
+   "PLTR",
+   "HPQ",
+   "OKTA",
+   "MRNA",
+   "BMY",
+   "PYPL",
+   "PANW",
+   "DOCU"
+  ],
+  "C": [
+   "ZS"
+  ],
+  "S": []
  }
 ]
