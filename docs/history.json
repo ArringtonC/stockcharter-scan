@@ -1982,25 +1982,24 @@
  },
  {
   "date": "2026-12-03",
-  "vix": 20.040000915527344,
-  "regime": "ELEVATED",
+  "vix": 19.399999618530273,
+  "regime": "NORMAL",
   "vix_fires": false,
   "F": [],
   "D": [
    "TSLA",
    "PLTR",
    "HPQ",
-   "MRNA",
-   "OKTA",
-   "PYPL",
-   "PANW",
-   "DOCU"
+   "U"
   ],
   "C": [
+   "PANW",
+   "OKTA",
    "ZS"
   ],
   "S": [
    "CRM",
+   "ADBE",
    "NOW"
   ]
  }

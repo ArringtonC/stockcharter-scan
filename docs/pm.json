@@ -7,54 +7,54 @@
   "f": {
    "name": "F V1",
    "exit": "252",
-   "equity": 95711.09,
-   "ret": -0.0429,
-   "dd": -0.0605,
-   "spy_value": 75868.51,
+   "equity": 96605.7,
+   "ret": -0.0339,
+   "dd": -0.0518,
+   "spy_value": 76411.19,
    "spy_units": 103.4462,
    "cash": 0.0,
-   "exposure": 0.2073,
+   "exposure": 0.209,
    "realized": 0,
-   "unrealized": -568.27,
+   "unrealized": -216.34,
    "positions": [
     {
      "sym": "ZS",
      "q": 32,
      "entry": 211.66,
-     "now": 300.17,
+     "now": 303.58,
      "opened": "2026-10-20",
      "tgt": 336.99,
      "armed": false,
-     "pl": 2832.11,
-     "ret": 0.4181,
+     "pl": 2941.39,
+     "ret": 0.4343,
      "sessions": 30,
-     "value": 9605.28
+     "value": 9714.56
     },
     {
      "sym": "NOW",
      "q": 46,
      "entry": 149.4,
-     "now": 84.13,
+     "now": 86.07,
      "opened": "2026-10-20",
      "tgt": 192.97,
      "armed": false,
-     "pl": -3002.39,
-     "ret": -0.4369,
+     "pl": -2913.38,
+     "ret": -0.4239,
      "sessions": 30,
-     "value": 3869.98
+     "value": 3958.99
     },
     {
      "sym": "SHOP",
      "q": 46,
      "entry": 147.07,
-     "now": 138.42,
+     "now": 141.76,
      "opened": "2026-11-04",
      "tgt": 180.88,
      "armed": false,
-     "pl": -397.99,
-     "ret": -0.0588,
+     "pl": -244.35,
+     "ret": -0.0361,
      "sessions": 19,
-     "value": 6367.32
+     "value": 6520.96
     }
    ],
    "pending": [],
@@ -360,7 +360,7 @@
     ],
     [
      "2026-12-03",
-     95711.09
+     96605.7
     ]
    ],
    "last_decision": "2026-12-02",
@@ -369,54 +369,54 @@
   "c": {
    "name": "SHADOW C",
    "exit": "C",
-   "equity": 95720.58,
-   "ret": -0.0428,
-   "dd": -0.0605,
-   "spy_value": 75878.01,
+   "equity": 96615.26,
+   "ret": -0.0338,
+   "dd": -0.0518,
+   "spy_value": 76420.76,
    "spy_units": 103.4592,
    "cash": 0.0,
-   "exposure": 0.2073,
+   "exposure": 0.209,
    "realized": 0,
-   "unrealized": -558.37,
+   "unrealized": -206.43,
    "positions": [
     {
      "sym": "ZS",
      "q": 32,
      "entry": 211.66,
-     "now": 300.17,
+     "now": 303.58,
      "opened": "2026-10-20",
      "tgt": 336.99,
      "armed": false,
-     "pl": 2832.11,
-     "ret": 0.4181,
+     "pl": 2941.39,
+     "ret": 0.4343,
      "sessions": 30,
-     "value": 9605.28
+     "value": 9714.56
     },
     {
      "sym": "NOW",
      "q": 46,
      "entry": 149.17,
-     "now": 84.13,
+     "now": 86.07,
      "opened": "2026-10-20",
      "tgt": 192.97,
      "armed": false,
-     "pl": -2991.8,
-     "ret": -0.436,
+     "pl": -2902.78,
+     "ret": -0.423,
      "sessions": 30,
-     "value": 3869.98
+     "value": 3958.99
     },
     {
      "sym": "SHOP",
      "q": 46,
      "entry": 147.09,
-     "now": 138.42,
+     "now": 141.76,
      "opened": "2026-11-04",
      "tgt": 180.88,
      "armed": false,
-     "pl": -398.68,
-     "ret": -0.0589,
+     "pl": -245.04,
+     "ret": -0.0362,
      "sessions": 19,
-     "value": 6367.32
+     "value": 6520.96
     }
    ],
    "pending": [],
@@ -722,7 +722,7 @@
     ],
     [
      "2026-12-03",
-     95720.58
+     96615.26
     ]
    ],
    "last_decision": "2026-12-02",
@@ -731,54 +731,54 @@
   "x": {
    "name": "F CAP 70",
    "exit": "252",
-   "equity": 95710.42,
-   "ret": -0.0429,
-   "dd": -0.0605,
-   "spy_value": 75867.85,
+   "equity": 96605.04,
+   "ret": -0.0339,
+   "dd": -0.0518,
+   "spy_value": 76410.53,
    "spy_units": 103.4453,
    "cash": 0.0,
-   "exposure": 0.2073,
+   "exposure": 0.209,
    "realized": 0,
-   "unrealized": -568.96,
+   "unrealized": -217.03,
    "positions": [
     {
      "sym": "ZS",
      "q": 32,
      "entry": 211.66,
-     "now": 300.17,
+     "now": 303.58,
      "opened": "2026-10-20",
      "tgt": 336.99,
      "armed": false,
-     "pl": 2832.11,
-     "ret": 0.4181,
+     "pl": 2941.39,
+     "ret": 0.4343,
      "sessions": 30,
-     "value": 9605.28
+     "value": 9714.56
     },
     {
      "sym": "NOW",
      "q": 46,
      "entry": 149.4,
-     "now": 84.13,
+     "now": 86.07,
      "opened": "2026-10-20",
      "tgt": 192.97,
      "armed": false,
-     "pl": -3002.39,
-     "ret": -0.4369,
+     "pl": -2913.38,
+     "ret": -0.4239,
      "sessions": 30,
-     "value": 3869.98
+     "value": 3958.99
     },
     {
      "sym": "SHOP",
      "q": 46,
      "entry": 147.09,
-     "now": 138.42,
+     "now": 141.76,
      "opened": "2026-11-04",
      "tgt": 180.88,
      "armed": false,
-     "pl": -398.68,
-     "ret": -0.0589,
+     "pl": -245.04,
+     "ret": -0.0362,
      "sessions": 19,
-     "value": 6367.32
+     "value": 6520.96
     }
    ],
    "pending": [],
@@ -1084,7 +1084,7 @@
     ],
     [
      "2026-12-03",
-     95710.42
+     96605.04
     ]
    ],
    "last_decision": "2026-12-02",
@@ -1093,67 +1093,67 @@
   "s": {
    "name": "F FULL S&P",
    "exit": "252",
-   "equity": 95294.76,
-   "ret": -0.0471,
-   "dd": -0.0676,
-   "spy_value": 70931.28,
+   "equity": 96467.31,
+   "ret": -0.0353,
+   "dd": -0.0562,
+   "spy_value": 71438.65,
    "spy_units": 96.7144,
    "cash": 0.0,
-   "exposure": 0.2557,
+   "exposure": 0.2595,
    "realized": 0,
-   "unrealized": -1899.49,
+   "unrealized": -1234.31,
    "positions": [
     {
      "sym": "P",
      "q": 56,
      "entry": 124.66,
-     "now": 111.62,
+     "now": 118.26,
      "opened": "2026-10-26",
      "tgt": 157.57,
      "armed": false,
-     "pl": -730.49,
-     "ret": -0.1046,
+     "pl": -358.65,
+     "ret": -0.0514,
      "sessions": 26,
-     "value": 6250.72
+     "value": 6622.56
     },
     {
      "sym": "COF",
      "q": 34,
      "entry": 208.89,
-     "now": 179.76,
+     "now": 178.74,
      "opened": "2026-10-29",
      "tgt": 256.63,
      "armed": false,
-     "pl": -990.38,
-     "ret": -0.1394,
+     "pl": -1025.05,
+     "ret": -0.1443,
      "sessions": 23,
-     "value": 6111.84
+     "value": 6077.16
     },
     {
      "sym": "STLD",
      "q": 29,
      "entry": 223.14,
-     "now": 223.04,
+     "now": 224.15,
      "opened": "2026-11-06",
      "tgt": 287.4,
      "armed": false,
-     "pl": -2.98,
-     "ret": -0.0005,
+     "pl": 29.35,
+     "ret": 0.0045,
      "sessions": 17,
-     "value": 6468.16
+     "value": 6500.49
     },
     {
      "sym": "MPWR",
      "q": 4,
      "entry": 1427.1,
-     "now": 1383.19,
+     "now": 1457.11,
      "opened": "2026-11-11",
      "tgt": 1708.96,
      "armed": false,
-     "pl": -175.64,
-     "ret": -0.0308,
+     "pl": 120.04,
+     "ret": 0.021,
      "sessions": 14,
-     "value": 5532.76
+     "value": 5828.44
     }
    ],
    "pending": [],
@@ -1497,7 +1497,7 @@
     ],
     [
      "2026-12-03",
-     95294.76
+     96467.31
     ]
    ],
    "last_decision": "2026-12-02",
