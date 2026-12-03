@@ -1,19 +1,19 @@
 {
  "date": "2026-12-03",
- "stamp": "2026-12-03 17:30 UTC",
+ "stamp": "2026-12-03 19:00 UTC",
  "universe": 63,
  "scanned": 63,
- "vix": 18.3799991607666,
+ "vix": 19.049999237060547,
  "vix5": [
   23.809999465942383,
   21.959999084472656,
   19.260000228881836,
   18.3799991607666,
-  18.3799991607666
+  19.049999237060547
  ],
  "vix_hi10": 35.88999938964844,
- "qqq": 673.5762939453125,
- "qdd": -11.331869815765671,
+ "qqq": 670.719970703125,
+ "qdd": -11.707870045232028,
  "regime": "NORMAL",
  "advice": "Setup F adds the most here (+10.76pp vs baseline). It pays more at 25+. No shorts.",
  "peaked": true,
@@ -23,51 +23,51 @@
  "D": [
   {
    "sym": "TSLA",
-   "px": 427.3074951171875,
-   "dd": 14.338049712397682,
-   "rsi": 63.361309329441205,
-   "up": 16.73794451825923
+   "px": 426.80999755859375,
+   "dd": 14.437782601755899,
+   "rsi": 63.23435884259562,
+   "up": 16.874016406746595
+  },
+  {
+   "sym": "MRNA",
+   "px": 240.97000122070312,
+   "dd": 14.184468769148207,
+   "rsi": 55.79942203567215,
+   "up": 16.529022853672792
   },
   {
    "sym": "PLTR",
-   "px": 183.61000061035156,
-   "dd": 13.773833706574369,
-   "rsi": 58.38425240580679,
-   "up": 15.974076430236185
-  },
-  {
-   "sym": "HPQ",
-   "px": 31.584999084472656,
-   "dd": 12.820868110551887,
-   "rsi": 56.99314456831429,
-   "up": 14.706349825563802
+   "px": 182.74000549316406,
+   "dd": 14.182397202025099,
+   "rsi": 57.68120333013124,
+   "up": 16.52620993785179
   },
   {
    "sym": "U",
-   "px": 50.790000915527344,
-   "dd": 6.403756589342158,
-   "rsi": 56.816500028083226,
-   "up": 6.841894883799315
+   "px": 50.60499954223633,
+   "dd": 6.7446786853005865,
+   "rsi": 56.317178024963575,
+   "up": 7.2324866723047165
   }
  ],
  "C": [
   {
    "sym": "OKTA",
-   "px": 242.4199981689453,
+   "px": 235.5,
    "tgt": 244.98989868164062,
-   "up": 1.0601025212880089
+   "up": 4.029680968849525
   },
   {
    "sym": "ZS",
-   "px": 308.57501220703125,
+   "px": 305.3999938964844,
    "tgt": 309.5799865722656,
-   "up": 0.32568235452588024
+   "up": 1.368694420209482
   },
   {
    "sym": "PANW",
-   "px": 472.9201965332031,
+   "px": 469.7250061035156,
    "tgt": 474.2799987792969,
-   "up": 0.28753313054969976
+   "up": 0.9697147515236759
   }
  ],
  "S": [],
@@ -258,10 +258,10 @@
   {
    "sym": "XLC",
    "name": "Communications",
-   "px": 108.76499938964844,
-   "gap": -2.537473383458755,
+   "px": 108.5999984741211,
+   "gap": -2.5418862338288717,
    "up": false,
-   "rel": 9.167059524977494,
+   "rel": 9.218491212050338,
    "rank": 1,
    "d_week": 5,
    "d_month": 9,
@@ -337,17 +337,171 @@
    "churn": "6 of 9"
   },
   {
-   "sym": "XLY",
-   "name": "Consumer Disc",
-   "px": 120.94999694824219,
-   "gap": 0.9691802797742843,
+   "sym": "XLP",
+   "name": "Staples",
+   "px": 91.56500244140625,
+   "gap": 4.049730238696414,
    "up": true,
-   "rel": 5.031356071011617,
+   "rel": 5.0999957983477895,
    "rank": 2,
-   "d_week": 3,
-   "d_month": 3,
+   "d_week": -1,
+   "d_month": 0,
    "track": [
     2,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    6,
+    6
+   ],
+   "hold": [
+    {
+     "sym": "WMT",
+     "name": "Walmart Inc",
+     "pct": 11.14
+    },
+    {
+     "sym": "COST",
+     "name": "Costco Wholesale Corp",
+     "pct": 9.09
+    },
+    {
+     "sym": "PG",
+     "name": "Procter & Gamble Co",
+     "pct": 7.6
+    },
+    {
+     "sym": "KO",
+     "name": "Coca-Cola Co",
+     "pct": 7.37
+    },
+    {
+     "sym": "PM",
+     "name": "Philip Morris International Inc",
+     "pct": 6.59
+    },
+    {
+     "sym": "MO",
+     "name": "Altria Group Inc",
+     "pct": 4.7
+    },
+    {
+     "sym": "CL",
+     "name": "Colgate-Palmolive Co",
+     "pct": 4.42
+    },
+    {
+     "sym": "MDLZ",
+     "name": "Mondelez International Inc Class A",
+     "pct": 4.25
+    },
+    {
+     "sym": "PEP",
+     "name": "PepsiCo Inc",
+     "pct": 4.11
+    },
+    {
+     "sym": "TGT",
+     "name": "Target Corp",
+     "pct": 4.0
+    }
+   ],
+   "ours": [],
+   "churn": "6 of 9"
+  },
+  {
+   "sym": "XLU",
+   "name": "Utilities",
+   "px": 44.67499923706055,
+   "gap": -0.8603655274018185,
+   "up": false,
+   "rel": 5.050511353248055,
+   "rank": 3,
+   "d_week": 1,
+   "d_month": 4,
+   "track": [
+    3,
+    4,
+    1,
+    7,
+    7,
+    2,
+    4,
+    5,
+    8,
+    7
+   ],
+   "hold": [
+    {
+     "sym": "NEE",
+     "name": "NextEra Energy Inc",
+     "pct": 12.77
+    },
+    {
+     "sym": "SO",
+     "name": "Southern Co",
+     "pct": 7.88
+    },
+    {
+     "sym": "DUK",
+     "name": "Duke Energy Corp",
+     "pct": 7.26
+    },
+    {
+     "sym": "CEG",
+     "name": "Constellation Energy Corp",
+     "pct": 6.32
+    },
+    {
+     "sym": "AEP",
+     "name": "American Electric Power Co Inc",
+     "pct": 5.18
+    },
+    {
+     "sym": "D",
+     "name": "Dominion Energy Inc",
+     "pct": 4.28
+    },
+    {
+     "sym": "SRE",
+     "name": "Sempra",
+     "pct": 4.11
+    },
+    {
+     "sym": "ETR",
+     "name": "Entergy Corp",
+     "pct": 3.76
+    },
+    {
+     "sym": "XEL",
+     "name": "Xcel Energy Inc",
+     "pct": 3.65
+    },
+    {
+     "sym": "EXC",
+     "name": "Exelon Corp",
+     "pct": 3.48
+    }
+   ],
+   "ours": [],
+   "churn": "6 of 9"
+  },
+  {
+   "sym": "XLY",
+   "name": "Consumer Disc",
+   "px": 120.70999908447266,
+   "gap": 0.9631318393729771,
+   "up": true,
+   "rel": 5.04089694364116,
+   "rank": 4,
+   "d_week": 1,
+   "d_month": 1,
+   "track": [
+    4,
     5,
     3,
     3,
@@ -417,166 +571,12 @@
    "churn": "6 of 9"
   },
   {
-   "sym": "XLP",
-   "name": "Staples",
-   "px": 91.23500061035156,
-   "gap": 4.038575791447641,
-   "up": true,
-   "rel": 4.514908471724399,
-   "rank": 3,
-   "d_week": -2,
-   "d_month": -1,
-   "track": [
-    3,
-    1,
-    2,
-    2,
-    2,
-    3,
-    3,
-    3,
-    6,
-    6
-   ],
-   "hold": [
-    {
-     "sym": "WMT",
-     "name": "Walmart Inc",
-     "pct": 11.14
-    },
-    {
-     "sym": "COST",
-     "name": "Costco Wholesale Corp",
-     "pct": 9.09
-    },
-    {
-     "sym": "PG",
-     "name": "Procter & Gamble Co",
-     "pct": 7.6
-    },
-    {
-     "sym": "KO",
-     "name": "Coca-Cola Co",
-     "pct": 7.37
-    },
-    {
-     "sym": "PM",
-     "name": "Philip Morris International Inc",
-     "pct": 6.59
-    },
-    {
-     "sym": "MO",
-     "name": "Altria Group Inc",
-     "pct": 4.7
-    },
-    {
-     "sym": "CL",
-     "name": "Colgate-Palmolive Co",
-     "pct": 4.42
-    },
-    {
-     "sym": "MDLZ",
-     "name": "Mondelez International Inc Class A",
-     "pct": 4.25
-    },
-    {
-     "sym": "PEP",
-     "name": "PepsiCo Inc",
-     "pct": 4.11
-    },
-    {
-     "sym": "TGT",
-     "name": "Target Corp",
-     "pct": 4.0
-    }
-   ],
-   "ours": [],
-   "churn": "6 of 9"
-  },
-  {
-   "sym": "XLU",
-   "name": "Utilities",
-   "px": 44.429901123046875,
-   "gap": -0.8769236802143143,
-   "up": false,
-   "rel": 4.271938946844989,
-   "rank": 4,
-   "d_week": 0,
-   "d_month": 3,
-   "track": [
-    4,
-    4,
-    1,
-    7,
-    7,
-    2,
-    4,
-    5,
-    8,
-    7
-   ],
-   "hold": [
-    {
-     "sym": "NEE",
-     "name": "NextEra Energy Inc",
-     "pct": 12.77
-    },
-    {
-     "sym": "SO",
-     "name": "Southern Co",
-     "pct": 7.88
-    },
-    {
-     "sym": "DUK",
-     "name": "Duke Energy Corp",
-     "pct": 7.26
-    },
-    {
-     "sym": "CEG",
-     "name": "Constellation Energy Corp",
-     "pct": 6.32
-    },
-    {
-     "sym": "AEP",
-     "name": "American Electric Power Co Inc",
-     "pct": 5.18
-    },
-    {
-     "sym": "D",
-     "name": "Dominion Energy Inc",
-     "pct": 4.28
-    },
-    {
-     "sym": "SRE",
-     "name": "Sempra",
-     "pct": 4.11
-    },
-    {
-     "sym": "ETR",
-     "name": "Entergy Corp",
-     "pct": 3.76
-    },
-    {
-     "sym": "XEL",
-     "name": "Xcel Energy Inc",
-     "pct": 3.65
-    },
-    {
-     "sym": "EXC",
-     "name": "Exelon Corp",
-     "pct": 3.48
-    }
-   ],
-   "ours": [],
-   "churn": "6 of 9"
-  },
-  {
    "sym": "XLI",
    "name": "Industrials",
-   "px": 172.85000610351562,
-   "gap": -0.8580148487215222,
+   "px": 172.49000549316406,
+   "gap": -0.8642446910962942,
    "up": false,
-   "rel": 2.839110214558205,
+   "rel": 2.843067097386598,
    "rank": 5,
    "d_week": 4,
    "d_month": 4,
@@ -650,10 +650,10 @@
   {
    "sym": "XLRE",
    "name": "Real Estate",
-   "px": 43.67900085449219,
-   "gap": 0.19898496394616938,
+   "px": 43.81990051269531,
+   "gap": 0.20851170369724503,
    "up": true,
-   "rel": 1.966660621358196,
+   "rel": 2.503397292774512,
    "rank": 6,
    "d_week": -4,
    "d_month": -3,
@@ -725,94 +725,17 @@
    "churn": "6 of 9"
   },
   {
-   "sym": "XLF",
-   "name": "Financials",
-   "px": 56.54499816894531,
-   "gap": 2.7195822130294367,
-   "up": true,
-   "rel": 0.8182249806674258,
-   "rank": 7,
-   "d_week": 0,
-   "d_month": -3,
-   "track": [
-    7,
-    7,
-    5,
-    4,
-    4,
-    7,
-    6,
-    11,
-    10,
-    10
-   ],
-   "hold": [
-    {
-     "sym": "BRK-B",
-     "name": "Berkshire Hathaway Inc Class B",
-     "pct": 12.68
-    },
-    {
-     "sym": "JPM",
-     "name": "JPMorgan Chase & Co",
-     "pct": 11.24
-    },
-    {
-     "sym": "V",
-     "name": "Visa Inc Class A",
-     "pct": 8.84
-    },
-    {
-     "sym": "MA",
-     "name": "Mastercard Inc Class A",
-     "pct": 6.47
-    },
-    {
-     "sym": "BAC",
-     "name": "Bank of America Corp",
-     "pct": 4.08
-    },
-    {
-     "sym": "GS",
-     "name": "The Goldman Sachs Group Inc",
-     "pct": 3.27
-    },
-    {
-     "sym": "WFC",
-     "name": "Wells Fargo & Co",
-     "pct": 3.16
-    },
-    {
-     "sym": "MS",
-     "name": "Morgan Stanley",
-     "pct": 2.76
-    },
-    {
-     "sym": "C",
-     "name": "Citigroup Inc",
-     "pct": 2.58
-    },
-    {
-     "sym": "AXP",
-     "name": "American Express Co",
-     "pct": 2.11
-    }
-   ],
-   "ours": [],
-   "churn": "6 of 9"
-  },
-  {
    "sym": "XLB",
    "name": "Materials",
-   "px": 51.9900016784668,
-   "gap": 1.5295492813957479,
+   "px": 52.08000183105469,
+   "gap": 1.5347351682447608,
    "up": true,
-   "rel": 0.8051469497836306,
-   "rank": 8,
-   "d_week": 0,
-   "d_month": -2,
+   "rel": 1.1903727506343609,
+   "rank": 7,
+   "d_week": 1,
+   "d_month": -1,
    "track": [
-    8,
+    7,
     8,
     8,
     5,
@@ -879,12 +802,89 @@
    "churn": "6 of 9"
   },
   {
+   "sym": "XLF",
+   "name": "Financials",
+   "px": 56.53499984741211,
+   "gap": 2.719055106665258,
+   "up": true,
+   "rel": 1.0148326551376985,
+   "rank": 8,
+   "d_week": -1,
+   "d_month": -4,
+   "track": [
+    8,
+    7,
+    5,
+    4,
+    4,
+    7,
+    6,
+    11,
+    10,
+    10
+   ],
+   "hold": [
+    {
+     "sym": "BRK-B",
+     "name": "Berkshire Hathaway Inc Class B",
+     "pct": 12.68
+    },
+    {
+     "sym": "JPM",
+     "name": "JPMorgan Chase & Co",
+     "pct": 11.24
+    },
+    {
+     "sym": "V",
+     "name": "Visa Inc Class A",
+     "pct": 8.84
+    },
+    {
+     "sym": "MA",
+     "name": "Mastercard Inc Class A",
+     "pct": 6.47
+    },
+    {
+     "sym": "BAC",
+     "name": "Bank of America Corp",
+     "pct": 4.08
+    },
+    {
+     "sym": "GS",
+     "name": "The Goldman Sachs Group Inc",
+     "pct": 3.27
+    },
+    {
+     "sym": "WFC",
+     "name": "Wells Fargo & Co",
+     "pct": 3.16
+    },
+    {
+     "sym": "MS",
+     "name": "Morgan Stanley",
+     "pct": 2.76
+    },
+    {
+     "sym": "C",
+     "name": "Citigroup Inc",
+     "pct": 2.58
+    },
+    {
+     "sym": "AXP",
+     "name": "American Express Co",
+     "pct": 2.11
+    }
+   ],
+   "ours": [],
+   "churn": "6 of 9"
+  },
+  {
    "sym": "XLV",
    "name": "Health Care",
-   "px": 181.4550018310547,
-   "gap": 8.17191624815774,
+   "px": 181.77000427246094,
+   "gap": 8.177321140623373,
    "up": true,
-   "rel": 0.5521738312062263,
+   "rel": 0.9374425143077847,
    "rank": 9,
    "d_week": -6,
    "d_month": -8,
@@ -964,17 +964,99 @@
    "churn": "6 of 9"
   },
   {
-   "sym": "XLK",
-   "name": "Technology",
-   "px": 167.80499267578125,
-   "gap": 1.6071555196569332,
+   "sym": "XLE",
+   "name": "Energy",
+   "px": 63.189998626708984,
+   "gap": 6.738922928718494,
    "up": true,
-   "rel": -2.985687747004606,
+   "rel": -3.0738200311571484,
    "rank": 10,
-   "d_week": 1,
-   "d_month": 1,
+   "d_week": 0,
+   "d_month": -2,
    "track": [
     10,
+    10,
+    10,
+    10,
+    8,
+    1,
+    1,
+    4,
+    4,
+    4
+   ],
+   "hold": [
+    {
+     "sym": "XOM",
+     "name": "ExxonMobil Holdings Corp",
+     "pct": 24.29
+    },
+    {
+     "sym": "CVX",
+     "name": "Chevron Corp",
+     "pct": 18.29
+    },
+    {
+     "sym": "COP",
+     "name": "ConocoPhillips",
+     "pct": 7.27
+    },
+    {
+     "sym": "MPC",
+     "name": "Marathon Petroleum Corp",
+     "pct": 4.64
+    },
+    {
+     "sym": "PSX",
+     "name": "Phillips 66",
+     "pct": 4.52
+    },
+    {
+     "sym": "VLO",
+     "name": "Valero Energy Corp",
+     "pct": 4.28
+    },
+    {
+     "sym": "WMB",
+     "name": "Williams Companies Inc",
+     "pct": 4.12
+    },
+    {
+     "sym": "EOG",
+     "name": "EOG Resources Inc",
+     "pct": 4.07
+    },
+    {
+     "sym": "SLB",
+     "name": "SLB Ltd",
+     "pct": 3.74
+    },
+    {
+     "sym": "TRGP",
+     "name": "Targa Resources Corp",
+     "pct": 3.16
+    }
+   ],
+   "ours": [
+    "COP",
+    "CVX",
+    "SLB",
+    "XOM"
+   ],
+   "churn": "6 of 9"
+  },
+  {
+   "sym": "XLK",
+   "name": "Technology",
+   "px": 166.68209838867188,
+   "gap": 1.5880972940331972,
+   "up": true,
+   "rel": -3.4077621383225454,
+   "rank": 11,
+   "d_week": 0,
+   "d_month": 0,
+   "track": [
+    11,
     11,
     11,
     11,
@@ -1049,88 +1131,6 @@
     "PLTR"
    ],
    "churn": "6 of 9"
-  },
-  {
-   "sym": "XLE",
-   "name": "Energy",
-   "px": 63.029998779296875,
-   "gap": 6.731232904059836,
-   "up": true,
-   "rel": -3.527862125216563,
-   "rank": 11,
-   "d_week": -1,
-   "d_month": -3,
-   "track": [
-    11,
-    10,
-    10,
-    10,
-    8,
-    1,
-    1,
-    4,
-    4,
-    4
-   ],
-   "hold": [
-    {
-     "sym": "XOM",
-     "name": "ExxonMobil Holdings Corp",
-     "pct": 24.29
-    },
-    {
-     "sym": "CVX",
-     "name": "Chevron Corp",
-     "pct": 18.29
-    },
-    {
-     "sym": "COP",
-     "name": "ConocoPhillips",
-     "pct": 7.27
-    },
-    {
-     "sym": "MPC",
-     "name": "Marathon Petroleum Corp",
-     "pct": 4.64
-    },
-    {
-     "sym": "PSX",
-     "name": "Phillips 66",
-     "pct": 4.52
-    },
-    {
-     "sym": "VLO",
-     "name": "Valero Energy Corp",
-     "pct": 4.28
-    },
-    {
-     "sym": "WMB",
-     "name": "Williams Companies Inc",
-     "pct": 4.12
-    },
-    {
-     "sym": "EOG",
-     "name": "EOG Resources Inc",
-     "pct": 4.07
-    },
-    {
-     "sym": "SLB",
-     "name": "SLB Ltd",
-     "pct": 3.74
-    },
-    {
-     "sym": "TRGP",
-     "name": "Targa Resources Corp",
-     "pct": 3.16
-    }
-   ],
-   "ours": [
-    "COP",
-    "CVX",
-    "SLB",
-    "XOM"
-   ],
-   "churn": "6 of 9"
   }
  ],
  "today": [
@@ -1143,14 +1143,14 @@
    "kills": "A close under $5.67, the 2026 low. Below that the recovery case is gone.",
    "odds": null,
    "days": 414,
-   "now": 13.949999809265137,
+   "now": 13.96500015258789,
    "target": 17.6,
    "cost": 459.99999999999994,
    "be": 7.6,
    "loss": -459.99999999999994,
    "profit": 1000.0000000000002,
    "ret": 217.39130434782618,
-   "move": 26.164876276992153,
+   "move": 26.02935773501227,
    "strike": 3,
    "expiry": "2028-01-21",
    "n": 1,
@@ -1165,14 +1165,14 @@
    "kills": "Nothing. No stop, by design \u2014 six tests say stops make this worse.",
    "odds": 83,
    "days": null,
-   "now": 88.11499786376953,
+   "now": 87.95999908447266,
    "target": 194.73,
    "cost": 557.16,
    "be": 139.29,
    "loss": null,
    "profit": 221.76,
    "ret": 39.80185225069999,
-   "move": 120.99529560343738,
+   "move": 121.38472263169358,
    "strike": null,
    "expiry": null,
    "n": 4,
@@ -1187,14 +1187,14 @@
    "kills": "A close under $4.71, the 2026 low. The halfway state would become all-trends-down, which hits 39%.",
    "odds": null,
    "days": 414,
-   "now": 5.720099925994873,
+   "now": 5.650000095367432,
    "target": 12.34,
    "cost": 468.0,
    "be": 7.34,
    "loss": -468.0,
    "profit": 1000.0,
    "ret": 213.67521367521368,
-   "move": 115.73049701319258,
+   "move": 118.40707595948285,
    "strike": 5,
    "expiry": "2028-01-21",
    "n": 2,
@@ -1251,9 +1251,9 @@
  "weekly": [
   {
    "sym": "TSLA",
-   "px": 427.19000244140625,
-   "gap": 2.238638794341141,
-   "dd": 14.361603363730591,
+   "px": 426.78009033203125,
+   "gap": 2.229522370855217,
+   "dd": 14.443778076640646,
    "hi": 498.8299865722656,
    "up": true,
    "state": "crossed",
@@ -1261,9 +1261,9 @@
   },
   {
    "sym": "IBM",
-   "px": 271.7799987792969,
-   "gap": 0.5055953746006622,
-   "dd": 18.251818033864176,
+   "px": 274.29998779296875,
+   "gap": 0.6087156622404755,
+   "dd": 17.493835395820234,
    "hi": 332.4599914550781,
    "up": true,
    "state": "crossed",
@@ -1271,49 +1271,49 @@
   },
   {
    "sym": "DVN",
-   "px": 44.09000015258789,
-   "gap": -0.4766349623380768,
-   "dd": 16.353631344349708,
+   "px": 43.78120040893555,
+   "gap": -0.5627328560001074,
+   "dd": 16.93947795602857,
    "hi": 52.709999084472656,
    "up": false,
    "state": "near",
    "band": false
   },
   {
-   "sym": "DELL",
-   "px": 386.45001220703125,
-   "gap": -0.5490924628994774,
-   "dd": 35.106042573637595,
-   "hi": 595.510009765625,
-   "up": false,
-   "state": "near",
-   "band": true
-  },
-  {
-   "sym": "CSCO",
-   "px": 111.18000030517578,
-   "gap": -0.5700719668639341,
-   "dd": 14.719640661765876,
-   "hi": 130.3699951171875,
-   "up": false,
-   "state": "near",
-   "band": false
-  },
-  {
    "sym": "SLB",
-   "px": 48.95610046386719,
-   "gap": -0.748204092536276,
-   "dd": 19.027288777382566,
+   "px": 49.095001220703125,
+   "gap": -0.7128998769814794,
+   "dd": 18.797548851912392,
    "hi": 60.459999084472656,
    "up": false,
    "state": "near",
    "band": false
   },
   {
+   "sym": "CSCO",
+   "px": 109.69499969482422,
+   "gap": -0.7365874804954948,
+   "dd": 15.858706908578812,
+   "hi": 130.3699951171875,
+   "up": false,
+   "state": "near",
+   "band": false
+  },
+  {
+   "sym": "DELL",
+   "px": 378.63848876953125,
+   "gap": -0.8024212314972317,
+   "dd": 36.417779288285665,
+   "hi": 595.510009765625,
+   "up": false,
+   "state": "near",
+   "band": true
+  },
+  {
    "sym": "QCOM",
-   "px": 167.26499938964844,
-   "gap": -1.7099736621440857,
-   "dd": 35.647510484546366,
+   "px": 165.88999938964844,
+   "gap": -1.8213742656253424,
+   "dd": 36.17651938304055,
    "hi": 259.9200134277344,
    "up": false,
    "state": "near",
@@ -1321,9 +1321,9 @@
   },
   {
    "sym": "CRM",
-   "px": 179.0500030517578,
-   "gap": -2.1416270452386375,
-   "dd": 33.465864219847234,
+   "px": 180.60000610351562,
+   "gap": -2.022571775533473,
+   "dd": 32.8898904038876,
    "hi": 269.1099853515625,
    "up": false,
    "state": "near",
@@ -1331,9 +1331,9 @@
   },
   {
    "sym": "MU",
-   "px": 767.0460205078125,
-   "gap": -2.6009213521880534,
-   "dd": 38.88079517866036,
+   "px": 755.9199829101562,
+   "gap": -2.811854595541381,
+   "dd": 39.76733203903138,
    "hi": 1255.0,
    "up": false,
    "state": "near",
@@ -1341,9 +1341,9 @@
   },
   {
    "sym": "BE",
-   "px": 231.8249969482422,
-   "gap": -2.7542872342177662,
-   "dd": 34.005637168686675,
+   "px": 230.6824951171875,
+   "gap": -2.826024620313656,
+   "dd": 34.33087681655302,
    "hi": 351.2799987792969,
    "up": false,
    "state": "near",
@@ -1351,9 +1351,9 @@
   },
   {
    "sym": "HAL",
-   "px": 31.825000762939453,
-   "gap": -3.018662325905651,
-   "dd": 26.99013385745529,
+   "px": 31.635000228881836,
+   "gap": -3.1072443616674787,
+   "dd": 27.426014870055692,
    "hi": 43.59000015258789,
    "up": false,
    "state": "near",
@@ -1361,9 +1361,9 @@
   },
   {
    "sym": "AVGO",
-   "px": 344.54998779296875,
-   "gap": -4.605476536671251,
-   "dd": 30.39394186000631,
+   "px": 339.94000244140625,
+   "gap": -4.8270075519542734,
+   "dd": 31.325252032039142,
    "hi": 495.0,
    "up": false,
    "state": "near",
@@ -1371,9 +1371,9 @@
   },
   {
    "sym": "ADBE",
-   "px": 218.77999877929688,
-   "gap": -5.6002152414025765,
-   "dd": 39.17202140532224,
+   "px": 217.77000427246094,
+   "gap": -5.680591919470941,
+   "dd": 39.45283283500204,
    "hi": 359.6700134277344,
    "up": false,
    "state": "near",
@@ -1402,94 +1402,94 @@
   "events": [
    "DOCU earnings after close"
   ],
-  "QQQ": 1.1076756821661204,
-  "QQQ_px": 673.64,
-  "QQQ_chg": 7.3799999999999955,
-  "SPY": 0.11626018460872967,
-  "SPY_px": 739.719,
-  "SPY_chg": 0.8590000000000373,
-  "USO": -2.4611577065860146,
-  "USO_px": 141.88,
-  "USO_chg": -3.5800000000000125,
-  "NQ=F": 1.0231625022797841,
-  "NQ=F_px": 27695.5,
-  "NQ=F_chg": 280.5,
-  "CL=F": -1.8852741694447617,
-  "CL=F_px": 85.35,
-  "CL=F_chg": -1.6400000000000006,
-  "^TNX": 0.3349153074221123,
-  "^TNX_px": 5.093,
-  "^TNX_chg": 0.0170003000000003,
-  "^VIX": 0.0,
-  "^VIX_px": 18.38,
-  "^VIX_chg": 0.0,
+  "QQQ": 0.6288836190075919,
+  "QQQ_px": 670.45,
+  "QQQ_chg": 4.190000000000055,
+  "SPY": -0.12248599193351861,
+  "SPY_px": 737.955,
+  "SPY_chg": -0.9049999999999727,
+  "USO": -3.2861267702461117,
+  "USO_px": 140.68,
+  "USO_chg": -4.780000000000001,
+  "NQ=F": 0.7441181834761945,
+  "NQ=F_px": 27619.0,
+  "NQ=F_chg": 204.0,
+  "CL=F": -2.425566157029546,
+  "CL=F_px": 84.88,
+  "CL=F_chg": -2.1099999999999994,
+  "^TNX": -0.03938731517261207,
+  "^TNX_px": 5.0740004,
+  "^TNX_chg": -0.001999299999999593,
+  "^VIX": 3.8628944504896623,
+  "^VIX_px": 19.09,
+  "^VIX_chg": 0.7100000000000009,
   "exp_by": "Fri",
-  "QQQ_exp": 8.47,
-  "SPY_exp": 5.675,
+  "QQQ_exp": 8.535,
+  "SPY_exp": 5.505000000000001,
   "fut": [
    [
     "S&P",
-    7417.5,
-    0.16880486158001862,
+    7407.5,
+    0.03376097231599928,
     true
    ],
    [
     "Nasdaq",
-    27696.25,
-    1.1661248493260779,
+    27617.75,
+    0.8793878072834937,
     true
    ],
    [
     "Dow",
-    51166.0,
-    -0.056646156851258844,
+    51183.0,
+    -0.02343978904190136,
     true
    ],
    [
     "Russell",
-    2779.800048828125,
-    -0.07189589348244319,
+    2779.300048828125,
+    -0.08986986685305398,
     true
    ],
    [
     "Oil",
-    85.3499984741211,
-    -2.390214900423493,
+    84.87999725341797,
+    -2.92772771787575,
     true
    ],
    [
     "Gold",
-    3768.800048828125,
-    2.2435622739723993,
+    3777.5,
+    2.479582754734877,
     true
    ]
   ],
   "QQQ_pre": [
-   673.67,
-   673.6699829101562
+   670.53,
+   670.530029296875
   ],
   "SPY_pre": [
-   739.68,
-   739.6799926757812
+   737.9,
+   737.9000244140625
   ],
   "USO_pre": [
-   141.88,
-   141.8800048828125
+   140.68,
+   140.67999267578125
   ],
   "^VIX_pre": [
    18.38,
-   18.3799991607666
+   19.09000015258789
   ],
   "heads": [],
   "tnx_since": "2007",
   "movers": [
    [
-    "BE",
-    2.672839293839524
+    "META",
+    -2.51740040281504
    ],
    [
-    "META",
-    -2.176234365938401
+    "BE",
+    2.163519159785987
    ],
    [
     "BAC",
@@ -1499,9 +1499,9 @@
  },
  "playbook": {
   "rule_a": {
-   "spx": 7410.89990234375,
-   "sma200": 7365.109111328125,
-   "gap": 0.6217259014560161,
+   "spx": 7393.72998046875,
+   "sma200": 7365.02326171875,
+   "gap": 0.38977091761827065,
    "above": true,
    "streak": 3,
    "invested": true,
@@ -1529,8 +1529,8 @@
    "peak": 498.8299865722656,
    "peak_date": "2025-12-22",
    "low": 297.3800048828125,
-   "e10": 405.20366064217257,
-   "e30": 390.2669222097453,
+   "e10": 405.11320654061007,
+   "e30": 390.2348255930618,
    "e30_up": true,
    "above30": true
   }
@@ -1593,11 +1593,11 @@
    "OpenAI": null
   },
   "ipo_fired": "2026-06-11",
-  "qqq": 673.5762939453125,
+  "qqq": 670.719970703125,
   "qqq_hi": 759.6599731445312,
-  "qqq_off": -11.3,
+  "qqq_off": -11.7,
   "qqq_hit": true,
-  "vix": 18.3799991607666,
+  "vix": 19.049999237060547,
   "vix_buy": true,
   "vix_max": 35.89,
   "vix3": [
@@ -1959,7 +1959,7 @@
    ],
    [
     "2026-12-03",
-    -11.3
+    -11.7
    ]
   ],
   "gap_alerts": [],
@@ -2467,10 +2467,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -28.619815747510337,
+   "pl_pct": -28.807306710733847,
    "note": "paper",
-   "now": 59.0099983215332,
-   "to_target": 114.72632368091857,
+   "now": 58.85499954223633,
+   "to_target": 115.29182055140214,
    "progress": 0,
    "sessions": 63,
    "armed": false
@@ -2490,11 +2490,11 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 15.828036875958617,
+   "pl_pct": 16.88466462353142,
    "note": "paper",
-   "now": 271.8599853515625,
-   "to_target": 22.290891603658068,
-   "progress": 0.3800510010390026,
+   "now": 274.3399963378906,
+   "to_target": 21.18539200916438,
+   "progress": 0.405421957420876,
    "sessions": 63,
    "armed": false
   },
@@ -2513,10 +2513,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -3.562829667769707,
+   "pl_pct": -4.849368255714359,
    "note": "paper",
-   "now": 344.43499755859375,
-   "to_target": 43.71361897270407,
+   "now": 339.8399963378906,
+   "to_target": 45.65678123061166,
    "progress": 0,
    "sessions": 63,
    "armed": false
@@ -2536,10 +2536,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -17.87647753925128,
+   "pl_pct": -17.702496962046766,
    "note": "paper",
-   "now": 169.92999267578125,
-   "to_target": 47.031136802731766,
+   "now": 170.2899932861328,
+   "to_target": 46.72030644818046,
    "progress": 0,
    "sessions": 63,
    "armed": false
@@ -2559,10 +2559,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -16.375082263818562,
+   "pl_pct": -16.789913046765104,
    "note": "fires Setup C AND F. NOT in the tested universe, +386% on the year \u2014 untested situation",
-   "now": 231.8249969482422,
-   "to_target": 51.52809430573511,
+   "now": 230.6750030517578,
+   "to_target": 52.283513754275916,
    "progress": 0,
    "sessions": 61,
    "armed": false
@@ -2582,10 +2582,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -37.47656565214801,
+   "pl_pct": -38.179648103351504,
    "note": "matches the backtest profile: real pullback, +62% revenue",
-   "now": 73.36499786376953,
-   "to_target": 109.71853674104995,
+   "now": 72.54000091552734,
+   "to_target": 112.10366426541628,
    "progress": 0,
    "sessions": 61,
    "armed": false
@@ -2605,10 +2605,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -23.293942598361927,
+   "pl_pct": -24.392655956326358,
    "note": "+200% revenue. EARNINGS 2026-09-30, 22 days out",
-   "now": 767.260009765625,
-   "to_target": 63.56906185992477,
+   "now": 756.27001953125,
+   "to_target": 65.94602028226267,
    "progress": 0,
    "sessions": 61,
    "armed": false
@@ -2628,11 +2628,11 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 6.144665427211504,
+   "pl_pct": 4.24309715595288,
    "note": "+46% revenue. Option already held in both option books",
-   "now": 142.33999633789062,
-   "to_target": 27.996350068404062,
-   "progress": 0.17134531790165586,
+   "now": 139.7899932861328,
+   "to_target": 30.331217361946372,
+   "progress": 0.11831967739931,
    "sessions": 61,
    "armed": false
   },
@@ -2651,15 +2651,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 58.29203202439952,
+   "pl_pct": 52.058711399161254,
    "note": "",
-   "now": 41.519999999999996,
-   "spot": 79.3499984741211,
-   "intrinsic": 41.849998474121094,
+   "now": 39.885,
+   "spot": 76.25499725341797,
+   "intrinsic": 38.75499725341797,
    "dte": 43,
    "sessions": 62,
    "mark": "alpaca",
-   "iv": 0.38579811869542846
+   "iv": 1.4785
   },
   {
    "id": "2026-09-04-WDAY-big",
@@ -2676,15 +2676,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -82.43064729194187,
+   "pl_pct": -81.4002642007926,
    "note": "",
-   "now": 6.65,
-   "spot": 169.92999267578125,
-   "intrinsic": 0.0,
+   "now": 7.04,
+   "spot": 170.2899932861328,
+   "intrinsic": 0.2899932861328125,
    "dte": 15,
    "sessions": 62,
    "mark": "alpaca",
-   "iv": 0.4767
+   "iv": 0.4913
   },
   {
    "id": "2026-09-11-QCOM-sh",
@@ -2701,10 +2701,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -8.846760455927061,
+   "pl_pct": -9.647545562808968,
    "note": "Setup C fired (cross+regime+breakout). Breadth 73% fails the <65% filter. VIX 15.7 CALM. Revenue only +4%, fails F. Chart signal only.",
-   "now": 167.3300018310547,
-   "to_target": 55.33376988929286,
+   "now": 165.86000061035156,
+   "to_target": 56.71047814030818,
    "progress": 0,
    "sessions": 58,
    "armed": false
@@ -2724,10 +2724,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -37.62211676074647,
+   "pl_pct": -37.731842641602256,
    "note": "Setup F complete: 27.5% below high, revenue +29.4%, and the 50 EMA crossed the 200 TODAY (125.13 vs 124.96) after weeks in the halfway state. That cross is the 88%-win entry from halfway.md. The cross is thin \u2014 0.17 points.",
-   "now": 88.11499786376953,
-   "to_target": 120.99529560343738,
+   "now": 87.95999908447266,
+   "to_target": 121.38472263169358,
    "progress": 0,
    "sessions": 55,
    "armed": false
@@ -2747,15 +2747,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -99.10597068142425,
+   "pl_pct": -98.73949579831933,
    "note": "The same signal bought the way Arrington prefers: $176C Dec-18 at $5.95, the only call under $600. 100% time value, needs +29.4%. Paired with the NOW share trade opened the same day so the two structures can be compared on one signal.",
-   "now": 0.053194744455256515,
-   "spot": 88.11499786376953,
+   "now": 0.075,
+   "spot": 87.95999908447266,
    "intrinsic": 0.0,
    "dte": 15,
    "sessions": 55,
-   "mark": "iv",
-   "iv": 1.3242
+   "mark": "alpaca",
+   "iv": 1.3799
   },
   {
    "id": "2026-09-23-NOW-auto",
@@ -2772,10 +2772,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -37.338217989070166,
+   "pl_pct": -37.448443262357664,
    "note": "Paper bot. Setup F fired; 4 shares at market, GTC sell at the target.",
-   "now": 88.11499786376953,
-   "to_target": 120.99529560343738,
+   "now": 87.95999908447266,
+   "to_target": 121.38472263169358,
    "progress": 0,
    "sessions": 50,
    "armed": false
@@ -2795,10 +2795,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -15.706131572888449,
+   "pl_pct": -16.124280760760012,
    "note": "Paper bot. Setup F fired; 2 shares at market, GTC sell at the target.",
-   "now": 231.8249969482422,
-   "to_target": 51.52809430573511,
+   "now": 230.6750030517578,
+   "to_target": 52.283513754275916,
    "progress": 0,
    "sessions": 50,
    "armed": false
@@ -2818,10 +2818,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -40.04168203353258,
+   "pl_pct": -40.71591948714666,
    "note": "Paper bot. Setup F fired; 4 shares at market, GTC sell at the target.",
-   "now": 73.36499786376953,
-   "to_target": 109.71853674104995,
+   "now": 72.54000091552734,
+   "to_target": 112.10366426541628,
    "progress": 0,
    "sessions": 49,
    "armed": false
@@ -2841,10 +2841,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -0.15432355647403417,
+   "pl_pct": -1.9430462358776546,
    "note": "Paper bot. Setup F fired; 4 shares at market, GTC sell at the target.",
-   "now": 142.33999633789062,
-   "to_target": 27.996350068404062,
+   "now": 139.7899932861328,
+   "to_target": 30.331217361946372,
    "progress": 0,
    "sessions": 49,
    "armed": false
@@ -2864,10 +2864,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -36.199407817124374,
+   "pl_pct": -36.311636315637784,
    "note": "REAL. 1 share of NOW on the Setup F fire, target the prior high $194.73, no stop. Fill $138.11 per Schwab. PLAN 10-08: stop = NOW closes under $126.75 (20-day low, at the 200-day) -> sell (-8%). Close over $149.60 = breakout; at the $192.97 target the stop moves up to it.",
-   "now": 88.11499786376953,
-   "to_target": 120.99529560343738,
+   "now": 87.95999908447266,
+   "to_target": 121.38472263169358,
    "progress": 0,
    "sessions": 49,
    "armed": false
@@ -2887,9 +2887,9 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 100.99126601828567,
+   "pl_pct": 101.20739060870663,
    "note": "REAL. Held in Schwab; opened before it was logged here (date unknown). Entry = Schwab cost basis. No setup recorded. PLAN 10-08: protect the gain -- SG closes under $7.96 (30-day EMA) -> sell half (locks ~+15%); under $6.61 (20-day low) -> sell the rest. New 1-year high $10.63 -> sell a quarter (SG is ~25% of the account, over the 7% rule).",
-   "now": 13.949999809265137,
+   "now": 13.96500015258789,
    "to_target": null,
    "progress": 0,
    "sessions": 48,
@@ -2910,15 +2910,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 142.02207619293046,
+   "pl_pct": 144.81381265300865,
    "note": "REAL. Held in Schwab; opened before it was logged here (date unknown). Entry = Schwab cost basis. No setup recorded. PLAN 10-08: same SG levels; long-dated and in the money, so hold unless SG closes under $6.61.",
-   "now": 11.27,
-   "spot": 13.949999809265137,
-   "intrinsic": 10.949999809265137,
+   "now": 11.4,
+   "spot": 13.96500015258789,
+   "intrinsic": 10.96500015258789,
    "dte": 414,
    "sessions": 48,
    "mark": "alpaca",
-   "iv": 1.0035
+   "iv": 1.1363
   },
   {
    "id": "2026-09-26-SNAP-5c-real",
@@ -2935,15 +2935,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -16.474899855109527,
+   "pl_pct": -16.261825620046032,
    "note": "REAL. Held in Schwab; opened before it was logged here (date unknown). Entry = Schwab cost basis. No setup recorded. PLAN 10-08: SNAP closes under $5.18 (20-day low) -> sell one of the two; under $4.28 (60-day low) -> sell the other. Over $6.07 = breakout, hold.",
-   "now": 1.96,
-   "spot": 5.720099925994873,
-   "intrinsic": 0.720099925994873,
+   "now": 1.9649999999999999,
+   "spot": 5.650000095367432,
+   "intrinsic": 0.6500000953674316,
    "dte": 414,
    "sessions": 48,
    "mark": "alpaca",
-   "iv": 0.6609
+   "iv": 0.6887
   },
   {
    "id": "2026-09-28-NOW-leap",
@@ -2960,15 +2960,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -67.06878306878308,
+   "pl_pct": -67.41798941798942,
    "note": "F LEAPS. 1x $135C 2028-12-15 (~2 years), 7% of a $100k book. Sells when the stock reaches $192.97 or 30 days before expiry.",
-   "now": 15.559999999999999,
-   "spot": 88.11499786376953,
+   "now": 15.395,
+   "spot": 87.95999908447266,
    "intrinsic": 0.0,
    "dte": 743,
    "sessions": 47,
    "mark": "alpaca",
-   "iv": 0.5178
+   "iv": 0.5159
   },
   {
    "id": "2026-09-28-SHOP-leap",
@@ -2985,15 +2985,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -5.373831775700932,
+   "pl_pct": -4.476635514018678,
    "note": "F LEAPS. 1x $140C 2028-12-15 (~2 years), 7% of a $100k book. Sells when the stock reaches $182.19 or 30 days before expiry.",
-   "now": 50.625,
-   "spot": 142.33999633789062,
-   "intrinsic": 2.339996337890625,
+   "now": 51.105000000000004,
+   "spot": 139.7899932861328,
+   "intrinsic": 0.0,
    "dte": 743,
    "sessions": 47,
    "mark": "alpaca",
-   "iv": 0.582
+   "iv": 0.6146
   },
   {
    "id": "2026-09-28-HOOD-leap",
@@ -3010,15 +3010,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -64.55,
+   "pl_pct": -65.41,
    "note": "F LEAPS. 1x $120C 2028-12-15 (~2 years), 7% of a $100k book. Sells when the stock reaches $153.86 or 30 days before expiry.",
-   "now": 17.725,
-   "spot": 73.36499786376953,
+   "now": 17.295,
+   "spot": 72.54000091552734,
    "intrinsic": 0.0,
    "dte": 743,
    "sessions": 47,
    "mark": "alpaca",
-   "iv": 0.6644
+   "iv": 0.6642
   },
   {
    "id": "2026-09-30-ZS-f",
@@ -3035,11 +3035,11 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 53.680468253912686,
+   "pl_pct": 52.09920508814403,
    "note": "Pure Setup F. 34 shares, 7% of equity. Target $336.99; no stop; floor at the target once reached; out at 252 sessions.",
-   "now": 308.57501220703125,
-   "to_target": 9.208453915219938,
-   "progress": 0.7913730705362059,
+   "now": 305.3999938964844,
+   "to_target": 10.343813600147978,
+   "progress": 0.7680616291959205,
    "sessions": 45,
    "armed": false
   },
@@ -3058,15 +3058,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 121.08303249097472,
+   "pl_pct": 119.05415162454874,
    "note": "F LEAPS. 1x $200C 2028-06-16 (~2 years), 7% of a $100k book. Sells when the stock reaches $336.99 or 30 days before expiry.",
-   "now": 153.1,
-   "spot": 308.57501220703125,
-   "intrinsic": 108.57501220703125,
+   "now": 151.695,
+   "spot": 305.3999938964844,
+   "intrinsic": 105.39999389648438,
    "dte": 561,
    "sessions": 44,
    "mark": "alpaca",
-   "iv": 0.6718
+   "iv": 0.6856
   },
   {
    "id": "2026-10-08-AVGO-f",
@@ -3083,10 +3083,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -7.210399364602971,
+   "pl_pct": -8.4482768486286,
    "note": "Pure Setup F. 18 shares, 7% of equity. Target $495.00; no stop; held 252 sessions, no exit at the target (paper test since 10-06).",
-   "now": 344.43499755859375,
-   "to_target": 43.71361897270407,
+   "now": 339.8399963378906,
+   "to_target": 45.65678123061166,
    "progress": 0,
    "sessions": 39,
    "armed": false
@@ -3106,10 +3106,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -22.65524095104586,
+   "pl_pct": -23.763102869833673,
    "note": "Pure Setup F. 7 shares, 7% of equity. Target $1255.00; no stop; held 252 sessions, no exit at the target (paper test since 10-06).",
-   "now": 767.260009765625,
-   "to_target": 63.56906185992477,
+   "now": 756.27001953125,
+   "to_target": 65.94602028226267,
    "progress": 0,
    "sessions": 37,
    "armed": false
@@ -3129,10 +3129,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -16.71337453766708,
+   "pl_pct": -18.38956822400156,
    "note": "Pure Setup F. 14 shares, 7% of equity. Target $595.51; no stop; held 252 sessions, no exit at the target (paper test since 10-06).",
-   "now": 386.32501220703125,
-   "to_target": 54.147409870750664,
+   "now": 378.54998779296875,
+   "to_target": 57.313437908677976,
    "progress": 0,
    "sessions": 34,
    "armed": false
@@ -4266,14 +4266,14 @@
    },
    {
     "date": "2026-12-03",
-    "vix": 18.3799991607666,
+    "vix": 19.049999237060547,
     "regime": "NORMAL",
     "vix_fires": false,
     "F": [],
     "D": [
      "TSLA",
+     "MRNA",
      "PLTR",
-     "HPQ",
      "U"
     ],
     "C": [
@@ -4286,40 +4286,40 @@
   ],
   "closed": [],
   "by_setup": {
-   "E": {
-    "wins": 0,
-    "losses": 0,
-    "closed_mean": null,
-    "open_n": 5,
-    "open_mean": -8.098644761372755
-   },
    "F": {
     "wins": 0,
     "losses": 0,
     "closed_mean": null,
     "open_n": 19,
-    "open_mean": -18.209310760594203
-   },
-   "none": {
-    "wins": 0,
-    "losses": 0,
-    "closed_mean": null,
-    "open_n": 3,
-    "open_mean": 75.5128141187022
-   },
-   "C": {
-    "wins": 0,
-    "losses": 0,
-    "closed_mean": null,
-    "open_n": 1,
-    "open_mean": -8.846760455927061
+    "open_mean": -18.994000032314243
    },
    "D": {
     "wins": 0,
     "losses": 0,
     "closed_mean": null,
     "open_n": 1,
-    "open_mean": -17.87647753925128
+    "open_mean": -17.702496962046766
+   },
+   "C": {
+    "wins": 0,
+    "losses": 0,
+    "closed_mean": null,
+    "open_n": 1,
+    "open_mean": -9.647545562808968
+   },
+   "none": {
+    "wins": 0,
+    "losses": 0,
+    "closed_mean": null,
+    "open_n": 3,
+    "open_mean": 76.58645921388975
+   },
+   "E": {
+    "wins": 0,
+    "losses": 0,
+    "closed_mean": null,
+    "open_n": 5,
+    "open_mean": -9.222712628909628
    }
   },
   "produced": [
@@ -4480,7 +4480,7 @@
    },
    {
     "date": "2026-12-03",
-    "sym": "HPQ",
+    "sym": "MRNA",
     "setup": "D"
    },
    {
@@ -7147,7 +7147,7 @@
     354.0,
     351.19,
     350.95,
-    345.77
+    345.57
    ],
    "v": [
     38861000,
@@ -7651,7 +7651,7 @@
     62214900,
     38480700,
     30759200,
-    16613271
+    19547664
    ],
    "e10": [
     242.65,
@@ -8155,7 +8155,7 @@
     352.72,
     352.44,
     352.17,
-    351.01
+    350.97
    ],
    "e30": [
     242.65,
@@ -8659,7 +8659,7 @@
     347.99,
     348.2,
     348.38,
-    348.21
+    348.2
    ],
    "pat": [
     {
@@ -9242,7 +9242,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      316.79,
@@ -9657,7 +9658,8 @@
      349.4,
      346.15,
      345.67,
-     345.77
+     345.77,
+     345.85
     ],
     "h": [
      323.13,
@@ -10072,7 +10074,8 @@
      349.45,
      346.74,
      346.09,
-     345.91
+     346.42,
+     345.99
     ],
     "l": [
      316.57,
@@ -10487,7 +10490,8 @@
      344.16,
      343.72,
      344.8,
-     345.6
+     345.24,
+     345.16
     ],
     "c": [
      318.95,
@@ -10902,7 +10906,8 @@
      346.16,
      345.68,
      345.78,
-     345.6
+     345.84,
+     345.68
     ],
     "v": [
      15813095,
@@ -11317,7 +11322,8 @@
      8229632,
      4431826,
      3949409,
-     59132
+     2030362,
+     983696
     ],
     "e10": [
      318.95,
@@ -11732,7 +11738,8 @@
      350.56,
      349.68,
      348.97,
-     348.36
+     348.4,
+     347.9
     ],
     "e30": [
      318.95,
@@ -12147,7 +12154,8 @@
      351.73,
      351.34,
      350.98,
-     350.63
+     350.65,
+     350.33
     ],
     "pat": []
    }
@@ -14671,7 +14679,7 @@
     331.63,
     345.56,
     331.23,
-    346.44
+    343.04
    ],
    "v": [
     5939900,
@@ -15175,7 +15183,7 @@
     10090100,
     8213700,
     7139700,
-    2209673
+    2725454
    ],
    "e10": [
     183.16,
@@ -15679,7 +15687,7 @@
     334.67,
     336.65,
     335.67,
-    337.62
+    337.01
    ],
    "e30": [
     183.16,
@@ -16183,7 +16191,7 @@
     369.27,
     367.74,
     365.38,
-    364.16
+    363.94
    ],
    "pat": [
     {
@@ -18840,7 +18848,7 @@
     427.78,
     463.7,
     457.75,
-    487.95
+    481.92
    ],
    "v": [
     22665300,
@@ -19344,7 +19352,7 @@
     28664100,
     29855700,
     23006200,
-    14965897
+    18328358
    ],
    "e10": [
     141.98,
@@ -19848,7 +19856,7 @@
     450.85,
     453.19,
     454.02,
-    460.19
+    459.09
    ],
    "e30": [
     141.98,
@@ -20352,7 +20360,7 @@
     492.91,
     491.03,
     488.88,
-    488.82
+    488.43
    ],
    "pat": [
     {
@@ -21965,7 +21973,7 @@
     261.19,
     262.96,
     267.0,
-    260.67
+    260.96
    ],
    "l": [
     209.65,
@@ -22973,7 +22981,7 @@
     258.74,
     262.48,
     262.47,
-    260.12
+    258.55
    ],
    "v": [
     32214800,
@@ -23477,7 +23485,7 @@
     45768400,
     56756400,
     56801900,
-    16368791
+    20155659
    ],
    "e10": [
     213.44,
@@ -23981,7 +23989,7 @@
     255.42,
     256.7,
     257.75,
-    258.18
+    257.9
    ],
    "e30": [
     213.44,
@@ -24485,7 +24493,7 @@
     256.4,
     256.79,
     257.16,
-    257.35
+    257.25
    ],
    "pat": [
     {
@@ -25226,7 +25234,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      250.19,
@@ -25641,7 +25650,8 @@
      258.15,
      257.6,
      258.31,
-     260.08
+     260.08,
+     259.32
     ],
     "h": [
      252.66,
@@ -26056,7 +26066,8 @@
      258.99,
      260.22,
      260.67,
-     260.19
+     260.96,
+     259.58
     ],
     "l": [
      249.58,
@@ -26471,7 +26482,8 @@
      255.18,
      257.13,
      258.26,
-     260.07
+     259.09,
+     258.31
     ],
     "c": [
      252.07,
@@ -26886,7 +26898,8 @@
      257.61,
      258.32,
      260.09,
-     260.15
+     259.29,
+     258.63
     ],
     "v": [
      6102310,
@@ -27301,7 +27314,8 @@
      8937798,
      4422245,
      3005408,
-     66386
+     2460732,
+     1409194
     ],
     "e10": [
      252.07,
@@ -27716,7 +27730,8 @@
      260.46,
      260.07,
      260.07,
-     260.09
+     259.93,
+     259.7
     ],
     "e30": [
      252.07,
@@ -28131,7 +28146,8 @@
      257.98,
      258.0,
      258.14,
-     258.27
+     258.21,
+     258.24
     ],
     "pat": []
    }
@@ -29647,7 +29663,7 @@
     329.82,
     346.06,
     343.88,
-    345.48
+    345.67
    ],
    "l": [
     164.03,
@@ -30655,7 +30671,7 @@
     324.3,
     341.86,
     340.36,
-    344.43
+    339.84
    ],
    "v": [
     17024400,
@@ -31159,7 +31175,7 @@
     35686800,
     26396900,
     17565100,
-    6844617
+    8620002
    ],
    "e10": [
     168.15,
@@ -31663,7 +31679,7 @@
     320.12,
     324.07,
     327.03,
-    330.2
+    329.36
    ],
    "e30": [
     168.15,
@@ -32167,7 +32183,7 @@
     329.95,
     330.72,
     331.34,
-    332.18
+    331.89
    ],
    "pat": [
     {
@@ -33821,7 +33837,7 @@
     194.8,
     232.25,
     229.7,
-    233.45
+    234.14
    ],
    "l": [
     25.43,
@@ -34829,7 +34845,7 @@
     192.42,
     227.22,
     225.79,
-    231.82
+    230.68
    ],
    "v": [
     7944700,
@@ -35333,7 +35349,7 @@
     26823100,
     41675900,
     16513900,
-    7462863
+    9202821
    ],
    "e10": [
     26.14,
@@ -35837,7 +35853,7 @@
     171.62,
     181.73,
     189.74,
-    197.39
+    197.18
    ],
    "e30": [
     26.14,
@@ -36341,7 +36357,7 @@
     192.4,
     194.64,
     196.65,
-    198.92
+    198.85
    ],
    "pat": [
     {
@@ -36792,7 +36808,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      260.71,
@@ -37207,7 +37224,8 @@
      231.74,
      229.87,
      230.1,
-     231.86
+     231.86,
+     231.17
     ],
     "h": [
      269.88,
@@ -37622,7 +37640,8 @@
      233.4,
      233.49,
      232.25,
-     232.49
+     234.15,
+     231.71
     ],
     "l": [
      257.01,
@@ -38037,7 +38056,8 @@
      224.21,
      227.5,
      229.5,
-     231.75
+     230.46,
+     229.59
     ],
     "c": [
      269.15,
@@ -38452,7 +38472,8 @@
      229.79,
      230.18,
      231.84,
-     232.21
+     231.11,
+     231.36
     ],
     "v": [
      3834398,
@@ -38866,8 +38887,9 @@
      1308134,
      4377991,
      1934035,
-     1118659,
-     37818
+     1140963,
+     1147400,
+     610403
     ],
     "e10": [
      269.15,
@@ -39282,7 +39304,8 @@
      224.26,
      225.34,
      226.52,
-     227.55
+     227.35,
+     228.08
     ],
     "e30": [
      269.15,
@@ -39697,7 +39720,8 @@
      204.03,
      205.72,
      207.4,
-     209.0
+     208.93,
+     210.38
     ],
     "pat": []
    }
@@ -41213,7 +41237,7 @@
     56.81,
     58.7,
     60.15,
-    61.79
+    62.41
    ],
    "l": [
     140.62,
@@ -42221,7 +42245,7 @@
     56.77,
     57.78,
     60.05,
-    61.7
+    61.38
    ],
    "v": [
     1726300,
@@ -42725,7 +42749,7 @@
     2460500,
     2078500,
     1653100,
-    542560
+    1081905
    ],
    "e10": [
     141.84,
@@ -43229,7 +43253,7 @@
     54.91,
     55.43,
     56.27,
-    57.26
+    57.2
    ],
    "e30": [
     141.84,
@@ -43733,7 +43757,7 @@
     55.73,
     55.86,
     56.13,
-    56.49
+    56.47
    ],
    "pat": [
     {
@@ -45346,7 +45370,7 @@
     197.9,
     195.4,
     196.57,
-    178.84
+    180.81
    ],
    "l": [
     323.65,
@@ -46354,7 +46378,7 @@
     193.56,
     194.49,
     192.37,
-    178.53
+    180.69
    ],
    "v": [
     12632400,
@@ -46858,7 +46882,7 @@
     11690200,
     6491700,
     15219900,
-    15759823
+    18480995
    ],
    "e10": [
     331.43,
@@ -47362,7 +47386,7 @@
     196.77,
     196.35,
     195.63,
-    192.52
+    192.91
    ],
    "e30": [
     331.43,
@@ -47866,7 +47890,7 @@
     210.94,
     209.88,
     208.75,
-    206.8
+    206.94
    ],
    "pat": [
     {
@@ -50487,7 +50511,7 @@
     168.12,
     169.16,
     175.69,
-    174.91
+    173.94
    ],
    "v": [
     1886800,
@@ -50991,7 +51015,7 @@
     5107700,
     4084800,
     5880200,
-    904990
+    1178539
    ],
    "e10": [
     176.09,
@@ -51495,7 +51519,7 @@
     166.12,
     166.67,
     168.31,
-    169.51
+    169.34
    ],
    "e30": [
     176.09,
@@ -51999,7 +52023,7 @@
     173.95,
     173.64,
     173.77,
-    173.84
+    173.78
    ],
    "pat": [
     {
@@ -52596,7 +52620,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      194.0,
@@ -53011,7 +53036,8 @@
      172.0,
      173.39,
      174.25,
-     174.94
+     174.94,
+     174.57
     ],
     "h": [
      199.39,
@@ -53426,7 +53452,8 @@
      175.42,
      175.23,
      175.33,
-     174.94
+     175.38,
+     174.84
     ],
     "l": [
      191.74,
@@ -53841,7 +53868,8 @@
      170.56,
      172.98,
      173.8,
-     174.84
+     174.08,
+     173.93
     ],
     "c": [
      198.71,
@@ -54256,7 +54284,8 @@
      173.5,
      174.2,
      174.97,
-     174.84
+     174.51,
+     173.97
     ],
     "v": [
      440772,
@@ -54671,7 +54700,8 @@
      362017,
      310073,
      228487,
-     3973
+     188722,
+     88944
     ],
     "e10": [
      198.71,
@@ -55086,7 +55116,8 @@
      173.69,
      173.78,
      174.0,
-     174.15
+     174.09,
+     174.07
     ],
     "e30": [
      198.71,
@@ -55501,7 +55532,8 @@
      170.08,
      170.34,
      170.64,
-     170.91
+     170.89,
+     171.09
     ],
     "pat": []
    }
@@ -58025,7 +58057,7 @@
     328.4,
     353.01,
     357.15,
-    386.33
+    378.55
    ],
    "v": [
     6989900,
@@ -58529,7 +58561,7 @@
     10831800,
     10004500,
     7416800,
-    4207663
+    5222645
    ],
    "e10": [
     125.56,
@@ -59033,7 +59065,7 @@
     320.5,
     326.41,
     332.0,
-    341.88
+    340.46
    ],
    "e30": [
     125.56,
@@ -59537,7 +59569,7 @@
     372.7,
     371.43,
     370.51,
-    371.53
+    371.03
    ],
    "pat": [
     {
@@ -61650,7 +61682,7 @@
     77.08,
     75.68,
     77.76,
-    77.54
+    76.25
    ],
    "c": [
     80.45,
@@ -62154,7 +62186,7 @@
     77.35,
     77.83,
     81.1,
-    79.35
+    76.25
    ],
    "v": [
     2661900,
@@ -62658,7 +62690,7 @@
     2985000,
     2484700,
     3152700,
-    1500219
+    2608771
    ],
    "e10": [
     80.45,
@@ -63162,7 +63194,7 @@
     78.51,
     78.39,
     78.88,
-    78.97
+    78.4
    ],
    "e30": [
     80.45,
@@ -63666,7 +63698,7 @@
     77.73,
     77.74,
     77.96,
-    78.05
+    77.85
    ],
    "pat": [
     {
@@ -66237,7 +66269,7 @@
     43.93,
     44.49,
     44.76,
-    44.07
+    43.78
    ],
    "v": [
     7316800,
@@ -66741,7 +66773,7 @@
     19028400,
     14668500,
     8974700,
-    3706014
+    5269325
    ],
    "e10": [
     37.58,
@@ -67245,7 +67277,7 @@
     42.97,
     43.25,
     43.52,
-    43.62
+    43.57
    ],
    "e30": [
     37.58,
@@ -67749,7 +67781,7 @@
     44.96,
     44.93,
     44.92,
-    44.86
+    44.84
    ],
    "pat": [
     {
@@ -70426,7 +70458,7 @@
     291.78,
     296.6,
     288.49,
-    287.99
+    287.57
    ],
    "v": [
     15721500,
@@ -70930,7 +70962,7 @@
     44755600,
     30496200,
     20822000,
-    6509886
+    7940868
    ],
    "e10": [
     173.02,
@@ -71434,7 +71466,7 @@
     279.45,
     282.57,
     283.65,
-    284.44
+    284.36
    ],
    "e30": [
     173.02,
@@ -71938,7 +71970,7 @@
     292.74,
     292.99,
     292.7,
-    292.39
+    292.37
    ],
    "pat": [
     {
@@ -72535,7 +72567,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      326.03,
@@ -72950,7 +72983,8 @@
      286.63,
      287.19,
      287.33,
-     287.94
+     287.94,
+     287.31
     ],
     "h": [
      328.94,
@@ -73365,7 +73399,8 @@
      287.99,
      288.75,
      288.49,
-     288.04
+     288.36,
+     287.94
     ],
     "l": [
      325.65,
@@ -73780,7 +73815,8 @@
      285.41,
      286.45,
      287.25,
-     287.79
+     287.07,
+     286.77
     ],
     "c": [
      328.48,
@@ -74195,7 +74231,8 @@
      287.19,
      287.36,
      287.93,
-     287.91
+     287.3,
+     287.72
     ],
     "v": [
      3766832,
@@ -74610,7 +74647,8 @@
      3288454,
      1910588,
      1292954,
-     32064
+     866078,
+     675916
     ],
     "e10": [
      328.48,
@@ -75025,7 +75063,8 @@
      289.46,
      289.08,
      288.87,
-     288.69
+     288.58,
+     288.43
     ],
     "e30": [
      328.48,
@@ -75440,7 +75479,8 @@
      286.66,
      286.7,
      286.78,
-     286.86
+     286.82,
+     286.87
     ],
     "pat": []
    }
@@ -77964,7 +78004,7 @@
     295.16,
     299.98,
     291.63,
-    291.43
+    291.11
    ],
    "v": [
     22248700,
@@ -78468,7 +78508,7 @@
     70487000,
     41877600,
     35659500,
-    9682279
+    12104107
    ],
    "e10": [
     171.34,
@@ -78972,7 +79012,7 @@
     281.98,
     285.25,
     286.41,
-    287.32
+    287.27
    ],
    "e30": [
     171.34,
@@ -79476,7 +79516,7 @@
     295.31,
     295.61,
     295.35,
-    295.1
+    295.08
    ],
    "pat": [
     {
@@ -82157,7 +82197,7 @@
     32.44,
     32.96,
     32.26,
-    31.82
+    31.63
    ],
    "v": [
     7442000,
@@ -82661,7 +82701,7 @@
     10579400,
     9477700,
     10920000,
-    2419299
+    3798198
    ],
    "e10": [
     31.72,
@@ -83165,7 +83205,7 @@
     31.89,
     32.08,
     32.12,
-    32.06
+    32.03
    ],
    "e30": [
     31.72,
@@ -83669,7 +83709,7 @@
     32.57,
     32.6,
     32.58,
-    32.53
+    32.52
    ],
    "pat": [
     {
@@ -86304,7 +86344,7 @@
     69.31,
     73.83,
     75.42,
-    73.36
+    72.54
    ],
    "v": [
     17947600,
@@ -86808,7 +86848,7 @@
     18178900,
     25067100,
     17060600,
-    20219576
+    24215561
    ],
    "e10": [
     38.64,
@@ -87312,7 +87352,7 @@
     69.59,
     70.36,
     71.28,
-    71.66
+    71.51
    ],
    "e30": [
     38.64,
@@ -87816,7 +87856,7 @@
     80.26,
     79.84,
     79.56,
-    79.16
+    79.1
    ],
    "pat": [
     {
@@ -89901,7 +89941,7 @@
     29.96,
     30.28,
     30.13,
-    31.1
+    31.0
    ],
    "c": [
     36.79,
@@ -90405,7 +90445,7 @@
     30.66,
     30.54,
     31.78,
-    31.58
+    31.15
    ],
    "v": [
     7311400,
@@ -90909,7 +90949,7 @@
     18152200,
     13390100,
     14866000,
-    4184863
+    6067454
    ],
    "e10": [
     36.79,
@@ -91413,7 +91453,7 @@
     29.78,
     29.92,
     30.26,
-    30.5
+    30.42
    ],
    "e30": [
     36.79,
@@ -91917,7 +91957,7 @@
     29.87,
     29.91,
     30.03,
-    30.13
+    30.1
    ],
    "pat": [
     {
@@ -93572,7 +93612,7 @@
     248.71,
     247.12,
     253.82,
-    274.5
+    274.76
    ],
    "l": [
     226.67,
@@ -94580,7 +94620,7 @@
     245.24,
     246.54,
     252.66,
-    271.86
+    274.34
    ],
    "v": [
     3163800,
@@ -95084,7 +95124,7 @@
     9355100,
     3470800,
     4240100,
-    6601279
+    7723638
    ],
    "e10": [
     229.0,
@@ -95588,7 +95628,7 @@
     239.89,
     241.1,
     243.2,
-    248.41
+    248.86
    ],
    "e30": [
     229.0,
@@ -96092,7 +96132,7 @@
     240.3,
     240.71,
     241.48,
-    243.44
+    243.6
    ],
    "pat": [
     {
@@ -96232,7 +96272,7 @@
        "2026-11-24",
        231.60000610351562,
        "2026-12-03",
-       271.8599853515625,
+       274.3399963378906,
        0
       ]
      ],
@@ -98788,7 +98828,7 @@
     59.2,
     62.54,
     60.5,
-    63.21
+    61.77
    ],
    "v": [
     138160500,
@@ -99292,7 +99332,7 @@
     126190800,
     103152000,
     92497000,
-    50733614
+    66470721
    ],
    "e10": [
     22.47,
@@ -99796,7 +99836,7 @@
     57.33,
     58.27,
     58.68,
-    59.5
+    59.24
    ],
    "e30": [
     22.47,
@@ -100300,7 +100340,7 @@
     67.61,
     67.28,
     66.85,
-    66.61
+    66.52
    ],
    "pat": [
     {
@@ -102967,7 +103007,7 @@
     633.47,
     647.97,
     646.3,
-    632.23
+    630.03
    ],
    "v": [
     14907200,
@@ -103471,7 +103511,7 @@
     19381400,
     14918200,
     12056500,
-    4634682
+    5785341
    ],
    "e10": [
     613.65,
@@ -103975,7 +104015,7 @@
     614.03,
     620.2,
     624.94,
-    626.27
+    625.87
    ],
    "e30": [
     613.65,
@@ -104479,7 +104519,7 @@
     630.36,
     631.49,
     632.45,
-    632.44
+    632.29
    ],
    "pat": [
     {
@@ -105040,7 +105080,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      653.6,
@@ -105455,7 +105496,8 @@
      636.52,
      628.66,
      633.75,
-     632.16
+     632.16,
+     629.74
     ],
     "h": [
      663.5,
@@ -105870,7 +105912,8 @@
      636.97,
      636.55,
      635.22,
-     632.41
+     632.47,
+     630.61
     ],
     "l": [
      643.09,
@@ -106285,7 +106328,8 @@
      625.0,
      628.18,
      631.17,
-     631.97
+     629.7,
+     628.58
     ],
     "c": [
      653.45,
@@ -106700,7 +106744,8 @@
      628.77,
      634.0,
      632.05,
-     632.19
+     629.72,
+     629.81
     ],
     "v": [
      6946904,
@@ -107115,7 +107160,8 @@
      2456614,
      1264061,
      911534,
-     27417
+     782092,
+     386285
     ],
     "e10": [
      653.45,
@@ -107530,7 +107576,8 @@
      641.35,
      640.01,
      638.57,
-     637.41
+     636.96,
+     635.66
     ],
     "e30": [
      653.45,
@@ -107945,7 +107992,8 @@
      633.14,
      633.19,
      633.12,
-     633.06
+     632.9,
+     632.7
     ],
     "pat": []
    }
@@ -110469,7 +110517,7 @@
     690.46,
     731.58,
     719.51,
-    767.26
+    756.27
    ],
    "v": [
     23479700,
@@ -110973,7 +111021,7 @@
     41741800,
     37034600,
     32632700,
-    20369291
+    25414658
    ],
    "e10": [
     99.84,
@@ -111477,7 +111525,7 @@
     677.57,
     687.39,
     693.23,
-    706.69
+    704.69
    ],
    "e30": [
     99.84,
@@ -111981,7 +112029,7 @@
     767.06,
     764.78,
     761.85,
-    762.2
+    761.49
    ],
    "pat": [
     {
@@ -114094,7 +114142,7 @@
     59.87,
     60.79,
     59.65,
-    58.88
+    58.79
    ],
    "c": [
     90.22,
@@ -114598,7 +114646,7 @@
     61.58,
     61.02,
     60.2,
-    59.01
+    58.85
    ],
    "v": [
     24016000,
@@ -115102,7 +115150,7 @@
     47577400,
     32330400,
     33278200,
-    13385768
+    17346208
    ],
    "e10": [
     90.22,
@@ -115606,7 +115654,7 @@
     60.27,
     60.41,
     60.37,
-    60.12
+    60.1
    ],
    "e30": [
     90.22,
@@ -116110,7 +116158,7 @@
     62.89,
     62.77,
     62.61,
-    62.38
+    62.37
    ],
    "pat": [
     {
@@ -116656,7 +116704,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      75.28,
@@ -117071,7 +117120,8 @@
      59.27,
      59.12,
      58.94,
-     59.02
+     59.02,
+     59.03
     ],
     "h": [
      76.29,
@@ -117486,7 +117536,8 @@
      59.87,
      59.31,
      59.28,
-     59.04
+     59.11,
+     59.1
     ],
     "l": [
      75.03,
@@ -117901,7 +117952,8 @@
      58.9,
      58.88,
      58.9,
-     58.99
+     58.9,
+     58.78
     ],
     "c": [
      76.07,
@@ -118316,7 +118368,8 @@
      59.12,
      58.94,
      59.01,
-     59.04
+     59.03,
+     58.78
     ],
     "v": [
      5412030,
@@ -118731,7 +118784,8 @@
      6764553,
      3633106,
      2984787,
-     118790
+     2359610,
+     1707677
     ],
     "e10": [
      76.07,
@@ -119146,7 +119200,8 @@
      60.15,
      59.93,
      59.76,
-     59.63
+     59.63,
+     59.48
     ],
     "e30": [
      76.07,
@@ -119561,7 +119616,8 @@
      60.26,
      60.17,
      60.1,
-     60.03
+     60.03,
+     59.95
     ],
     "pat": []
    }
@@ -121077,7 +121133,7 @@
     92.3,
     91.16,
     91.34,
-    88.2
+    88.25
    ],
    "l": [
     207.38,
@@ -122085,7 +122141,7 @@
     90.68,
     90.58,
     90.04,
-    88.11
+    87.96
    ],
    "v": [
     6421000,
@@ -122589,7 +122645,7 @@
     20607500,
     16760400,
     16064600,
-    15061079
+    18321205
    ],
    "e10": [
     211.46,
@@ -123093,7 +123149,7 @@
     93.61,
     93.06,
     92.51,
-    91.71
+    91.68
    ],
    "e30": [
     211.46,
@@ -123597,7 +123653,7 @@
     107.11,
     106.04,
     105.01,
-    103.92
+    103.91
    ],
    "pat": [
     {
@@ -124152,7 +124208,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      130.64,
@@ -124567,7 +124624,8 @@
      87.0,
      85.7,
      86.65,
-     88.12
+     88.12,
+     87.85
     ],
     "h": [
      134.7,
@@ -124982,7 +125040,8 @@
      87.18,
      86.86,
      88.2,
-     88.25
+     88.25,
+     88.14
     ],
     "l": [
      130.64,
@@ -125397,7 +125456,8 @@
      83.95,
      85.3,
      86.51,
-     87.84
+     87.45,
+     87.79
     ],
     "c": [
      132.91,
@@ -125812,7 +125872,8 @@
      85.71,
      86.65,
      88.13,
-     87.88
+     87.82,
+     88.03
     ],
     "v": [
      3919387,
@@ -126226,8 +126287,9 @@
      2778977,
      8665218,
      3311719,
-     3040448,
-     204697
+     3078974,
+     2193054,
+     1151450
     ],
     "e10": [
      132.91,
@@ -126642,7 +126704,8 @@
      89.16,
      88.7,
      88.6,
-     88.47
+     88.46,
+     88.38
     ],
     "e30": [
      132.91,
@@ -127057,7 +127120,8 @@
      90.17,
      89.95,
      89.83,
-     89.7
+     89.7,
+     89.59
     ],
     "pat": []
    }
@@ -128573,7 +128637,7 @@
     153.47,
     159.98,
     153.43,
-    152.3
+    152.33
    ],
    "l": [
     137.95,
@@ -129581,7 +129645,7 @@
     152.55,
     156.67,
     151.72,
-    150.96
+    149.75
    ],
    "v": [
     164414000,
@@ -130085,7 +130149,7 @@
     282858200,
     233019800,
     204356000,
-    153257989
+    191707239
    ],
    "e10": [
     140.26,
@@ -130589,7 +130653,7 @@
     154.9,
     155.22,
     154.58,
-    153.92
+    153.7
    ],
    "e30": [
     140.26,
@@ -131093,7 +131157,7 @@
     176.18,
     174.92,
     173.43,
-    171.98
+    171.9
    ],
    "pat": [
     {
@@ -131608,7 +131672,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      220.49,
@@ -132023,7 +132088,8 @@
      146.12,
      148.54,
      150.13,
-     150.96
+     150.96,
+     149.6
     ],
     "h": [
      220.99,
@@ -132438,7 +132504,8 @@
      150.11,
      152.16,
      152.3,
-     151.18
+     152.33,
+     150.3
     ],
     "l": [
      217.2,
@@ -132853,7 +132920,8 @@
      146.1,
      147.6,
      149.9,
-     150.89
+     149.15,
+     149.15
     ],
     "c": [
      218.23,
@@ -133268,7 +133336,8 @@
      148.54,
      150.14,
      150.96,
-     151.09
+     149.57,
+     149.74
     ],
     "v": [
      30316516,
@@ -133683,7 +133752,8 @@
      76888274,
      49089111,
      27260817,
-     580059
+     27897186,
+     12065648
     ],
     "e10": [
      218.23,
@@ -134098,7 +134168,8 @@
      152.09,
      151.73,
      151.59,
-     151.5
+     151.23,
+     150.96
     ],
     "e30": [
      218.23,
@@ -134513,7 +134584,8 @@
      152.3,
      152.16,
      152.09,
-     152.02
+     151.92,
+     151.78
     ],
     "pat": []
    }
@@ -137037,7 +137109,7 @@
     216.2,
     206.28,
     210.34,
-    242.42
+    235.5
    ],
    "v": [
     9106500,
@@ -137541,7 +137613,7 @@
     5974400,
     6743000,
     8313300,
-    3195737
+    3964098
    ],
    "e10": [
     81.71,
@@ -138045,7 +138117,7 @@
     200.63,
     201.65,
     203.23,
-    210.36
+    209.1
    ],
    "e30": [
     81.71,
@@ -138549,7 +138621,7 @@
     196.43,
     197.06,
     197.92,
-    200.79
+    200.35
    ],
    "pat": [
     {
@@ -141198,7 +141270,7 @@
     55.13,
     55.86,
     56.08,
-    55.18
+    55.22
    ],
    "v": [
     6351300,
@@ -141702,7 +141774,7 @@
     10683300,
     8224200,
     6551200,
-    2109685
+    2737358
    ],
    "e10": [
     50.4,
@@ -145377,7 +145449,7 @@
     403.96,
     397.57,
     404.58,
-    472.92
+    469.73
    ],
    "v": [
     5162400,
@@ -145881,7 +145953,7 @@
     12293200,
     7737400,
     5721400,
-    10727771
+    12748688
    ],
    "e10": [
     196.29,
@@ -146385,7 +146457,7 @@
     358.78,
     365.83,
     372.88,
-    391.07
+    390.48
    ],
    "e30": [
     196.29,
@@ -146889,7 +146961,7 @@
     354.3,
     357.09,
     360.15,
-    367.43
+    367.22
    ],
    "pat": [
     {
@@ -147039,7 +147111,7 @@
        "2026-11-25",
        337.2300109863281,
        "2026-12-03",
-       472.9201965332031,
+       469.7250061035156,
        0
       ]
      ],
@@ -149570,7 +149642,7 @@
     168.39,
     180.55,
     183.84,
-    183.61
+    182.74
    ],
    "v": [
     100751400,
@@ -150074,7 +150146,7 @@
     30043300,
     27195900,
     18130100,
-    6699166
+    8388774
    ],
    "e10": [
     70.96,
@@ -150578,7 +150650,7 @@
     163.79,
     166.84,
     169.93,
-    172.42
+    172.26
    ],
    "e30": [
     70.96,
@@ -151082,7 +151154,7 @@
     170.84,
     171.46,
     172.26,
-    172.99
+    172.94
    ],
    "pat": [
     {
@@ -151619,7 +151691,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      167.36,
@@ -152034,7 +152107,8 @@
      183.7,
      182.95,
      183.62,
-     183.4
+     183.4,
+     183.2
     ],
     "h": [
      168.66,
@@ -152449,7 +152523,8 @@
      184.17,
      184.14,
      184.89,
-     183.73
+     184.2,
+     183.53
     ],
     "l": [
      164.55,
@@ -152864,7 +152939,8 @@
      180.93,
      182.46,
      183.24,
-     183.4
+     182.06,
+     182.54
     ],
     "c": [
      167.66,
@@ -153279,7 +153355,8 @@
      183.01,
      183.67,
      183.43,
-     183.53
+     183.15,
+     182.66
     ],
     "v": [
      5462737,
@@ -153694,7 +153771,8 @@
      3379726,
      1753953,
      1548396,
-     52990
+     1093323,
+     631524
     ],
     "e10": [
      167.66,
@@ -154109,7 +154187,8 @@
      181.96,
      182.27,
      182.48,
-     182.67
+     182.6,
+     182.61
     ],
     "e30": [
      167.66,
@@ -154524,7 +154603,8 @@
      175.77,
      176.28,
      176.74,
-     177.18
+     177.15,
+     177.51
     ],
     "pat": []
    }
@@ -157048,7 +157128,7 @@
     170.73,
     170.67,
     166.6,
-    167.33
+    165.86
    ],
    "v": [
     6961400,
@@ -157552,7 +157632,7 @@
     22507400,
     10250900,
     9259300,
-    3110328
+    3821585
    ],
    "e10": [
     162.58,
@@ -158056,7 +158136,7 @@
     168.4,
     168.82,
     168.41,
-    168.22
+    167.95
    ],
    "e30": [
     162.58,
@@ -158560,7 +158640,7 @@
     170.36,
     170.38,
     170.13,
-    169.95
+    169.86
    ],
    "pat": [
     {
@@ -159121,7 +159201,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      172.13,
@@ -159536,7 +159617,8 @@
      165.05,
      166.37,
      167.22,
-     167.33
+     167.33,
+     166.16
     ],
     "h": [
      175.0,
@@ -159951,7 +160033,8 @@
      167.0,
      169.08,
      168.83,
-     167.47
+     167.9,
+     166.41
     ],
     "l": [
      171.0,
@@ -160366,7 +160449,8 @@
      164.0,
      165.13,
      166.6,
-     167.21
+     165.62,
+     165.5
     ],
     "c": [
      174.23,
@@ -160781,7 +160865,8 @@
      166.35,
      167.31,
      167.25,
-     167.41
+     166.15,
+     165.8
     ],
     "v": [
      2840855,
@@ -161196,7 +161281,8 @@
      1387572,
      1044898,
      677568,
-     18825
+     497071,
+     232573
     ],
     "e10": [
      174.23,
@@ -161611,7 +161697,8 @@
      167.99,
      167.87,
      167.76,
-     167.69
+     167.47,
+     167.16
     ],
     "e30": [
      174.23,
@@ -162026,7 +162113,8 @@
      168.8,
      168.71,
      168.61,
-     168.54
+     168.45,
+     168.28
     ],
     "pat": []
    }
@@ -162792,7 +162880,7 @@
     661.76,
     671.01,
     669.61,
-    674.87
+    675.47
    ],
    "l": [
     618.03,
@@ -163300,7 +163388,7 @@
     658.15,
     670.01,
     666.26,
-    673.58
+    670.72
    ],
    "v": [
     47841600,
@@ -163554,7 +163642,7 @@
     50402600,
     50007400,
     37118600,
-    20564647
+    25744228
    ],
    "e10": [
     623.52,
@@ -163808,7 +163896,7 @@
     651.11,
     654.55,
     656.68,
-    659.75
+    659.23
    ],
    "e30": [
     623.52,
@@ -164062,7 +164150,7 @@
     674.34,
     674.06,
     673.55,
-    673.55
+    673.37
    ],
    "pat": [],
    "h1": {
@@ -164479,7 +164567,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      707.57,
@@ -164894,7 +164983,8 @@
      663.56,
      669.13,
      672.75,
-     673.55
+     673.55,
+     671.72
     ],
     "h": [
      711.78,
@@ -165309,7 +165399,8 @@
      669.7,
      674.87,
      674.58,
-     673.89
+     675.47,
+     672.32
     ],
     "l": [
      706.85,
@@ -165724,7 +165815,8 @@
      663.42,
      667.26,
      672.44,
-     673.5
+     670.95,
+     669.9
     ],
     "c": [
      710.41,
@@ -166139,7 +166231,8 @@
      669.14,
      672.76,
      673.53,
-     673.72
+     671.7,
+     670.89
     ],
     "v": [
      10048438,
@@ -166554,7 +166647,8 @@
      10265475,
      6445759,
      3851550,
-     69388
+     3292394,
+     1974791
     ],
     "e10": [
      710.41,
@@ -166969,7 +167063,8 @@
      666.93,
      667.99,
      669.0,
-     669.85
+     669.49,
+     669.74
     ],
     "e30": [
      710.41,
@@ -167384,7 +167479,8 @@
      659.54,
      660.4,
      661.24,
-     662.05
+     661.92,
+     662.5
     ],
     "pat": []
    }
@@ -169908,7 +170004,7 @@
     12.54,
     13.38,
     14.39,
-    13.95
+    13.97
    ],
    "v": [
     2462800,
@@ -170412,7 +170508,7 @@
     7524000,
     6020900,
     8520700,
-    1808475
+    2320816
    ],
    "e10": [
     38.53,
@@ -171420,7 +171516,7 @@
     11.49,
     11.62,
     11.8,
-    11.93
+    11.94
    ],
    "pat": [
     {
@@ -172035,7 +172131,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      6.71,
@@ -172450,7 +172547,8 @@
      14.3,
      14.05,
      13.68,
-     13.95
+     13.95,
+     14.04
     ],
     "h": [
      6.86,
@@ -172865,7 +172963,8 @@
      14.48,
      14.06,
      13.98,
-     13.98
+     14.15,
+     14.06
     ],
     "l": [
      6.59,
@@ -173280,6 +173379,7 @@
      13.98,
      13.67,
      13.6,
+     13.95,
      13.95
     ],
     "c": [
@@ -173695,7 +173795,8 @@
      14.06,
      13.68,
      13.94,
-     13.98
+     14.03,
+     13.96
     ],
     "v": [
      683407,
@@ -174109,8 +174210,9 @@
      1455012,
      654562,
      708701,
-     441168,
-     9651
+     443206,
+     386706,
+     129882
     ],
     "e10": [
      6.84,
@@ -174525,7 +174627,8 @@
      13.95,
      13.9,
      13.91,
-     13.92
+     13.93,
+     13.94
     ],
     "e30": [
      6.84,
@@ -174940,7 +175043,8 @@
      13.15,
      13.19,
      13.24,
-     13.28
+     13.29,
+     13.33
     ],
     "pat": []
    }
@@ -176456,7 +176560,7 @@
     138.19,
     141.8,
     143.66,
-    142.48
+    142.57
    ],
    "l": [
     111.04,
@@ -177464,7 +177568,7 @@
     136.86,
     140.88,
     142.56,
-    142.34
+    139.79
    ],
    "v": [
     8263400,
@@ -177968,7 +178072,7 @@
     12559100,
     9013600,
     5759700,
-    2338332
+    3273578
    ],
    "e10": [
     111.86,
@@ -178472,7 +178576,7 @@
     137.84,
     138.39,
     139.15,
-    139.73
+    139.26
    ],
    "e30": [
     111.86,
@@ -178976,7 +179080,7 @@
     145.84,
     145.52,
     145.33,
-    145.14
+    144.97
    ],
    "pat": [
     {
@@ -181629,7 +181733,7 @@
     5.35,
     5.94,
     5.8,
-    5.72
+    5.65
    ],
    "v": [
     37632900,
@@ -182133,7 +182237,7 @@
     35147000,
     54636500,
     36658400,
-    12204434
+    16066937
    ],
    "e10": [
     12.86,
@@ -182637,7 +182741,7 @@
     5.14,
     5.29,
     5.38,
-    5.44
+    5.43
    ],
    "e30": [
     12.86,
@@ -183628,7 +183732,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      5.24,
@@ -184043,7 +184148,8 @@
      5.72,
      5.64,
      5.66,
-     5.72
+     5.72,
+     5.68
     ],
     "h": [
      5.41,
@@ -184458,7 +184564,8 @@
      5.72,
      5.72,
      5.74,
-     5.73
+     5.73,
+     5.68
     ],
     "l": [
      5.22,
@@ -184873,7 +184980,8 @@
      5.55,
      5.61,
      5.64,
-     5.71
+     5.66,
+     5.64
     ],
     "c": [
      5.4,
@@ -185288,7 +185396,8 @@
      5.64,
      5.65,
      5.72,
-     5.72
+     5.67,
+     5.64
     ],
     "v": [
      5776610,
@@ -185702,8 +185811,9 @@
      5906293,
      5080656,
      4682385,
-     2416110,
-     81886
+     2431330,
+     2638328,
+     1221694
     ],
     "e10": [
      5.4,
@@ -186118,7 +186228,8 @@
      5.76,
      5.74,
      5.73,
-     5.73
+     5.72,
+     5.71
     ],
     "e30": [
      5.4,
@@ -186533,6 +186644,7 @@
      5.56,
      5.57,
      5.58,
+     5.59,
      5.59
     ],
     "pat": []
@@ -187152,7 +187264,7 @@
     137.92,
     137.5,
     139.87,
-    139.14
+    139.11
    ],
    "v": [
     519234800,
@@ -187275,7 +187387,7 @@
     93963700,
     85992600,
     57854700,
-    41478213
+    48801993
    ],
    "e10": [
     160.95,
@@ -187938,7 +188050,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      145.1,
@@ -188353,7 +188466,8 @@
      138.46,
      139.78,
      139.81,
-     138.72
+     138.72,
+     138.66
     ],
     "h": [
      154.7,
@@ -188768,7 +188882,8 @@
      140.7,
      140.75,
      139.99,
-     139.21
+     139.35,
+     139.3
     ],
     "l": [
      144.89,
@@ -189183,7 +189298,8 @@
      137.93,
      139.03,
      137.71,
-     138.68
+     138.35,
+     138.62
     ],
     "c": [
      150.02,
@@ -189598,7 +189714,8 @@
      139.79,
      139.86,
      138.71,
-     139.16
+     138.64,
+     138.97
     ],
     "v": [
      45575182,
@@ -190013,7 +190130,8 @@
      20882757,
      9559741,
      10745327,
-     275676
+     4531182,
+     3067708
     ],
     "e10": [
      150.02,
@@ -190428,7 +190546,8 @@
      138.89,
      139.06,
      139.0,
-     139.03
+     138.93,
+     138.94
     ],
     "e30": [
      150.02,
@@ -190843,7 +190962,8 @@
      136.33,
      136.56,
      136.69,
-     136.85
+     136.82,
+     136.96
     ],
     "pat": []
    }
@@ -193367,7 +193487,7 @@
     622.55,
     625.15,
     634.8,
-    628.86
+    626.44
    ],
    "v": [
     2160300,
@@ -193871,7 +193991,7 @@
     1873500,
     1312900,
     974700,
-    413938
+    482202
    ],
    "e10": [
     493.32,
@@ -194375,7 +194495,7 @@
     606.33,
     609.75,
     614.31,
-    616.95
+    616.51
    ],
    "e30": [
     493.32,
@@ -194879,7 +194999,7 @@
     587.14,
     589.59,
     592.51,
-    594.85
+    594.7
    ],
    "pat": [
     {
@@ -196520,7 +196640,7 @@
     735.74,
     740.24,
     741.32,
-    740.0
+    740.73
    ],
    "l": [
     602.34,
@@ -197528,7 +197648,7 @@
     732.92,
     739.05,
     738.86,
-    739.67
+    738.05
    ],
    "v": [
     26906600,
@@ -198032,7 +198152,7 @@
     59930700,
     42127600,
     34357800,
-    16586087
+    22063478
    ],
    "e10": [
     603.91,
@@ -198536,7 +198656,7 @@
     727.16,
     729.32,
     731.06,
-    732.62
+    732.33
    ],
    "e30": [
     603.91,
@@ -199040,7 +199160,7 @@
     741.75,
     741.57,
     741.4,
-    741.29
+    741.18
    ],
    "pat": [
     {
@@ -199609,7 +199729,8 @@
      1796308200,
      1796311800,
      1796315400,
-     1796319000
+     1796319000,
+     1796322600
     ],
     "o": [
      758.03,
@@ -200024,7 +200145,8 @@
      733.1,
      736.24,
      738.49,
-     739.6
+     739.6,
+     738.46
     ],
     "h": [
      760.11,
@@ -200439,7 +200561,8 @@
      736.45,
      739.56,
      740.0,
-     739.73
+     740.73,
+     738.94
     ],
     "l": [
      756.64,
@@ -200854,7 +200977,8 @@
      732.98,
      734.76,
      738.32,
-     739.51
+     737.83,
+     737.38
     ],
     "c": [
      758.71,
@@ -201269,7 +201393,8 @@
      736.25,
      738.53,
      739.59,
-     739.61
+     738.43,
+     738.16
     ],
     "v": [
      13089113,
@@ -201683,8 +201808,9 @@
      8400038,
      7550746,
      5529736,
-     3481208,
-     60209
+     3498851,
+     3527062,
+     1995562
     ],
     "e10": [
      758.71,
@@ -202099,7 +202225,8 @@
      738.29,
      738.34,
      738.56,
-     738.75
+     738.54,
+     738.47
     ],
     "e30": [
      758.71,
@@ -202514,7 +202641,8 @@
      733.26,
      733.6,
      733.99,
-     734.35
+     734.28,
+     734.53
     ],
     "pat": []
    }
@@ -205038,7 +205166,7 @@
     413.73,
     424.46,
     424.59,
-    427.31
+    426.81
    ],
    "v": [
     58267200,
@@ -205542,7 +205670,7 @@
     46547300,
     35038900,
     25984900,
-    13984547
+    16291469
    ],
    "e10": [
     351.42,
@@ -206046,7 +206174,7 @@
     388.32,
     394.89,
     400.29,
-    405.2
+    405.11
    ],
    "e30": [
     351.42,
@@ -206550,7 +206678,7 @@
     382.46,
     385.17,
     387.71,
-    390.27
+    390.23
    ],
    "pat": [
     {
@@ -209178,7 +209306,7 @@
     517.73,
     519.73,
     539.87,
-    528.5
+    532.07
    ],
    "v": [
     1181700,
@@ -209682,7 +209810,7 @@
     2695500,
     1955900,
     1430800,
-    346422
+    421137
    ],
    "e10": [
     456.97,
@@ -210186,7 +210314,7 @@
     537.5,
     534.27,
     535.29,
-    534.05
+    534.7
    ],
    "e30": [
     456.97,
@@ -210690,7 +210818,7 @@
     534.24,
     533.31,
     533.73,
-    533.39
+    533.62
    ],
    "pat": [
     {
@@ -213339,7 +213467,7 @@
     177.6,
     173.2,
     176.15,
-    169.93
+    170.29
    ],
    "v": [
     2699600,
@@ -213843,7 +213971,7 @@
     3165400,
     3425500,
     1849200,
-    1156311
+    1436313
    ],
    "e10": [
     257.06,
@@ -214347,7 +214475,7 @@
     181.15,
     179.7,
     179.06,
-    177.4
+    177.46
    ],
    "e30": [
     257.06,
@@ -214851,7 +214979,7 @@
     187.41,
     186.5,
     185.83,
-    184.8
+    184.83
    ],
    "pat": [
     {
@@ -217418,7 +217546,7 @@
     321.63,
     337.22,
     323.2,
-    336.11
+    334.0
    ],
    "v": [
     7114697,
@@ -217922,7 +218050,7 @@
     15632400,
     6713000,
     4486900,
-    2259775
+    2789923
    ],
    "e10": [
     54.19,
@@ -218426,7 +218554,7 @@
     293.51,
     301.46,
     305.41,
-    310.99
+    310.61
    ],
    "e30": [
     54.19,
@@ -218930,7 +219058,7 @@
     319.98,
     321.09,
     321.23,
-    322.19
+    322.05
    ],
    "pat": [
     {
@@ -221527,7 +221655,7 @@
     161.5,
     162.11,
     163.06,
-    161.69
+    162.48
    ],
    "v": [
     11756600,
@@ -222031,7 +222159,7 @@
     26453900,
     13456500,
     10949600,
-    2611939
+    3412453
    ],
    "e10": [
     117.67,
@@ -222535,7 +222663,7 @@
     161.44,
     161.56,
     161.84,
-    161.81
+    161.95
    ],
    "e30": [
     117.67,
@@ -223039,7 +223167,7 @@
     166.14,
     165.88,
     165.7,
-    165.44
+    165.49
    ],
    "pat": [
     {
@@ -225642,7 +225770,7 @@
     77.04,
     79.51,
     79.81,
-    77.4
+    77.26
    ],
    "v": [
     8252700,
@@ -226146,7 +226274,7 @@
     5539000,
     16428000,
     5947200,
-    4120879
+    4885105
    ],
    "e10": [
     93.2,
@@ -226650,7 +226778,7 @@
     76.97,
     77.43,
     77.86,
-    77.78
+    77.76
    ],
    "e30": [
     93.2,
@@ -229743,7 +229871,7 @@
     260.46,
     257.89,
     264.94,
-    308.58
+    305.4
    ],
    "v": [
     7979700,
@@ -230247,7 +230375,7 @@
     5237000,
     3323100,
     3308600,
-    4184001
+    4880944
    ],
    "e10": [
     198.64,
@@ -230751,7 +230879,7 @@
     225.84,
     231.67,
     237.72,
-    250.6
+    250.02
    ],
    "e30": [
     198.64,
@@ -231255,7 +231383,7 @@
     216.85,
     219.5,
     222.43,
-    227.99
+    227.78
    ],
    "pat": [
     {
@@ -232896,7 +233024,7 @@
     7372.7,
     7417.36,
     7427.36,
-    7414.31
+    7421.78
    ],
    "l": [
     6033.39,
@@ -233904,7 +234032,7 @@
     7344.73,
     7404.2,
     7401.26,
-    7410.08
+    7396.37
    ],
    "v": [
     4095000000,
@@ -234408,7 +234536,7 @@
     6776830000,
     5674420000,
     5130180000,
-    1317771000
+    1694712000
    ],
    "e10": [
     6049.88,
@@ -234912,7 +235040,7 @@
     7287.68,
     7308.86,
     7325.66,
-    7341.01
+    7338.52
    ],
    "e30": [
     6049.88,
@@ -235416,7 +235544,7 @@
     7436.85,
     7434.75,
     7432.59,
-    7431.13
+    7430.25
    ],
    "pat": []
   }
@@ -235434,8 +235562,8 @@
    "as_of": "2026-10-21",
    "open_n": 29,
    "real_n": 4,
-   "real_pl": 47.6,
-   "paper_pl": -15.1,
+   "real_pl": 48.4,
+   "paper_pl": -15.9,
    "fired": 3,
    "sessions": 4
   },
@@ -235451,18 +235579,18 @@
    {
     "label": "Open \u00b7 real",
     "before": 22.2,
-    "after": 47.6,
+    "after": 48.4,
     "fmt": "pct",
     "sub": "4 positions",
-    "delta": 25.4
+    "delta": 26.2
    },
    {
     "label": "Open \u00b7 paper",
     "before": -22.6,
-    "after": -15.1,
+    "after": -15.9,
     "fmt": "pct",
     "sub": "25 positions",
-    "delta": 7.5
+    "delta": 6.7
    },
    {
     "label": "Closed real money",
@@ -235483,9 +235611,9 @@
     "acct": "real",
     "setup": "none",
     "before": 8.719999999999999,
-    "after": 11.27,
+    "after": 11.4,
     "before_pl": 87.26109178370483,
-    "after_pl": 142.02207619293046,
+    "after_pl": 144.81381265300865,
     "isnew": false
    },
    {
@@ -235496,9 +235624,9 @@
     "acct": "real",
     "setup": "none",
     "before": 11.390000343322754,
-    "after": 13.949999809265137,
+    "after": 13.96500015258789,
     "before_pl": 64.10685449849802,
-    "after_pl": 100.99126601828567,
+    "after_pl": 101.20739060870663,
     "isnew": false
    },
    {
@@ -235509,9 +235637,9 @@
     "acct": "real",
     "setup": "none",
     "before": 1.65,
-    "after": 1.96,
+    "after": 1.9649999999999999,
     "before_pl": -29.685502429046284,
-    "after_pl": -16.474899855109527,
+    "after_pl": -16.261825620046032,
     "isnew": false
    },
    {
@@ -235522,9 +235650,9 @@
     "acct": "real",
     "setup": "F",
     "before": 92.80000305175781,
-    "after": 88.11499786376953,
+    "after": 87.95999908447266,
     "before_pl": -32.807180470814714,
-    "after_pl": -36.199407817124374,
+    "after_pl": -36.311636315637784,
     "isnew": false
    },
    {
@@ -235535,22 +235663,9 @@
     "acct": "bot-leaps",
     "setup": "F",
     "before": 93.625,
-    "after": 153.1,
+    "after": 151.695,
     "before_pl": 35.19855595667869,
-    "after_pl": 121.08303249097472,
-    "isnew": false
-   },
-   {
-    "sym": "DOCU",
-    "kind": "call",
-    "strike": "37.5",
-    "dte": 43,
-    "acct": "big",
-    "setup": "E",
-    "before": 44.28,
-    "after": 41.519999999999996,
-    "before_pl": 68.81433473122378,
-    "after_pl": 58.29203202439952,
+    "after_pl": 119.05415162454874,
     "isnew": false
    },
    {
@@ -235561,9 +235676,22 @@
     "acct": "bot",
     "setup": "F",
     "before": 239.49000549316406,
-    "after": 308.57501220703125,
+    "after": 305.3999938964844,
     "before_pl": 19.27387095630464,
-    "after_pl": 53.680468253912686,
+    "after_pl": 52.09920508814403,
+    "isnew": false
+   },
+   {
+    "sym": "DOCU",
+    "kind": "call",
+    "strike": "37.5",
+    "dte": 43,
+    "acct": "big",
+    "setup": "E",
+    "before": 44.28,
+    "after": 39.885,
+    "before_pl": 68.81433473122378,
+    "after_pl": 52.058711399161254,
     "isnew": false
    },
    {
@@ -235574,9 +235702,9 @@
     "acct": "paper",
     "setup": "E",
     "before": 248.0800018310547,
-    "after": 271.8599853515625,
+    "after": 274.3399963378906,
     "before_pl": 5.696392071515777,
-    "after_pl": 15.828036875958617,
+    "after_pl": 16.88466462353142,
     "isnew": false
    },
    {
@@ -235587,9 +235715,9 @@
     "acct": "paper",
     "setup": "F",
     "before": 141.77999877929688,
-    "after": 142.33999633789062,
+    "after": 139.7899932861328,
     "before_pl": 5.727068440937266,
-    "after_pl": 6.144665427211504,
+    "after_pl": 4.24309715595288,
     "isnew": false
    },
    {
@@ -235600,22 +235728,9 @@
     "acct": "paper-auto",
     "setup": "F",
     "before": 141.77999877929688,
-    "after": 142.33999633789062,
+    "after": 139.7899932861328,
     "before_pl": -0.5471389034112817,
-    "after_pl": -0.15432355647403417,
-    "isnew": false
-   },
-   {
-    "sym": "AVGO",
-    "kind": "shares",
-    "strike": "",
-    "dte": null,
-    "acct": "paper",
-    "setup": "E",
-    "before": 312.3399963378906,
-    "after": 344.43499755859375,
-    "before_pl": -12.548998673454303,
-    "after_pl": -3.562829667769707,
+    "after_pl": -1.9430462358776546,
     "isnew": false
    },
    {
@@ -235626,9 +235741,22 @@
     "acct": "bot-leaps",
     "setup": "F",
     "before": 51.815,
-    "after": 50.625,
+    "after": 51.105000000000004,
     "before_pl": -3.1495327102803783,
-    "after_pl": -5.373831775700932,
+    "after_pl": -4.476635514018678,
+    "isnew": false
+   },
+   {
+    "sym": "AVGO",
+    "kind": "shares",
+    "strike": "",
+    "dte": null,
+    "acct": "paper",
+    "setup": "E",
+    "before": 312.3399963378906,
+    "after": 339.8399963378906,
+    "before_pl": -12.548998673454303,
+    "after_pl": -4.849368255714359,
     "isnew": false
    },
    {
@@ -235639,9 +235767,9 @@
     "acct": "bot",
     "setup": "F",
     "before": 312.3399963378906,
-    "after": 344.43499755859375,
+    "after": 339.8399963378906,
     "before_pl": -15.85668202104239,
-    "after_pl": -7.210399364602971,
+    "after_pl": -8.4482768486286,
     "isnew": false
    },
    {
@@ -235652,9 +235780,9 @@
     "acct": "paper",
     "setup": "C",
     "before": 179.27000427246094,
-    "after": 167.3300018310547,
+    "after": 165.86000061035156,
     "before_pl": -2.342428352965653,
-    "after_pl": -8.846760455927061,
+    "after_pl": -9.647545562808968,
     "isnew": false
    },
    {
@@ -235665,9 +235793,9 @@
     "acct": "paper-auto",
     "setup": "F",
     "before": 163.02000427246094,
-    "after": 231.8249969482422,
+    "after": 230.6750030517578,
     "before_pl": -40.72430940569378,
-    "after_pl": -15.706131572888449,
+    "after_pl": -16.124280760760012,
     "isnew": false
    },
    {
@@ -235678,22 +235806,9 @@
     "acct": "paper",
     "setup": "F",
     "before": 163.02000427246094,
-    "after": 231.8249969482422,
+    "after": 230.6750030517578,
     "before_pl": -41.194717454562834,
-    "after_pl": -16.375082263818562,
-    "isnew": false
-   },
-   {
-    "sym": "DELL",
-    "kind": "shares",
-    "strike": "",
-    "dte": null,
-    "acct": "bot",
-    "setup": "F",
-    "before": 316.9599914550781,
-    "after": 386.32501220703125,
-    "before_pl": -31.667566787737822,
-    "after_pl": -16.71337453766708,
+    "after_pl": -16.789913046765104,
     "isnew": false
    },
    {
@@ -235704,9 +235819,22 @@
     "acct": "paper",
     "setup": "D",
     "before": 181.92999267578125,
-    "after": 169.92999267578125,
+    "after": 170.2899932861328,
     "before_pl": -12.077134798095269,
-    "after_pl": -17.87647753925128,
+    "after_pl": -17.702496962046766,
+    "isnew": false
+   },
+   {
+    "sym": "DELL",
+    "kind": "shares",
+    "strike": "",
+    "dte": null,
+    "acct": "bot",
+    "setup": "F",
+    "before": 316.9599914550781,
+    "after": 378.54998779296875,
+    "before_pl": -31.667566787737822,
+    "after_pl": -18.38956822400156,
     "isnew": false
    },
    {
@@ -235717,9 +235845,9 @@
     "acct": "bot",
     "setup": "F",
     "before": 646.9500122070312,
-    "after": 767.260009765625,
+    "after": 756.27001953125,
     "before_pl": -34.78326489848476,
-    "after_pl": -22.65524095104586,
+    "after_pl": -23.763102869833673,
     "isnew": false
    },
    {
@@ -235730,9 +235858,9 @@
     "acct": "paper",
     "setup": "F",
     "before": 646.9500122070312,
-    "after": 767.260009765625,
+    "after": 756.27001953125,
     "before_pl": -35.32181510736896,
-    "after_pl": -23.293942598361927,
+    "after_pl": -24.392655956326358,
     "isnew": false
    },
    {
@@ -235743,9 +235871,9 @@
     "acct": "paper",
     "setup": "E",
     "before": 60.93000030517578,
-    "after": 59.0099983215332,
+    "after": 58.85499954223633,
     "before_pl": -26.29732635154738,
-    "after_pl": -28.619815747510337,
+    "after_pl": -28.807306710733847,
     "isnew": false
    },
    {
@@ -235756,22 +235884,9 @@
     "acct": "paper-auto",
     "setup": "F",
     "before": 92.80000305175781,
-    "after": 88.11499786376953,
+    "after": 87.95999908447266,
     "before_pl": -34.00654028462679,
-    "after_pl": -37.338217989070166,
-    "isnew": false
-   },
-   {
-    "sym": "HOOD",
-    "kind": "shares",
-    "strike": "",
-    "dte": null,
-    "acct": "paper",
-    "setup": "F",
-    "before": 67.91999816894531,
-    "after": 73.36499786376953,
-    "before_pl": -42.1169267351753,
-    "after_pl": -37.47656565214801,
+    "after_pl": -37.448443262357664,
     "isnew": false
    },
    {
@@ -235782,9 +235897,22 @@
     "acct": "paper",
     "setup": "F",
     "before": 92.80000305175781,
-    "after": 88.11499786376953,
+    "after": 87.95999908447266,
     "before_pl": -34.305533730880775,
-    "after_pl": -37.62211676074647,
+    "after_pl": -37.731842641602256,
+    "isnew": false
+   },
+   {
+    "sym": "HOOD",
+    "kind": "shares",
+    "strike": "",
+    "dte": null,
+    "acct": "paper",
+    "setup": "F",
+    "before": 67.91999816894531,
+    "after": 72.54000091552734,
+    "before_pl": -42.1169267351753,
+    "after_pl": -38.179648103351504,
     "isnew": false
    },
    {
@@ -235795,9 +235923,9 @@
     "acct": "paper-auto",
     "setup": "F",
     "before": 67.91999816894531,
-    "after": 73.36499786376953,
+    "after": 72.54000091552734,
     "before_pl": -44.49166543891361,
-    "after_pl": -40.04168203353258,
+    "after_pl": -40.71591948714666,
     "isnew": false
    },
    {
@@ -235808,9 +235936,9 @@
     "acct": "bot-leaps",
     "setup": "F",
     "before": 14.495000000000001,
-    "after": 17.725,
+    "after": 17.295,
     "before_pl": -71.00999999999999,
-    "after_pl": -64.55,
+    "after_pl": -65.41,
     "isnew": false
    },
    {
@@ -235821,9 +235949,9 @@
     "acct": "bot-leaps",
     "setup": "F",
     "before": 19.405,
-    "after": 15.559999999999999,
+    "after": 15.395,
     "before_pl": -58.93121693121692,
-    "after_pl": -67.06878306878308,
+    "after_pl": -67.41798941798942,
     "isnew": false
    },
    {
@@ -235834,9 +235962,9 @@
     "acct": "big",
     "setup": "E",
     "before": 15.36,
-    "after": 6.65,
+    "after": 7.04,
     "before_pl": -59.41875825627477,
-    "after_pl": -82.43064729194187,
+    "after_pl": -81.4002642007926,
     "isnew": false
    },
    {
@@ -235847,15 +235975,15 @@
     "acct": "small",
     "setup": "F",
     "before": 0.011042767771972911,
-    "after": 0.053194744455256515,
+    "after": 0.075,
     "before_pl": -99.8144072643366,
-    "after_pl": -99.10597068142425,
+    "after_pl": -98.73949579831933,
     "isnew": false
    }
   ],
   "gone": [],
   "notes": [
-   "SG is up 101.0% on a trade that broke a rule going in. A good outcome is not a good decision.",
+   "SG is up 101.2% on a trade that broke a rule going in. A good outcome is not a good decision.",
    "2 calls under 21 days: WDAY 15d, NOW 15d. The rule cannot undo a position you already own \u2014 it only says do not add another.",
    "3 closed real trades is a tally, not a track record. Until there are more, the deposits are what move the account."
   ],
