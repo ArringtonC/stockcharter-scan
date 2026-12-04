@@ -44,8 +44,7 @@ h1{font:300 clamp(32px,7vw,48px)/1.05 var(--serif);margin:var(--s3) 0 var(--s2)}
 <script>
 const $=s=>document.querySelector(s), f=x=>x==null?'—':'$'+Number(x).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 fetch('v1.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
-  $('#meta').textContent=d.retired?`The Version 1 daily play was retired on ${d.retired}. It sends no cards. The market read below stays. · updated ${String(d.updated||'').slice(11,16)} CT`
-    :`Rules v${d.rule_version} · ${d.day||''} · updated ${String(d.updated||'').slice(11,16)} CT · ${d.charts.length}/7 charts`;
+  $('#meta').textContent=`Rules v${d.rule_version} · ${d.day||''} · updated ${String(d.updated||'').slice(11,16)} CT · ${d.charts.length}/7 charts`;
   const m=d.market;
   $('#mk').innerHTML=m?`<b>${m.state}</b> <span class="sub">score ${m.score>0?'+':''}${m.score} · ${m.confirmed?'confirmed':'provisional (before 8:45)'} · data ${String(m.data_time).slice(11,16)}</span>`
     :'<span class="sub">No market read yet today (it starts at 8:15 CT).</span>';
