@@ -214,7 +214,7 @@ def check(sym, F, D, C, S, blocked):
         if trend:
             rg = revenue_growth(sym)
             if rg is not None and rg > 0.25:
-                F.append(dict(sym=sym, px=px, dd=dd * 100, tgt=hi252, up=up, rev=rg * 100))
+                F.append(dict(sym=sym, px=px, dd=dd * 100, tgt=hi252, up=up, rev=rg * 100, bar=fb[-1][0]))   # bar = the finished close it was read from
             else:
                 blocked.append(dict(sym=sym, px=px, dd=dd * 100, up=up, rev=None if rg is None else rg * 100,
                                     why=f"revenue {rg*100:+.0f}%" if rg is not None else "no SEC data"))
@@ -253,6 +253,7 @@ def scan():
                 vix=vnow, vix5=vc[-5:], vix_hi10=max(vc[-11:]), qqq=qc[-1],
                 qdd=(qc[-1] / max(qc[-126:]) - 1) * 100, regime=regime, advice=advice,
                 peaked=peaked, falling=falling, vix_fires=peaked and falling,
+                f_bar=(closes_only(q) or [(None,)])[-1][0],   # the finished close the Setup F list was read from (alert memory, paper books)
                 F=F, D=D, C=C, S=S, blocked=blocked, errors=err, sectors=sectors(), today=today_trades(), taken=TAKEN, weekly=weekly_cross())
 
 
@@ -1800,18 +1801,21 @@ def should_push(d, open_, name="key", key=None):
 SENT = os.path.join(DOCS, ".sent-trades.json")
 
 
-def fresh(d, mark=False):
-    """Weekdays only send what is NEW: a Setup F fire not sent in the last 30 days, a Setup G
-    watch not sent before, and level breaks (those fire once anyway). Arrington 2026-10-03:
-    "one or two new trades vs sending all the trades"."""
-    st_ = json.load(open(SENT)) if os.path.exists(SENT) else {"F": {}, "G": {}}
-    today = datetime.date.fromisoformat(d["date"])
-    newF = [r for r in d.get("F", []) if r["sym"] not in st_["F"]
-            or (today - datetime.date.fromisoformat(st_["F"][r["sym"]])).days > 30]
+def fresh(d, mark=False, res=None, hold=None):
+    """Weekdays only send what is NEW: a Setup F signal that STARTS (f_signals.track: NEW or RE-QUALIFIED get a card; the
+    same signal on a later scan or day, and a flicker, get none), a Setup G watch not sent before, and level breaks (those
+    fire once anyway). Arrington 2026-10-03: "one or two new trades vs sending all the trades".
+    2026-12-03: the old memory was the symbol for 30 days, so a signal that ended and started again was silent (ZS 11-25).
+    mark=True records the sends; res = what each channel answered for each stock (all failed -> not marked, tried again)."""
+    import f_signals as FS, f_full
+    today = datetime.date.fromisoformat(d["date"]); old = FS._mem(SENT)["F"]
+    newF = FS.track("66", d.get("F", []), d.get("f_bar") or d["date"], SENT, hold=hold, meta=f_full.REV_META,   # first run on the new memory: what the old 30-day memory still covers is not new
+                    seed=[s for s, day in old.items() if s != "VIX" and (today - datetime.date.fromisoformat(day)).days <= 30])
+    if mark: FS.sent("66", res if res is not None else {r["sym"]: None for r in newF}, SENT)
+    st_ = FS._mem(SENT)
     newG = [w for w in d.get("watch", []) if w["sym"] + w["date"] not in st_["G"]]
     newV = bool(d.get("vix_fires")) and ("VIX" not in st_["F"] or (today - datetime.date.fromisoformat(st_["F"]["VIX"])).days > 30)
     if mark:
-        for r in newF: st_["F"][r["sym"]] = d["date"]
         for w in newG: st_["G"][w["sym"] + w["date"]] = d["date"]
         if newV: st_["F"]["VIX"] = d["date"]
         json.dump(st_, open(SENT, "w"), indent=1)
@@ -1833,6 +1837,10 @@ def position_events(open_, closed, d):
     return ev
 
 
+def f_sms(r):
+    return f"LEDGER TESTED SETUP F: {r['sym']} bullish, ${r['px']:,.2f}, target ${r['tgt']:,.0f}, no stop, sell after 1 year. Chart and full card in Discord. You place any order yourself."
+
+
 def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, send_sms=None):
     """Who gets what, when (Arrington 2026-10-03):
       every run   market report when it has news (first run of the day = the premarket briefing)
@@ -1842,14 +1850,19 @@ def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, 
       Sunday      the futures briefing only (market report)
     Paper fills (the bots' confirmed orders) are sent by autotrade.py to #paper-portfolio, apart from these."""
     send_tg = send_tg or (lambda t: notify(t, discord_too=False)); send_dc = send_dc or discord
-    send_file = send_file or (lambda t, png, r: discord_file(t, png, r) if send_dc is discord else send_dc(t, r))
+    send_file = send_file or (lambda t, png, r: discord_file(t, png, r, want_id=True) if send_dc is discord else send_dc(t, r))
     from autotrade import SHARE_REAL
+    import f_signals
     pub = lambda R: [r for r in R if SHARE_REAL or r.get("acct") != "real"]
     out = []
     # THE CUT (Arrington 2026-10-17): no Setup G watch, F FORMING, level or VIX cards, no shorts list -- untested
     # or failed in the gauntlets. The data stays in data.json for the site, the bot and Version 1; only the
     # Discord/Telegram message goes. Pattern #7 (ihs) still rides in the "watch" part, so that part goes to #trades.
-    d = {**d, "watch": [], "forming": [], "levels": [], "vix_fires": False, "S": []}
+    # 2026-12-03: F FORMING comes back as a PRELIMINARY card only when alerts_config.json says approaching: true (off by default).
+    d = {**d, "watch": [], "forming": d.get("forming", []) if f_signals.cfg()["approaching"] else [], "levels": [], "vix_fires": False, "S": []}
+    if dow >= 5:   # a close first read on a weekend is logged now; its card goes out at the next weekday scan
+        try: fresh(d, hold="weekend")
+        except Exception as e: print(f"  setup F record failed: {str(e)[:60]}")
     send, why = should_push(d, open_, "mkt", market_key(d))
     if send:
         t = market_report(d); send_tg(t); send_dc(t, "market"); out.append(("market", why))
@@ -1868,15 +1881,15 @@ def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, 
         ev_open = [r for r in open_ if r["id"] in ids]; ev_closed = [r for r in closed if r["id"] in ids]
         if nd["F"] or nd["watch"] or nd.get("levels") or nd.get("ihs") or nd.get("ihs_gone") or nd.get("forming") or nd.get("vix_fires") or ev:
             late = datetime.datetime.now(ZoneInfo("America/Chicago")).hour >= 15   # the 16:30 run: act tomorrow
-            # phone texts (2026-12-02): each event reaches this block once (pattern state file, 30-day F memory), so each texts once;
+            # phone texts (2026-12-02): each event reaches this block once (pattern state file, Setup F run memory), so each texts once;
             # a pattern whose valid time has passed still shows in Discord but does not text
             for x in nd.get("ihs", []):
                 if x.get("qty", 0) >= 1 and "passed" not in x.get("valid", ""): (send_sms or sms)(streaks.sms_pattern(x, (nd.get("streaks") or {}).get(x["sym"])))
-            for r in nd["F"]: (send_sms or sms)(f"LEDGER TESTED SETUP F: {r['sym']} bullish, ${r['px']:,.2f}, target ${r['tgt']:,.0f}, no stop, sell after 1 year. Chart and full card in Discord. You place any order yourself.")
+            res = {r["sym"]: dict(sms=(send_sms or sms)(f_sms(r))) for r in nd["F"]}   # Setup F: what each channel answered for each stock
             for x in nd.get("ihs_gone", []): (send_sms or sms)(f"LEDGER: {x['sym']} Pattern #7 ({x['tf']}, alerted {x['at'][5:10]}) INVALIDATED. Closed ${x['close']:,.2f} under the stop ${x['stop']:,.2f}.")
             msg = summary(nd, ev_open, ev_closed, title=("NEW TRADE" if (nd["F"] or nd.get("vix_fires")) else "UPDATE")
                           + (" · AFTER CLOSE · for tomorrow" if late else ""))
-            send_tg(msg)
+            tg = send_tg(msg)
             for route, part in summary({**nd, "F": []}, [], pub(ev_closed), parts=True, after_close=late).items():
                 if part: send_dc(part, "trades" if route == "watch" else route)
             for r in pub(ev_open):   # one message per position event: its chart, the update card under it
@@ -1887,8 +1900,8 @@ def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, 
                 card = summary({**nd, "F": [r], "watch": [], "levels": [], "vix_fires": False}, [], parts=True, after_close=late)["trades"]
                 try: png = chart_f(r["sym"], r["px"], r["tgt"], option="CALL" in card)
                 except Exception as e: png = None; print(f"  chart {r['sym']} failed: {str(e)[:40]}")
-                send_file(card, png, "trades")
-            fresh(d, mark=True)
+                res[r["sym"]].update(telegram=tg, discord=send_file(card, png, "trades"))
+            fresh(d, mark=True, res=res)   # a stock is marked sent only if one channel took it; else it is tried again at the next scan
             st_ = json.load(open(SENT)); st_["E"] = sorted(sent_e | {"|".join(e) for e in ev}); json.dump(st_, open(SENT, "w"), indent=1)
             out.append(("trades", f"F {[r['sym'] for r in nd['F']]} · G {[w['sym'] for w in nd['watch']]} · events {ev}"))
     for o in out: print(f"  {o[0]} pushed ({o[1]})")
@@ -1987,20 +2000,28 @@ def chart_pos(r):
                   lines, start=start, mark=(k - (len(b) + start), ent))
 
 
-def discord_file(text, png, route=None, name="chart.png"):
-    """Webhook post with one image attached (multipart). Falls back to text only."""
+def discord_file(text, png, route=None, name="chart.png", want_id=False):
+    """Webhook post with one image attached (multipart). Falls back to text only.
+    want_id (2026-12-03, Setup F cards): ask Discord to answer with the message it made (?wait=true) and return
+    dict(id, ch) instead of True, so the bot can later read the owner's ✅ on that card (f_signals.poll_seen)."""
     if route == "watch" and not os.environ.get("DISCORD_WEBHOOK_WATCH"): route = "updates"
     url = os.environ.get(ROUTES.get(route, "")) or os.environ.get("DISCORD_WEBHOOK")
     if not url: return False
-    if not png: return discord(text, route)
+    if not png and not want_id: return discord(text, route)
     k = "ledgerboundary7MA4YWxk"
     body = (f"--{k}\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n"
-            + json.dumps(dict(content=to_discord(text)[:2000])) + f"\r\n--{k}\r\nContent-Disposition: form-data; name=\"files[0]\"; "
-            f"filename=\"{name}\"\r\nContent-Type: image/png\r\n\r\n").encode() + png + f"\r\n--{k}--\r\n".encode()
+            + json.dumps(dict(content=to_discord(text)[:2000]))).encode()
+    if png: body += (f"\r\n--{k}\r\nContent-Disposition: form-data; name=\"files[0]\"; "
+                     f"filename=\"{name}\"\r\nContent-Type: image/png\r\n\r\n").encode() + png
+    body += f"\r\n--{k}--\r\n".encode()
     try:
-        urllib.request.urlopen(urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={k}",
-                               "User-Agent": "Ledger (stockcharter-scan)"}), timeout=30).read()
-        _SENT[0] += 1; return True
+        raw = urllib.request.urlopen(urllib.request.Request(url + (("&" if "?" in url else "?") + "wait=true" if want_id else ""), data=body,
+                                     headers={"Content-Type": f"multipart/form-data; boundary={k}", "User-Agent": "Ledger (stockcharter-scan)"}), timeout=30).read()
+        _SENT[0] += 1
+        try: m = json.loads(raw) if want_id else {}
+        except Exception: m = {}
+        m = m if isinstance(m, dict) else {}   # the post went out: an odd answer must never reach the except below and post it twice
+        return dict(id=m["id"], ch=m["channel_id"]) if m.get("id") and m.get("channel_id") else True
     except Exception as e:
         print(f"discord chart failed: {str(e)[:60]}"); return discord(text, route)
 
@@ -2013,7 +2034,7 @@ def sms(text):
     try:
         r = json.loads(urllib.request.urlopen("https://textbelt.com/text", urllib.parse.urlencode(dict(phone=to, message=text[:450], key=key)).encode(), timeout=20).read())
         if r.get("success"):
-            _SENT[0] += 1; print(f"sms sent · {r.get('quotaRemaining')} texts left"); return True
+            _SENT[0] += 1; print(f"sms sent · {r.get('quotaRemaining')} texts left"); return r.get("textId") or True   # the id lets f_signals.check_sms ask later if it was DELIVERED
         why = str(r.get("error"))[:60]
     except Exception as e: why = type(e).__name__   # the name only: an error text could carry the request
     print(f"sms failed: {why}"); _SENT[1] += 1
@@ -2362,6 +2383,9 @@ def summary(d, open_, closed=(), parts=False, title="TRADE REPORT", closed_days=
         sym, px = r["sym"], r["px"]
         c = affordable(sym, px, budget=cap)
         B.append(f"<b>BUY {sym} ${px:,.2f}</b>" + (" · CORE" if sym in CORE else ""))
+        bar = r.get("bar") or d.get("f_bar")   # 2026-12-03: every Setup F card names the finished close it was confirmed at, and why it is sent now
+        if bar: B.append({"NEW": "NEW · ", "REQUALIFIED": f"RE-QUALIFIED (the last signal ended {when(r.get('ended') or bar)}) · "}.get(r.get("kind"), "")
+                         + ("FULL S&P 500 LIST · " if r.get("list") == "sp500" else "") + f"CONFIRMED at the {when(bar)} close")
         sh = max(1, int(cap // px))
         shares = f"BUY {sh} SHARE{'S' if sh != 1 else ''} · {D(sh*px)}"
         if c:
@@ -2389,7 +2413,7 @@ def summary(d, open_, closed=(), parts=False, title="TRADE REPORT", closed_days=
                + f" · TARGET ${x['target_up' if up else 'target_down']:,.2f}",
                f"<i>{'fails on a close back under $' + format(x['down'], ',.2f') if up else 'a chart level, not a tested setup'}</i>", ""]
     for x in d.get("forming", []):
-        W_ += [f"<b>🟡 F FORMING · {x['sym']} ${x['px']:,.2f}</b>" + (" · CORE" if x["sym"] in CORE else ""),
+        W_ += [f"<b>PRELIMINARY · NOT A SIGNAL · 🟡 F FORMING · {x['sym']} ${x['px']:,.2f}</b>" + (" · CORE" if x["sym"] in CORE else ""),   # sent only when alerts_config approaching is true
                f"{x['dd']:.0f}% UNDER ITS 1-YEAR HIGH · TARGET ${x['tgt']:,.2f} (+{x['up']:.0f}%)",
                f"10-DAY EMA {x['gap']:.1f}% UNDER THE 30 AND RISING · the green + would make it Setup F",
                "<i>get ready, not a buy · check it in #ask-ledger when it fires</i>", ""]
@@ -2483,7 +2507,7 @@ def summary(d, open_, closed=(), parts=False, title="TRADE REPORT", closed_days=
             else (" rising" if d["vix"] > v5[0] else " falling"))
     L += ["", '<a href="https://arringtonc.github.io/stockcharter-scan/">Ledger</a>'
           + f" · VIX {d['vix']:.1f} {d['regime'].lower()}{dirn}"
-          + (" · intraday" if intra else "")
+          + (" · intraday" if intra and not d["F"] else "")   # a Setup F card is always from a finished close (2026-12-02)
           + (f" · <b>{len(d['errors'])} failed</b>" if d["errors"] else "")]
     return "\n".join(L)
 
@@ -2546,3 +2570,5 @@ if __name__ == "__main__":
           f"S={len(d['S'])}  open={len(open_)} closed={len(closed)}  errors={len(d['errors'])}"
           f"  charts={len(d['charts'])}")
     dispatch(d, open_, closed, datetime.datetime.now(ZoneInfo("America/Chicago")).weekday())
+    try: import f_signals; n = f_signals.check_sms(); print(f"  setup F texts: {n} delivery answer(s) recorded") if n else None   # asks the text provider about earlier Setup F texts; nothing stored -> nothing asked
+    except Exception as e: print(f"  sms delivery check failed: {str(e)[:60]}")

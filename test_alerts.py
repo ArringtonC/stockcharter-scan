@@ -2,6 +2,8 @@
 import datetime, os, tempfile, scan_daily as S
 REAL_MARKET_REPORT = S.market_report   # later tests stub it
 today = str(datetime.date.today())
+import f_signals as FS   # the Setup F signal record: its file, settings, memory and private ids point at a temp folder, never at the real ones
+_T = tempfile.mkdtemp(); FS.LOG, FS.PROOF, FS.CFG, FS.MEM = (os.path.join(_T, x) for x in ("signals.jsonl", "proof.json", "alerts_config.json", "sent.json"))
 S.ALERT_STATE = os.path.join(tempfile.mkdtemp(), "state.json")
 S.PLAN = {**S.PLAN, "balance": 8355.13}   # pins the 7% cap at $600 for these checks
 # pin the clock mid-session so the closing-run rule (always push after 3pm ET) cannot fire
@@ -271,3 +273,78 @@ _w = "\n".join(S.writeup(base(direction=[r, ("SPY", False, 5, "2026-11-18"), ("N
 assert "<b>NVDA</b> 🔴▼🔴▼🟢▲ · UP 1 day in a row · ended a 2-day DOWN streak" in _w and "1 of 1 closed UP last session" in _w and "stocks are UP" not in _w
 assert _w.index("1 · MARKET DIRECTION") < _w.index("Trend flag") < _w.index("2 · STOCK DIRECTION") < _w.index("4 · TRADE SETUPS") and "QQQ TREND: DOWN" in _w
 print("direction ok")
+
+# ── 2026-12-03 · Setup F alerts: signal runs, not "the symbol for 30 days" ──────────────────────────────────────────
+import json
+fb = lambda bar, *syms: base(F=[dict(sym=x, px=19, tgt=25, up=30, dd=30.0, rev=40.0, bar=bar) for x in syms], f_bar=bar, watch=[], levels=[])
+kinds = lambda d: [(r["sym"], r["kind"]) for r in S.fresh(d)["F"]]
+S.SENT = os.path.join(tempfile.mkdtemp(), "sent.json"); json.dump({"F": {"NOW": today}, "G": {}, "E": ["x"]}, open(S.SENT, "w"))   # the old memory format loads
+assert kinds(fb("2026-11-03", "ZS", "NOW")) == [("ZS", "NEW")]                                   # NOW is inside the old 30-day memory: carried in, not new
+t = S.summary(S.fresh(fb("2026-11-03", "ZS", "NOW")), [], parts=True, after_close=True)["trades"]
+assert "<b>BUY ZS $19.00</b>\nNEW · CONFIRMED at the NOV 3 close" in t and "BUY NOW" not in t, t
+S.fresh(fb("2026-11-03", "ZS", "NOW"), mark=True); assert json.load(open(S.SENT))["E"] == ["x"] and json.load(open(S.SENT))["F"]["ZS"] == today
+assert kinds(fb("2026-11-03", "ZS", "NOW")) == [] and kinds(fb("2026-11-04", "ZS")) == []        # DUPLICATE: a later scan, a later day -> no card
+assert kinds(fb("2026-11-10")) == [] and kinds(fb("2026-11-12", "ZS")) == []                     # ended 11-10, back 2 days later: FLICKER -> no card
+assert kinds(fb("2026-11-17")) == []                                                             # ended again 11-17
+d25 = fb("2026-11-25", "ZS"); assert kinds(d25) == [("ZS", "REQUALIFIED")]                        # the ZS case: on again 8 days later, inside the old 30 days
+t = S.summary(S.fresh(d25), [], parts=True, after_close=True)["trades"]
+assert "RE-QUALIFIED (the last signal ended NOV 17) · CONFIRMED at the NOV 25 close" in t, t
+R = [r for r in FS.rows() if r["symbol"] == "ZS"]; assert [(r["symbol"], r["kind"], r["bar"]) for r in R] == [("ZS", "NEW", "2026-11-03"), ("ZS", "FLICKER", "2026-11-12"), ("ZS", "REQUALIFIED", "2026-11-25")], R
+assert R[0]["alert"]["decision"] == "sent" and "flicker" in R[1]["alert"]["reason"] and R[2]["alert"]["decision"] == "not sent" and R[2]["last_run_ended"] == "2026-11-17"
+assert R[2]["entry_earliest"] == "2026-11-27T08:30:00-06:00" and R[2]["fresh"]["price_bar"] == "2026-11-25" and R[2]["list"] == "66" and R[2]["sales_growth_pct"] == 40.0   # 11-26 is Thanksgiving
+print("F runs ok")
+
+# a card that every channel refused is NOT marked sent: the next scan tries again, and the failure is in the record
+got = []; S.dispatch(d25, [], [], 0, send_tg=lambda t: False, send_dc=lambda t, r: False, send_sms=lambda t: False)
+a = FS.rows()[-1]["alert"]; assert kinds(d25) == [("ZS", "REQUALIFIED")] and a["decision"] == "not sent" and a["tries"] == 1 and set(a["channels"]) == {"sms", "telegram", "discord"}, a
+S.dispatch(d25, [], [], 0, send_tg=got.append, send_dc=lambda t, r: got.append(t), send_sms=lambda t: got.append(t) or "text-1")
+a = FS.rows()[-1]["alert"]; assert any("BUY ZS" in t for t in got) and kinds(d25) == [] and a["decision"] == "sent" and a["channels"] == dict(sms="ok", telegram="ok", discord="ok"), a
+assert FS._proof()["2026-11-25-66-ZS"]["text_id"] == "text-1" and "text-1" not in open(FS.LOG).read()                 # the text id is kept, outside the public file
+got2 = []; S.dispatch(d25, [], [], 0, send_tg=got2.append, send_dc=lambda t, r: got2.append(t), send_sms=got2.append); assert not any("ZS" in t for t in got2)
+print("F retry ok")
+
+# card wording: CONFIRMED at the close; no "intraday" footer on a Setup F message (the pinned clock is noon ET)
+t = S.summary(fb("2026-11-25", "CHEAP"), []); assert "CONFIRMED at the NOV 25 close" in t and "intraday" not in t, t
+assert "intraday" in S.summary(base(), []) and "CONFIRMED" not in S.summary(base(F=[dict(sym="CHEAP", px=19, tgt=25, up=30)]), [], parts=True)["trades"]   # other messages keep it; no bar date -> no line
+print("F wording ok")
+
+# "approaching" (F FORMING): off by default; on -> the same card, titled PRELIMINARY and "not a signal", never a text
+dfm = lambda: base(forming=[fx], watch=[], levels=[]); got = []
+S.dispatch(dfm(), [], [], 0, send_tg=got.append, send_dc=lambda t, r: got.append(t), send_sms=got.append); assert not any("FORMING" in t for t in got), got
+json.dump(dict(setup_f=dict(approaching=True)), open(FS.CFG, "w")); got, txt = [], []
+S.dispatch(dfm(), [], [], 0, send_tg=got.append, send_dc=lambda t, r: got.append(t), send_sms=txt.append)
+lines = [l for t in got for l in t.splitlines() if "F FORMING" in l]
+assert len(lines) == 2 and all(l.startswith("<b>PRELIMINARY · NOT A SIGNAL · 🟡 F FORMING · DASH $195.30</b>") for l in lines) and not txt, (lines, txt)   # Telegram + Discord, no text message
+os.remove(FS.CFG)
+print("approaching ok")
+
+# coverage: the full S&P 500 list is always logged; it gets a card only when the settings ask for it
+ffd = lambda day, *syms: dict(date=day, F=[dict(sym=x, px=50.0, tgt=70.0, dd=28.6, up=40.0, rev=31.0) for x in syms])
+wed = lambda day, h=16: datetime.datetime(2026, 12, int(day[-2:]), h, 35, tzinfo=ct); out = []
+_keep = S.notify, S.discord_file, S.sms
+S.notify = lambda t, **k: out.append(("tg", t)) or True; S.discord_file = lambda t, png, r, **k: out.append((r, t)) or dict(id="1", ch="2"); S.sms = lambda t: out.append(("sms", t)) or "tid"
+try:
+    assert FS.after_full(ffd("2026-12-01"), now=wed("2026-12-01")) == [] and FS.after_full(ffd("2026-12-02", "WDC"), now=wed("2026-12-02")) == [] and out == []   # default: logged, no card
+    r = FS.rows()[-1]; assert (r["id"], r["kind"], r["alert"]["reason"]) == ("2026-12-02-sp500-WDC", "NEW", "coverage off"), r
+    json.dump(dict(setup_f=dict(cards_for="both")), open(FS.CFG, "w"))
+    assert [x["sym"] for x in FS.after_full(ffd("2026-12-03", "WDC", "STX"), now=wed("2026-12-03"))] == ["STX"]
+    assert [w for w, _ in out] == ["sms", "tg", "trades"] and "SETUP F (full S&P 500 list): STX" in out[0][1], out
+    assert "NEW · FULL S&P 500 LIST · CONFIRMED at the DEC 3 close" in out[2][1] and "AFTER CLOSE" in out[2][1] and FS.rows()[-1]["alert"]["decision"] == "sent"
+    assert FS.after_full(ffd("2026-12-03", "WDC", "STX"), now=wed("2026-12-04", 7)) == [] and len(out) == 3            # the next slot: a duplicate
+finally: S.notify, S.discord_file, S.sms = _keep; os.remove(FS.CFG)
+print("coverage ok")
+
+# proof of delivery, the sending side: a text id from the provider and a message id from Discord are handed back
+os.environ.update(TEXTBELT_KEY="k", SMS_TO="5550000000", DISCORD_WEBHOOK_TRADES="https://discord.test/hook"); urls = []
+def _open(rq, data=None, timeout=0):
+    if isinstance(rq, str): return type("R", (), {"read": lambda self: b'{"success": true, "textId": "t-77", "quotaRemaining": 48}'})()
+    urls.append(rq.full_url); return type("R", (), {"read": lambda self: b'{"id": "111", "channel_id": "222"}' if "wait=true" in rq.full_url else b""})()
+_real_open = S.urllib.request.urlopen; S.urllib.request.urlopen = _open
+try:
+    assert S.sms("x") == "t-77"
+    assert S.discord_file("card", None, "trades", want_id=True) == dict(id="111", ch="222") and urls[-1] == "https://discord.test/hook?wait=true"
+    assert S.discord_file("card", b"png", "trades") is True and urls[-1] == "https://discord.test/hook"                # every other post is as before
+finally:
+    S.urllib.request.urlopen = _real_open
+    for k in ("TEXTBELT_KEY", "SMS_TO", "DISCORD_WEBHOOK_TRADES"): os.environ.pop(k)
+print("proof ids ok")

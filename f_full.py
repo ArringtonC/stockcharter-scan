@@ -5,7 +5,8 @@
   prior 4, SEC 10-Q/10-K filed by today, 8 consecutive quarters, Q4 derived from the 10-K: rev_growth below, matching the
   research revenue file; scan_daily.revenue_growth skips Q4s and overstates growth, found 2026-10-23) · today's S&P 500 list (Wikipedia, the source of the research membership file).
 Runs once per weekday after the close (15:20 CT or later); writes docs/f_full.json. Read-only: it places nothing and
-changes no other book. The paper manager's separate "F FULL S&P" book reads this file.
+changes no other book. The paper manager's separate "F FULL S&P" book reads this file. Every slot it also hands the
+list to f_signals.py (the signal record; cards only if alerts_config.json asks for them).
   python3 f_full.py                 normal run (skips unless after the close and not yet done today)
   python3 f_full.py dry 2026-10-05  scan as of a past close (bars cut at that date; revenue as of today) -> stdout
   FFTEST=1 python3 f_full.py        self-test of the pure rule"""
@@ -59,6 +60,7 @@ def bars(syms, end):
 
 
 _cik = None
+REV_META = {}   # sym -> the latest quarter's end and the day it was filed; data freshness for the signal record, not a rule input
 def rev_growth(sym, asof=None):
     """Last 4 quarters vs the prior 4, from SEC companyfacts, facts filed by `asof` (default today). Unlike
     scan_daily.revenue_growth, a missing Q4 is derived as the 10-K annual total minus that year's three quarters (SEC
@@ -90,9 +92,10 @@ def rev_growth(sym, asof=None):
         gaps = [(dt.date.fromisoformat(b_[0]) - dt.date.fromisoformat(a_[0])).days for a_, b_ in zip(ser, ser[1:])]
         if any(not 75 <= x <= 105 for x in gaps): continue     # not 8 consecutive quarters
         key = (ser[-1][0], ser[-1][1])                         # the most recent tag wins; then the larger (total) revenue
-        if best is None or key > best[0]: best = (key, ser)
+        if best is None or key > best[0]: best = (key, ser, q[ser[-1][0]][0])
     if not best: return None                                   # unknown: never guessed
     ser = best[1]; now = sum(v for _, v in ser[-4:]); prior = sum(v for _, v in ser[:4])
+    REV_META[sym] = dict(quarter_end=ser[-1][0], filed=best[2])
     return None if prior <= 0 else now / prior - 1
 
 
@@ -132,6 +135,14 @@ def selftest():
     assert rule(b[:259]) is None                                           # under 260 sessions
     assert rule(b[:310]) is None                                           # mid-drop: 10 EMA under the 30
     assert rule([(r[0], 100, 101, 99, 100) for r in b]) is None            # flat: never 20% under
+    # sales growth keeps its figure and now also says how fresh it is: the latest quarter's end and the day it was filed
+    global _cik
+    import scan_daily as S
+    ends = ["2024-12-31", "2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"]
+    qs = [dict(start=str(dt.date.fromisoformat(e) - dt.timedelta(days=90)), end=e, filed=str(dt.date.fromisoformat(e) + dt.timedelta(days=35)), form="10-Q", val=100 if i < 4 else 150) for i, e in enumerate(ends)]
+    real, _cik, S.get = S.get, {"TEST": "0000000001"}, lambda u, h=None: {"facts": {"us-gaap": {"Revenues": {"units": {"USD": qs}}}}}
+    try: assert abs(rev_growth("TEST", "2026-12-03") - 0.5) < 1e-9 and REV_META["TEST"] == dict(quarter_end="2026-09-30", filed="2026-11-04"), REV_META
+    finally: S.get, _cik = real, None
     print("self-test ok", x)
 
 
@@ -140,8 +151,15 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["dry"]:
         r = scan(sys.argv[2]); print(json.dumps({k: v for k, v in r.items() if k != "chart_only"}, indent=1)); sys.exit()
     now = dt.datetime.now(CT)
-    done = json.load(open(OUT)).get("date") if os.path.exists(OUT) else None
-    if now.weekday() >= 5 or (now.hour, now.minute) < (15, 20) or done == now.date().isoformat():
-        print("f_full: not due"); sys.exit()
-    r = scan(); json.dump(r, open(OUT, "w"), indent=1)
-    print(f"f_full {r['date']}: {len(r['F'])} Setup F on the full S&P 500 · counts {r['counts']}")
+    old = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    if now.weekday() >= 5 or (now.hour, now.minute) < (15, 20) or old.get("date") == now.date().isoformat():
+        print("f_full: not due"); r, seed = old, None
+    else:
+        r = scan(); json.dump(r, open(OUT, "w"), indent=1); seed = [x["sym"] for x in old.get("F", [])]
+        print(f"f_full {r['date']}: {len(r['F'])} Setup F on the full S&P 500 · counts {r['counts']}")
+    # 2026-12-03: the signal record (every signal that starts on this list gets a row). It sends a card ONLY when
+    # alerts_config.json asks for sp500 cards; the default sends nothing. A failure here never undoes the scan above.
+    try:
+        import f_signals
+        if r.get("date"): f_signals.after_full(r, seed=seed, meta=REV_META)
+    except Exception as e: print(f"f_full: signal record failed: {str(e)[:80]}")
