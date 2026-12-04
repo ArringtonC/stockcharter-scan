@@ -207,6 +207,7 @@ def check(sym, F, D, C, S, blocked):
     # Setup F and F FORMING read FINISHED closes only (2026-12-02): F was tested on daily closes, and 16 of 118 live readings
     # since Sep 10 were gone by the close. In market hours the last bar is live, so F stays on the prior close until 4:15pm ET.
     fb = closes_only(b)
+    if fb: _FB[fb[-1][0]] = _FB.get(fb[-1][0], 0) + 1          # which finished close this stock was read from (see f_bar in scan)
     if len(fb) != len(b):
         c = [x[1] for x in fb]; i = len(c) - 1; px = c[i]; hi252 = max(x[2] for x in fb[-252:]); dd = 1 - px / hi252; up = (hi252 / px - 1) * 100
         e10, e30, e50, e200 = ema(c, 10), ema(c, 30), ema(c, 50), ema(c, 200); trend = e10[i] > e30[i] and e50[i] > e200[i]
@@ -226,8 +227,17 @@ def check(sym, F, D, C, S, blocked):
                                 gap=(e30[i] - e10[i]) / e30[i] * 100))
 
 
+_FB = {}                # {finished-close date: how many stocks of the last scan were read from it}
+
+
+def f_bar_of(q):
+    """The finished close the Setup F list was read from (alert memory, paper books): the date MOST of the scanned stocks were read
+    from, so one late bar (QQQ's, or a few stocks') cannot hold the paper books back. QQQ's own finished bar when no stock was read."""
+    return max(_FB, key=_FB.get) if _FB else (closes_only(q) or [(None,)])[-1][0]
+
+
 def scan():
-    err = []
+    err = []; _FB.clear()
     v = bars("^VIX", "6mo"); vc = [x[1] for x in v]
     q = bars("QQQ", "1y"); qc = [x[1] for x in q]
     vnow = vc[-1]
@@ -253,7 +263,7 @@ def scan():
                 vix=vnow, vix5=vc[-5:], vix_hi10=max(vc[-11:]), qqq=qc[-1],
                 qdd=(qc[-1] / max(qc[-126:]) - 1) * 100, regime=regime, advice=advice,
                 peaked=peaked, falling=falling, vix_fires=peaked and falling,
-                f_bar=(closes_only(q) or [(None,)])[-1][0],   # the finished close the Setup F list was read from (alert memory, paper books)
+                f_bar=f_bar_of(q),
                 F=F, D=D, C=C, S=S, blocked=blocked, errors=err, sectors=sectors(), today=today_trades(), taken=TAKEN, weekly=weekly_cross())
 
 

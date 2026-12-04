@@ -348,3 +348,8 @@ finally:
     S.urllib.request.urlopen = _real_open
     for k in ("TEXTBELT_KEY", "SMS_TO", "DISCORD_WEBHOOK_TRADES"): os.environ.pop(k)
 print("proof ids ok")
+# f_bar: the close MOST scanned stocks were read from; one late bar cannot hold the paper books back; QQQ's bar when nothing was read
+S._FB.clear(); S._FB.update({"2026-12-03": 60, "2026-12-02": 3}); assert S.f_bar_of([]) == "2026-12-03"
+S._FB.clear(); assert S.f_bar_of([]) is None
+print("f_bar ok")
+

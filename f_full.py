@@ -99,6 +99,13 @@ def rev_growth(sym, asof=None):
     return None if prior <= 0 else now / prior - 1
 
 
+def close_was_read(r):
+    """False for a file with (almost) no bar for its own day: a holiday, or a day the price source gave nothing. Such a file is not a
+    close; handing its empty list to the signal record would end every running signal (the 2026-11-26 file: 502 of 502 stale)."""
+    c = r.get("counts") or {}
+    return bool(c.get("bars")) and c.get("stale", 0) <= c["bars"] / 2
+
+
 def scan(as_of=None):
     import scan_daily as S
     syms, src = members()
@@ -143,6 +150,8 @@ def selftest():
     real, _cik, S.get = S.get, {"TEST": "0000000001"}, lambda u, h=None: {"facts": {"us-gaap": {"Revenues": {"units": {"USD": qs}}}}}
     try: assert abs(rev_growth("TEST", "2026-12-03") - 0.5) < 1e-9 and REV_META["TEST"] == dict(quarter_end="2026-09-30", filed="2026-11-04"), REV_META
     finally: S.get, _cik = real, None
+    assert close_was_read(dict(counts=dict(bars=502, stale=3))) and not close_was_read(dict(counts=dict(bars=502, stale=502))) and not close_was_read(dict(counts={})) and not close_was_read({})
+    import mkt_calendar; assert not mkt_calendar.is_session("2026-12-25") and mkt_calendar.is_session("2026-12-24")      # the holiday test of the main block
     print("self-test ok", x)
 
 
@@ -152,7 +161,9 @@ if __name__ == "__main__":
         r = scan(sys.argv[2]); print(json.dumps({k: v for k, v in r.items() if k != "chart_only"}, indent=1)); sys.exit()
     now = dt.datetime.now(CT)
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    if now.weekday() >= 5 or (now.hour, now.minute) < (15, 20) or old.get("date") == now.date().isoformat():
+    try: import mkt_calendar; holiday = not mkt_calendar.is_session(now.date())      # a weekday holiday: no close to read (2026-12-25)
+    except Exception: holiday = False                                                # the calendar file is missing or too old: scan as before
+    if now.weekday() >= 5 or holiday or (now.hour, now.minute) < (15, 20) or old.get("date") == now.date().isoformat():
         print("f_full: not due"); r, seed = old, None
     else:
         r = scan(); json.dump(r, open(OUT, "w"), indent=1); seed = [x["sym"] for x in old.get("F", [])]
@@ -161,5 +172,6 @@ if __name__ == "__main__":
     # alerts_config.json asks for sp500 cards; the default sends nothing. A failure here never undoes the scan above.
     try:
         import f_signals
-        if r.get("date"): f_signals.after_full(r, seed=seed, meta=REV_META)
+        if r.get("date") and close_was_read(r): f_signals.after_full(r, seed=seed, meta=REV_META)
+        elif r.get("date"): print(f"f_full: signal record skipped ({(r.get('counts') or {}).get('stale')} of {(r.get('counts') or {}).get('bars')} stocks have no bar for {r['date']})")
     except Exception as e: print(f"f_full: signal record failed: {str(e)[:80]}")

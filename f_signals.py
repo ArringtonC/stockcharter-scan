@@ -48,16 +48,26 @@ def _dump(path, obj, **kw):
     os.replace(path + ".tmp", path)
 
 
-def rows(): return [json.loads(l) for l in open(LOG) if l.strip()] if os.path.exists(LOG) else []
+def _lines():
+    """[(raw line, row or None)]. A line that is not JSON (a half-written line after a kill, a merge marker) is kept as it is and skipped."""
+    out = []
+    for l in (open(LOG) if os.path.exists(LOG) else []):
+        if not l.strip(): continue
+        try: out.append((l, json.loads(l)))
+        except ValueError: out.append((l if l.endswith("\n") else l + "\n", None))
+    return out
+
+
+def rows(): return [r for _, r in _lines() if r is not None]
 
 
 def update(rid, **kw):
     """Fill in fields of one row (a dict value merges into the row's dict). True if the row exists."""
     with _lock():
-        R = rows(); hit = [r for r in R if r["id"] == rid]
+        L = _lines(); hit = [r for _, r in L if r is not None and r["id"] == rid]
         for r in hit:
             for k, v in kw.items(): r[k] = {**r[k], **v} if isinstance(v, dict) and isinstance(r.get(k), dict) else v
-        if hit: _dump(LOG, "".join(json.dumps(r) + "\n" for r in R))
+        if hit: _dump(LOG, "".join(raw if r is None else json.dumps(r) + "\n" for raw, r in L))      # an unreadable line stays where it was
     return bool(hit)
 
 
@@ -132,7 +142,9 @@ def track(lst, F, bar, mem=None, seed=None, hold=None, meta=None, now=None):
     try:                                                           # the record: a fault here must not stop the cards below
         with _lock():
             have = {r["id"] for r in rows()}
+            tail_ok = not os.path.exists(LOG) or os.path.getsize(LOG) == 0 or open(LOG, "rb").read()[-1:] == b"\n"
             with open(LOG, "a") as f:
+                if not tail_ok: f.write("\n")                     # a half-written last line: start the new rows on their own line
                 for r in new:
                     if r["id"] not in have: f.write(json.dumps(r) + "\n")
         for rid in ended: update(rid, alert=dict(reason="send failed; the signal ended before a retry worked"))
@@ -336,6 +348,11 @@ def selftest():
     who["u"] = ["bot", "owner"]; assert poll_seen(api, "owner", at("2026-11-24", "08:05")) == 1 and zs()["seen_at"] == "2026-11-24T08:05:00-06:00"
     n = len(calls); assert poll_seen(api, "owner", at("2026-11-24", "08:06")) == 0 and len(calls) == n and [c[0] for c in calls].count("PUT") == 1
     assert not os.path.exists(os.path.join(T, "s.jsonl.lock")) and all(set(r) >= {"id", "symbol", "list", "kind", "bar", "detected_at", "slot", "fresh", "entry_earliest", "alert", "delivery", "paper"} for r in rows())
+    # a damaged record (a half-written last line after a kill, a merge marker) must not stop the record and must not be lost
+    n0 = len(rows()); rid0 = rows()[0]["id"]; open(LOG, "a").write('<<<<<<< merge marker\n{"id": "half-writ')
+    assert len(rows()) == n0 and update(rid0, alert=dict(reason="still works")) and rows()[0]["alert"]["reason"] == "still works"
+    raw = open(LOG).read(); assert "<<<<<<< merge marker\n" in raw and '{"id": "half-writ\n' in raw and len(rows()) == n0      # kept, each on its own line
+    track("66", f("QQQQ"), "2026-12-30", now=at("2026-12-30", "16:33")); assert len(rows()) == n0 + 1 and rows()[-1]["symbol"] == "QQQQ"
 
 
 if __name__ == "__main__" and sys.argv[1:2] == ["test"]:
