@@ -1,4 +1,4 @@
 {
  "_about": "Settings for the experimental paper tracks 1.1x (ledger_v1x.py). They place no order. notify: false = they send nothing (default); true = their own cards go to the bot channel, each one starting with the 1.1x PAPER TEST label. A missing or broken file means false.",
- "notify": false
+ "notify": true
 }
