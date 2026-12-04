@@ -1,0 +1,13 @@
+{
+ "_about": "Settings for the Setup F alerts, read by f_signals.py at every scan. A missing file or a bad value means the default. No code change is needed to change a value.",
+ "setup_f": {
+  "cards_for": "66",
+  "approaching": false,
+  "requalify_gap_days": 5
+ },
+ "_values": {
+  "cards_for": "\"66\" = cards for the 66-name list only (default, as before) | \"sp500\" = cards for the full S&P 500 list only | \"both\" = both lists, one card for a stock that is on both. Every signal that starts on either list is logged in docs/setup-f-signals.jsonl, whatever this says.",
+  "approaching": "false = no message when a stock is close to Setup F (default) | true = the F FORMING card is sent, titled PRELIMINARY - NOT A SIGNAL, once per stock per 30 days, never as a text message.",
+  "requalify_gap_days": "A signal that ends and starts again within this many calendar days is a flicker: logged, no card. After that many days it gets a RE-QUALIFIED card. Default 5, allowed 0 to 60."
+ }
+}

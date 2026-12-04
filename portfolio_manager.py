@@ -11,7 +11,8 @@ decision pass per session, orders keyed session+name+side, fills only for orders
 State ~/.ledger-pm/<book>.json · append-only ledger ~/.ledger-pm/<book>.jsonl · every run replays the ledger
 and must land on the state (reconcile) or it posts a risk event. Controls: `pause` / `resume` / `kill` / `status`
 (files PAUSE and KILL in ~/.ledger-pm). No broker, no real money; nothing here changes the scan, Setup F,
-Version 1 or #trades. Self-test: PMTEST=1 python3 portfolio_manager.py"""
+Version 1 or #trades. 2026-12-03: the books decide only once the scan has read that day's close (half days), and each
+book's answer to a signal goes into docs/setup-f-signals.jsonl. Self-test: PMTEST=1 python3 portfolio_manager.py"""
 import datetime, json, os, sys
 import scan_daily as S
 DIR = os.path.expanduser("~/.ledger-pm"); START = 100_000.0; COST = 0.001; HOLD = 252; SIZE = 0.07
@@ -141,6 +142,35 @@ def step(st, book, today, fires, px, bars_fn, market_open, actions=lambda s: {},
     return ev
 
 
+def close_read(d, today):
+    """Pure. False while the scan's Setup F list for `today` is still read from an EARLIER close. On a half day the market
+    shuts at 12:00 CT, but the scan counts the day's bar as finished only from 15:15 CT: the 13:00 and 14:30 runs still hold
+    the prior close's list (and f_full.py has not run). The books must wait for the 16:30 run. Before 2026-12-03 the 13:00
+    run decided and marked the day done (the full-S&P book on 2026-11-27). A scan file without f_bar counts as read."""
+    return d.get("date") != today or d.get("f_bar", today) == today
+
+
+def bars_for(market_open, ready, today):
+    """Bars for one run. Today's bar is hidden while the market is open (it is live) and while the scan has not read today's
+    close (not ready). With no bar for today step() makes no decision, so the day is decided at the first run that can."""
+    return S.bars if not market_open and ready else (lambda s: [b for b in S.bars(s) if b[0] < today])
+
+
+def outcomes(ev, fires, held, queued):
+    """Pure. For the signal record: ({sym: what the book decided at this close}, {sym: what became of its order at the open}).
+    held / queued = what the book held and had waiting BEFORE this run. A fire on a stock already held leaves a record too."""
+    dec, fin = {}, {}
+    for r in fires:
+        s = r["sym"]
+        dec.setdefault(s, "entered: order for the next open" if any(e["kind"] == "order" and e.get("side") == "buy" and e.get("sym") == s for e in ev)
+                       else "skipped: no cash" if any(e["kind"] == "skipped" and e.get("sym") == s for e in ev)
+                       else "skipped: already held" if s in held else "skipped: an order is already waiting" if s in queued else "skipped")
+    for e in ev:
+        if e["kind"] == "fill" and e["side"] == "buy": fin[e["sym"]] = f"entered: bought {e['q']} @ ${e['px']:,.2f} on {e['date']}"
+        elif e["kind"] == "rejected": fin[e["sym"]] = "rejected at the open: " + e["what"][:80]
+    return dec, fin
+
+
 def reconcile(st, book):
     """Replay the append-only ledger from $100,000; it must land on the state."""
     cash = START; spy = 0.0; pos = {}
@@ -260,7 +290,7 @@ def main():
     d = json.load(open(os.path.join(S.DOCS, "data.json")))
     try: market_open = bool(__import__("autotrade").call("/clock")["is_open"])
     except Exception: market_open = False
-    bars_fn = (lambda s: [b for b in S.bars(s) if b[0] < today]) if market_open else S.bars
+    bars_fn = bars_for(market_open, close_read(d, today), today)
     px = lambda s: (S.bars(s) or [(0, None)])[-1][1]
     fires = d.get("F", []) if d.get("date") == today else []
     try: ff = json.load(open(os.path.join(S.DOCS, "f_full.json")))
@@ -272,10 +302,16 @@ def main():
         if BOOKS[book].get("src") == "full" and not any(e.get("kind") == "start" for e in st["events"]):
             st["events"].append(ledger(book, dict(date=today, kind="start", what=f"F FULL S&P book opened with ${START:,.0f} cash: Setup F research rule on the full current S&P 500 (f_full.py); no history inherited")))
         bf = fires_full if BOOKS[book].get("src") == "full" else fires
+        held, queued, was = set(st["pos"]), {o["sym"] for o in st["pending"]}, list(st["decided"])
         if paused:
             if not any(e.get("kind") == "paused" and e["date"] == today for e in st["events"]): st["events"].append(ledger(book, dict(date=today, kind="paused", what="PAUSE file present: no orders, no fills")))
             ev = []
         else: ev = step(st, book, today, bf, px, bars_fn, market_open, actions, quote if market_open else None)
+        try:   # the signal record: this book's answer to each Setup F signal (it changes no order)
+            import f_signals; dec, fin = outcomes(ev, bf, held, queued); lst = "sp500" if BOOKS[book].get("src") == "full" else "66"
+            if st["decided"] != was: f_signals.paper(BOOKS[book]["name"], lst, dec)
+            f_signals.paper(BOOKS[book]["name"], lst, fin, final=True)
+        except Exception as e: print(f"pm: signal record failed: {str(e)[:60]}")
         if book == "f":
             m = my_load(); acts = my_actions(m, ev, today); my_save(m)
             if acts: S.notify(my_text(acts, m), "trades")
@@ -376,6 +412,36 @@ def selftest():
     ev = step(st, "t", "2026-11-03", [], lambda s: pxs.get(s), lambda s: [("2026-11-02", 1, 1, 1, 1, 0)], True)
     assert "C" not in st["pos"] and any(e["kind"] == "rejected" and "cap" in e["what"] for e in ev), ev
     del BOOKS["t"]
+    # the signal record: every fire leaves an answer, "already held" too
+    dec, fin = outcomes([dict(kind="order", side="buy", sym="X"), dict(kind="skipped", sym="Y", what="unfunded"), dict(kind="risk", what="x")], [dict(sym=s) for s in "XYZWX"], {"Z"}, {"W"})
+    assert dec == {"X": "entered: order for the next open", "Y": "skipped: no cash", "Z": "skipped: already held", "W": "skipped: an order is already waiting"} and fin == {}, dec
+    fin = outcomes([dict(kind="fill", side="buy", sym="X", q=63, px=110.0, date="2026-11-03"), dict(kind="fill", side="sell", sym="Q", q=1, px=1.0, date="d"), dict(kind="rejected", sym="Y", what="unfunded: $0 available")], [], set(), set())[1]
+    assert fin == {"X": "entered: bought 63 @ $110.00 on 2026-11-03", "Y": "rejected at the open: unfunded: $0 available"}, fin
+    new = lambda: dict(cash=START, spy=0.0, pos={}, pending=[], trades=[], curve=[], decided=[], acted=[], events=[])
+    st = new(); day(st, "f", "2026-11-02", [fire]); day(st, "f", "2026-11-03"); held = set(st["pos"])            # X was bought at the 11-03 open
+    ev = step(st, "f", "2026-11-04", [fire], lambda s: B[s]["2026-11-04"][0], bars_to("2026-11-04", True), False)
+    assert held == {"X"} and outcomes(ev, [fire], held, set())[0] == {"X": "skipped: already held"} and not st["pending"]
+    # HALF DAYS (2026-11-27, 2026-12-24): the market shuts at 12:00 CT. The 13:00 and 14:30 runs must not decide: the scan's
+    # Setup F list is still the prior close's. The 16:30 run decides, on that day's close. No timer change is needed.
+    import mkt_calendar as MC
+    from zoneinfo import ZoneInfo
+    real = S.bars; px1 = lambda s: 100.0
+    for hd in ("2026-11-27", "2026-12-24"):
+        assert MC.is_half_day(hd) and MC.close_ct(hd).strftime("%H:%M") == "12:00"
+        d0 = datetime.date.fromisoformat(hd); sess = [str(d0 - datetime.timedelta(days=k)) for k in range(12, -1, -1) if MC.is_session(d0 - datetime.timedelta(days=k))]
+        S.bars = lambda s: [(d, 100.0, 101.0, 99.0, 100.0, 0) for d in sess]
+        try:
+            st = new()
+            for hm, want in (((13, 0), False), ((14, 30), False), ((16, 30), True)):
+                now = datetime.datetime(d0.year, d0.month, d0.day, *hm, tzinfo=ZoneInfo("America/Chicago")); assert now > MC.close_ct(hd)   # each run is after the real close
+                f_bar = S.closes_only(S.bars("QQQ"), now.astimezone(ZoneInfo("America/New_York")))[-1][0]       # the close the scan reads at that time
+                ready = close_read(dict(date=hd, f_bar=f_bar), hd); assert ready is want and f_bar == (hd if want else sess[-2]), (hd, hm, f_bar)
+                step(st, "f", hd, [fire] if ready else [], px1, bars_for(False, ready, hd), False)            # a signal that is new at the half-day close is on the list only from 16:30
+                assert (hd in st["decided"]) is want and len(st["pending"]) == (1 if want else 0), (hd, hm, st["decided"], st["pending"])
+            assert st["pending"][0]["made"] == hd and st["pending"][0]["sym"] == "X"
+            old = new(); step(old, "f", hd, [], px1, S.bars, False); assert hd in old["decided"] and not old["pending"]   # the defect: the old 13:00 run closed the day with no entry
+            assert close_read(dict(date=hd), hd) and close_read(dict(date="2026-01-02", f_bar="2026-01-02"), hd)          # a scan file without f_bar, or from another day: as before
+        finally: S.bars = real
     print("pm ok")
 
 

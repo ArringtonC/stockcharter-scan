@@ -409,6 +409,8 @@ def main():
     except Exception as e: print("v1 tick failed", e)
     try: J.poll_reactions(api, CH, OWNER); J.weekly(say)  # journal: ✅ ❌ ⏳ choices, Saturday review
     except Exception as e: print("journal tick failed", e)
+    try: import f_signals; f_signals.poll_seen(api, OWNER)  # proof of delivery: your ✅ on a confirmed Setup F card -> seen_at in the signal record; no card id stored -> no call
+    except Exception as e: print("f seen check failed", e)
     try:                                                # MNQ paper bot: Frank's ICT model, tested at break-even, on by Arrington's choice 2026-10-21
         import mes_paper, scan_daily as S; mes_paper.tick(lambda t: S.discord(t, "paper"))
     except Exception as e: print("mnq tick failed", e)
