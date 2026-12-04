@@ -137,7 +137,7 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
     Mutates and returns tr."""
     if tr["state"] in FINAL or not b1: return tr
     if tr["state"] == ACTIVE: return manage(tr, now, b1, quote, R)
-    m = tr["plan"]; sg = 1 if m["direction"] == "CALLS" else -1; last = b1[-1][4]; st = tr["state"]; T = tr["times"]
+    m = tr["plan"]; sg = 1 if m["direction"] == "CALLS" else -1; last = round(b1[-1][4], 4); st = tr["state"]; T = tr["times"]
     data_age = (now - b1[-1][0]).total_seconds()                             # age of the newest bar's START: a forming 5-minute bar is at most 5 minutes old
     dist = sg * (m["trigger"] - last) / m["atr"]                              # ATRs still to go; negative = beyond the trigger
     ext = lambda b: b[2] if sg > 0 else b[3]
@@ -182,7 +182,7 @@ def manage(tr, now, b1, quote, R):
     """An open paper position: out at the chart stop, the premium target, the premium stop, or 14:45 CT on expiry day (the control's exits).
     Data freshness is part of the rule here: a premium target or stop needs a FRESH quote (an old bid proves nothing); a chart stop or the
     expiry-day exit with no fresh quote waits for one and says so; an option past its expiry is closed at what it is worth."""
-    p = tr["pos"]; sg = 1 if p["right"] == "C" else -1; spot = b1[-1][4]; q = quote(p["exp"], p["k"])
+    p = tr["pos"]; sg = 1 if p["right"] == "C" else -1; spot = round(b1[-1][4], 4); q = quote(p["exp"], p["k"])
     age = (now - q[2]).total_seconds() if q and q[2] else None; live = q is not None and q[0] and age is not None and age <= R["quote_max_age"]; bid = q[0] if live else None
     if bid: p["best"] = max(p["best"] or 0, bid); p["worst"] = min(p["worst"] or 9e9, bid)
     today = now.date().isoformat()
@@ -220,7 +220,7 @@ def twin(parent, pid, now, io, equity, R):
         try:
             b1 = io["bars"](sym, True); a = io["atr"](sym)
             if not b1 or not a or (now - b1[-1][0]).total_seconds() > 600: continue
-            last = b1[-1][4]; tm = dict(direction=m["direction"], trigger=last, atr=round(a, 4), stop=round(last - sg * k * a, 2))
+            last = round(b1[-1][4], 4); tm = dict(direction=m["direction"], trigger=last, atr=round(a, 4), stop=round(last - sg * k * a, 2))
             c, _ = preselect(tm, io["chain"](sym, right, last), lambda e, kk: io["quote"](sym, e, kk, right), io["earn"](sym), now.date(), equity, dict(R, strike_at="spot"), last)
             if not fresh(c, now, R): continue
         except Exception: continue
@@ -240,7 +240,7 @@ def rollover(S, R, record, when):
     for sym, tr in S.get("tracks", {}).items():
         if tr["state"] == ACTIVE: S.setdefault("open", {})[sym] = tr
         elif tr["state"] not in FINAL:
-            close_day(tr, when); record(dict(kind="v1x", track=R["name"], sym=sym, day=S.get("day"), event=tr["events"][-1], plan=tr["plan"], pos=None, times=tr["times"]))
+            close_day(tr, when); record(dict(kind="v1x", rule_version=R["name"], track=R["name"], sym=sym, day=S.get("day"), event=tr["events"][-1], plan=tr["plan"], pos=None, times=tr["times"]))
     S["tracks"] = {}
 
 
@@ -269,7 +269,7 @@ def live_tick(st, plans, market, now, equity, io, record, tracks):
         return [tuple(x) for x in V["chains"][f"{sym}:{right}"]]
     mio = dict(io, bars=lambda s, f: get("bars", s, f), chain=chain, quote=lambda s, e, k, r: get("quote", s, e, k, r), atr=lambda s: get("atr", s), earn=lambda s: get("earn", s))
     def rec(R, sym, tr, n, track=None):
-        for e in tr["events"][n:]: record(dict(kind="v1x", track=track or R["name"], sym=sym, day=tr.get("day", day), event=e, plan=tr["plan"], pos=tr["pos"], times=tr["times"], parent=tr.get("parent")))
+        for e in tr["events"][n:]: record(dict(kind="v1x", rule_version=R["name"], track=track or R["name"], sym=sym, day=tr.get("day", day), event=e, plan=tr["plan"], pos=tr["pos"], times=tr["times"], parent=tr.get("parent")))
     def one(R, S, sym, tr, earn):
         m = tr["plan"]; right = "C" if m["direction"] == "CALLS" else "P"; n = len(tr["events"]); had = tr["pos"] is not None
         fine = tr["state"] in (WAIT, READY, ACTIVE); b = get("bars", sym, fine)
@@ -280,7 +280,7 @@ def live_tick(st, plans, market, now, equity, io, record, tracks):
         if tr["pos"] is not None and not had:                                 # a fresh paper entry: draw its random control now, at the same minute
             pid = f"{day}:{sym}"; tw = twin(tr, pid, now, mio, equity, R)
             if tw: tw["day"] = day; S.setdefault("twins", {})[pid] = tw; rec(R, tw["sym"], tw, 0, R["name"] + "-twin")
-            else: record(dict(kind="v1x", track=R["name"] + "-twin", sym=None, day=day, parent=pid, event=dict(t=iso(now), frm=None, to=None, why="no random control found (no listed stock passed the contract rules at this minute)")))
+            else: record(dict(kind="v1x", rule_version=R["name"], track=R["name"] + "-twin", sym=None, day=day, parent=pid, event=dict(t=iso(now), frm=None, to=None, why="no random control found (no listed stock passed the contract rules at this minute)")))
     for R in tracks:
         S = V["tracks"].setdefault(R["name"], {"day": day}); S.setdefault("tracks", {}); S.setdefault("open", {}); S.setdefault("twins", {})
         for sym, tr in list(S["open"].items()):                               # positions carried from an earlier day
@@ -401,7 +401,7 @@ def selftest():
     assert all(r["day"] == "2026-12-01" for r in new if r["event"]["to"] == EXIT)                             # an exit is filed under the day the trade was opened
     live_tick(st, {"X": plan}, "MIXED", bars2[-1][0] + M(2), 15000, io2, rec.append, [X11, X11R]); assert st["v1x"]["tracks"]["1.1x"]["tracks"]["X"]["state"] == EXIT   # no new plan for X on the day its position closed
     assert any(r["sym"] == "BAD" and r["event"]["to"] == EXPIRED and r["day"] == "2026-12-01" for r in new)   # day 1's unfinished track got its final state at the day change
-    assert all(r["kind"] == "v1x" for r in rec) and json.dumps(rec, default=str) and json.dumps(st)
+    assert all(r["kind"] == "v1x" and r["rule_version"] in ("1.1x", "1.1x-research") for r in rec) and json.dumps(rec, default=str) and json.dumps(st)
     print("v1x ok")
 
 
