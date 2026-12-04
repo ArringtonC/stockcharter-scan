@@ -388,6 +388,10 @@ def settled(hist, state, n=3):
     return len(hist) >= n and all(h["state"] == state for h in hist[-n:])
 
 
+RETIRED = "2026-12-04"   # Version 1's daily play is retired (execution audit 2026-12-03: 0 valid paper trades in 109 plan-days; the entry signal
+                         # equals a random stock). The market read, `check`, `pin`, `charts` and `report` stay. None = run the daily play again.
+
+
 def tick(say, now=None):
     """One pass: market state, workspace, trigger states, paper positions. Sends only on change."""
     import scan_daily as S
@@ -395,11 +399,13 @@ def tick(say, now=None):
     if now.weekday() >= 5 or not (7, 0) <= (now.hour, now.minute) < (15, 10): return
     st = load_state(); day = now.date().isoformat()
     if (now.hour, now.minute) >= (15, 0):
-        if st.get("recap") != day and st.get("day") == day:
+        if not RETIRED and st.get("recap") != day and st.get("day") == day:
             st["recap"] = day; save_state(st); say(recap(st, day))
         return
     if st.get("day") != day:
-        build_workspace(st, now); st["sent"] = {}; st["mk"] = {}; st["states"] = {}; save_state(st)   # MISSED is final for the day only
+        if RETIRED: st["day"] = day
+        else: build_workspace(st, now)
+        st["sent"] = {}; st["mk"] = {}; st["states"] = {}; save_state(st)   # MISSED is final for the day only
     # market: 8:15 provisional, 8:45 confirmed, then one message per change
     if (now.hour, now.minute) >= (8, 15) and (not st["mk"].get("last") or now.minute % 5 == 0):
         mk = market(now); prev = st["mk"].get("last")
@@ -414,6 +420,8 @@ def tick(say, now=None):
             record(dict(kind="market", day=day, market=mk))
         st["mk"]["last"] = mk
     mk = st["mk"].get("last")
+    if RETIRED:                                           # no workspace, no cards, no play of the day, no shadow track; the market read above stays
+        st["plans"] = {}; st["states"] = {}; follow_originals(st, now); save_state(st); return write_site(st)
     if not mk or (now.hour, now.minute) < (8, 35): return save_state(st)
     equity = S.PLAN["balance"]
     if mk.get("confirmed") and st.get("play_day") != now.date().isoformat() and (now.hour, now.minute) >= (8, 45):
@@ -645,7 +653,7 @@ def play_of_day(st, mk, now, equity):
 
 
 def write_site(st):
-    out = dict(rule_version=RULE_VERSION, updated=dt.datetime.now(CT).isoformat(timespec="minutes"), day=st.get("day"),
+    out = dict(rule_version=RULE_VERSION, retired=RETIRED, updated=dt.datetime.now(CT).isoformat(timespec="minutes"), day=st.get("day"),
                market=st.get("mk", {}).get("last"), market_history=st.get("mk_hist", [])[-20:], pins=st.get("pins", []),
                charts=[dict(plan=p, state=st.get("states", {}).get(s, {"state": "WAIT" if p.get("complete") else "PREP NEEDED"}))
                        for s, p in st.get("plans", {}).items()])
@@ -922,6 +930,17 @@ if __name__ == "__main__":
         back = records()[-1]
         assert all(back.get(k) is not None for k in ("id", "sym", "logged", "env", "request", "rule_version", "market", "daily", "m15",
                                                        "source", "option", "risk", "state", "codes")) and back["rule_version"] == "1.0"
+        # retired: a tick prepares no chart, sends no card, and keeps the market read
+        sent = []; mem = dict(day="2026-10-11", plans={"X": {}}, states={"X": dict(state="MISSED")}, pos={}, orig={}); site = []
+        market = lambda now=None: dict(state="MIXED", score=0, confirmed=True, at=now.isoformat(timespec="minutes"), data_time=now.isoformat(timespec="minutes"),
+                                       parts=dict(es=0, nq=0, spy=0, qqq=0, breadth_vix=0))
+        load_state = lambda: mem; save_state = lambda s: None; write_site = site.append
+        import scan_daily; scan_daily.discord = lambda *a, **k: sent.append(a)
+        def build_workspace(*a, **k): raise AssertionError("a retired Version 1 must not prepare charts")
+        tick(sent.append, now)
+        assert RETIRED and mem["plans"] == {} and mem["states"] == {} and mem["mk"]["last"]["state"] == "MIXED" and len(site) == 1, mem
+        assert len(sent) == 1 and "MARKET MIXED" in sent[0][0], sent                    # only the market read went out
+        tick(sent.append, now.replace(hour=15, minute=1)); assert len(sent) == 1        # no closing recap
         print("v1 ok")
     elif sys.argv[1:] == ["report"]: print(report())
     elif sys.argv[1:] == ["replay"]: print(replay())
