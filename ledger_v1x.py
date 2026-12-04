@@ -179,14 +179,23 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
 
 
 def manage(tr, now, b1, quote, R):
-    """An open paper position: out at the chart stop, the premium target, the premium stop, or 14:45 CT on expiry day (the control's exits)."""
-    p = tr["pos"]; sg = 1 if p["right"] == "C" else -1; spot = b1[-1][4]; q = quote(p["exp"], p["k"]); bid = q[0] if q else None
+    """An open paper position: out at the chart stop, the premium target, the premium stop, or 14:45 CT on expiry day (the control's exits).
+    Data freshness is part of the rule here: a premium target or stop needs a FRESH quote (an old bid proves nothing); a chart stop or the
+    expiry-day exit with no fresh quote waits for one and says so; an option past its expiry is closed at what it is worth."""
+    p = tr["pos"]; sg = 1 if p["right"] == "C" else -1; spot = b1[-1][4]; q = quote(p["exp"], p["k"])
+    age = (now - q[2]).total_seconds() if q and q[2] else None; live = q is not None and q[0] and age is not None and age <= R["quote_max_age"]; bid = q[0] if live else None
     if bid: p["best"] = max(p["best"] or 0, bid); p["worst"] = min(p["worst"] or 9e9, bid)
-    why = "chart stop" if sg * (spot - p["stop"]) <= 0 else "premium target" if bid and bid >= p["take"] else "premium stop" if bid and bid <= p["cut"] else \
-          "expiry day" if now.date().isoformat() >= p["exp"] and (now.hour, now.minute) >= (14, 45) else None
-    if why:
-        px = bid or 0.0; p.update(exit=px, closed=iso(now), pl=round((px - p["fill"]) * 100 - 2 * FEE, 2), stock_out=spot)
-        ev(tr, ACTIVE, EXIT, now, why, exit=px, pl=p["pl"], stock=spot)
+    today = now.date().isoformat()
+    why = p.get("exit_pending") or ("chart stop" if sg * (spot - p["stop"]) <= 0 else "premium target" if bid and bid >= p["take"] else "premium stop" if bid and bid <= p["cut"] else
+                                     "expiry day" if today >= p["exp"] and (now.hour, now.minute) >= (14, 45) else None)
+    if not why: return tr
+    if today > p["exp"]: px, why, age = round(max(0.0, sg * (spot - p["k"])), 2), "expired (valued at stock price minus strike)", None
+    elif bid: px = bid
+    else:
+        if "exit_pending" not in p: p["exit_pending"] = why; tr["events"].append(dict(t=iso(now), frm=ACTIVE, to=ACTIVE, why=f"{why}: waiting for a fresh option quote to close"))
+        return tr
+    p.update(exit=px, closed=iso(now), pl=round((px - p["fill"]) * 100 - 2 * FEE, 2), stock_out=spot, exit_quote_age=None if age is None else round(age)); p.pop("exit_pending", None)
+    ev(tr, ACTIVE, EXIT, now, why, exit=px, pl=p["pl"], stock=spot)
     return tr
 
 
@@ -260,7 +269,7 @@ def live_tick(st, plans, market, now, equity, io, record, tracks):
         return [tuple(x) for x in V["chains"][f"{sym}:{right}"]]
     mio = dict(io, bars=lambda s, f: get("bars", s, f), chain=chain, quote=lambda s, e, k, r: get("quote", s, e, k, r), atr=lambda s: get("atr", s), earn=lambda s: get("earn", s))
     def rec(R, sym, tr, n, track=None):
-        for e in tr["events"][n:]: record(dict(kind="v1x", track=track or R["name"], sym=sym, day=day, event=e, plan=tr["plan"], pos=tr["pos"], times=tr["times"], parent=tr.get("parent")))
+        for e in tr["events"][n:]: record(dict(kind="v1x", track=track or R["name"], sym=sym, day=tr.get("day", day), event=e, plan=tr["plan"], pos=tr["pos"], times=tr["times"], parent=tr.get("parent")))
     def one(R, S, sym, tr, earn):
         m = tr["plan"]; right = "C" if m["direction"] == "CALLS" else "P"; n = len(tr["events"]); had = tr["pos"] is not None
         fine = tr["state"] in (WAIT, READY, ACTIVE); b = get("bars", sym, fine)
@@ -270,14 +279,14 @@ def live_tick(st, plans, market, now, equity, io, record, tracks):
         rec(R, sym, tr, n)
         if tr["pos"] is not None and not had:                                 # a fresh paper entry: draw its random control now, at the same minute
             pid = f"{day}:{sym}"; tw = twin(tr, pid, now, mio, equity, R)
-            if tw: S.setdefault("twins", {})[pid] = tw; rec(R, tw["sym"], tw, 0, R["name"] + "-twin")
+            if tw: tw["day"] = day; S.setdefault("twins", {})[pid] = tw; rec(R, tw["sym"], tw, 0, R["name"] + "-twin")
             else: record(dict(kind="v1x", track=R["name"] + "-twin", sym=None, day=day, parent=pid, event=dict(t=iso(now), frm=None, to=None, why="no random control found (no listed stock passed the contract rules at this minute)")))
     for R in tracks:
         S = V["tracks"].setdefault(R["name"], {"day": day}); S.setdefault("tracks", {}); S.setdefault("open", {}); S.setdefault("twins", {})
         for sym, tr in list(S["open"].items()):                               # positions carried from an earlier day
             try: one(R, S, sym, tr, None)
             except Exception as ex: errs.append([iso(now), R["name"], sym, str(ex)[:120]])
-            if tr["state"] == EXIT: S["open"].pop(sym)
+            if tr["state"] == EXIT: S["open"].pop(sym); S["tracks"][sym] = tr      # closed today: no new plan for this stock until tomorrow
         for pid, tw in list(S["twins"].items()):                              # open random controls
             try:
                 n = len(tw["events"]); b = get("bars", tw["sym"], True)
@@ -344,6 +353,13 @@ def selftest():
     tr = close_day(run(flat + near + brk, quote=lambda now: (lambda e, k: (2.0, 2.1, now - M(30)))), t0 + M(390)); assert tr["state"] == MISSED and "option quote is stale" in tr["events"][-1]["why"]
     wob = flat + near + [(t0 + M(15 + i), 99.6, 99.7, 98.9 if i % 2 else 99.6, 99.0 if i % 2 else 99.7, 100) for i in range(8)]
     tr = run(wob); assert sum(1 for e in tr["events"] if e["to"] == READY) == 1 and tr["state"] == READY
+    # exits and data freshness: an old bid cannot trigger a premium exit; a chart stop with no fresh quote waits, then closes at the first fresh bid
+    old_bid = lambda now: (lambda e, k: (2.0, 2.1, now) if now <= t0 + M(20) else (9.9, 10.0, t0 - M(60)) if now <= t0 + M(60) else (3.3, 3.4, now))
+    long_ = win + [(t0 + M(21 + i), 100.4, 100.5, 100.3, 100.4, 100) for i in range(45)]
+    tr = run(long_, quote=old_bid); assert tr["state"] == EXIT and tr["pos"]["closed"][11:16] == "09:31" and tr["pos"]["exit"] == 3.3 and tr["pos"]["exit_quote_age"] == 0, tr["events"][-1]
+    drop = win + [(t0 + M(21 + i), 99.0, 99.1, 98.5, 98.6, 100) for i in range(3)]
+    stale_then = lambda now: (lambda e, k: (2.0, 2.1, now) if now <= t0 + M(21) else (2.0, 2.1, t0) if now <= t0 + M(23) else (1.5, 1.6, now))
+    tr = run(drop, quote=stale_then); assert tr["state"] == EXIT and tr["events"][-1]["why"] == "chart stop" and tr["pos"]["exit"] == 1.5 and any("waiting for a fresh option quote" in e["why"] for e in tr["events"])
     # track 1.1x: a strong break far past the old window is TAKEN and tagged; the open check is a label and never ends the plan;
     # a contract over the limit is refused AT THE BREAK (deliberate); the 08:30 bar cannot confirm, a gap waits for a later bar
     tr = run(fast, X11); assert tr["state"] == ACTIVE and tr["pos"]["band"] == "0.25-1" and tr["pos"]["stock_for_take"] == round(tr["pos"]["stock_in"] + 2.1, 2) and tr["times"]["open_check"] == "fits"
@@ -380,8 +396,10 @@ def selftest():
         io2 = dict(bars=lambda s, f: bars2[:n] if s in ("X", "TWN") else [], chain=lambda *a: chain, quote=lambda s, e, k, r: (3.3, 3.4, now), pool=lambda: [], atr=lambda s: 0.5, earn=lambda s: None)
         live_tick(st, {}, "MIXED", now, 15000, io2, rec.append, [X11, X11R])
     S = st["v1x"]["tracks"]["1.1x"]; new = rec[n_before:]
-    assert not S["open"] and not S["twins"] and not S["tracks"], S                                           # the carried position and its twin were closed on day 2
+    assert not S["open"] and not S["twins"] and S["tracks"]["X"]["state"] == EXIT and S["tracks"]["X"]["day"] == "2026-12-01", S   # the carried position and its twin were closed on day 2
     assert sum(1 for r in new if r["event"]["to"] == EXIT and r["track"] == "1.1x") == 1 and sum(1 for r in new if r["event"]["to"] == EXIT and r["track"] == "1.1x-twin") == 1
+    assert all(r["day"] == "2026-12-01" for r in new if r["event"]["to"] == EXIT)                             # an exit is filed under the day the trade was opened
+    live_tick(st, {"X": plan}, "MIXED", bars2[-1][0] + M(2), 15000, io2, rec.append, [X11, X11R]); assert st["v1x"]["tracks"]["1.1x"]["tracks"]["X"]["state"] == EXIT   # no new plan for X on the day its position closed
     assert any(r["sym"] == "BAD" and r["event"]["to"] == EXPIRED and r["day"] == "2026-12-01" for r in new)   # day 1's unfinished track got its final state at the day change
     assert all(r["kind"] == "v1x" for r in rec) and json.dumps(rec, default=str) and json.dumps(st)
     print("v1x ok")
