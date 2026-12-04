@@ -157,7 +157,7 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
         fresh = bool(c and c.get("t") and (now - c["t"]).total_seconds() <= R["quote_max_age"]) and data_age <= 600
         gate = blocked(market, m["direction"])
         why_not = ("market " + str(market)) if gate else ("no eligible contract: " + ",".join(sorted({x for o in seen for x in o["codes"]}) or ["NONE_LISTED"])) if not c else "quote is stale" if not fresh else None
-        ready = why_not is None and dist <= R["ready_atr"]
+        ready = why_not is None and dist <= (R["wait_atr"] if st == READY else R["ready_atr"])     # once READY it stays READY until price leaves the WAIT zone: no flapping
         if st == WAIT and ready: ev(tr, WAIT, READY, now, "contract eligible, quote fresh, market allows it", occ=occ(tr["sym"], c), ask=c["ask"]); st = READY; T.setdefault("ready", now.isoformat(timespec="seconds"))
         elif st == READY and not ready: ev(tr, READY, WAIT, now, why_not or "price moved away from the trigger"); st = WAIT
         if (now.hour, now.minute) < R["first_check"] or (now.hour, now.minute) >= R["last_entry"]: return tr
@@ -296,6 +296,8 @@ def selftest():
     LV = dict(CONTROL, name="x-levels", exit="levels")
     tr = run(win + [(t0 + M(21), 100.4, 102.1, 100.4, 102.0, 300)], LV, quote=lambda now: q(now, 2.0, 2.1)); assert tr["state"] == EXIT and tr["events"][-1]["why"] == "stock target reached"
     tr = run(win + [(t0 + M(21), 100.4, 100.4, 98.8, 98.9, 300)], LV); assert tr["state"] == EXIT and tr["events"][-1]["why"] == "chart stop"
+    wob = flat + near + [(t0 + M(15 + i), 99.6, 99.7, 98.9 if i % 2 else 99.6, 99.0 if i % 2 else 99.7, 100) for i in range(8)]     # price wobbles 0.3 .. 1.0 ATR under the trigger
+    tr = run(wob); assert sum(1 for e in tr["events"] if e["to"] == READY) == 1 and tr["state"] == READY, [(e["to"], e["why"]) for e in tr["events"]]
     assert new_track("X", dict(complete=False), CONTROL, t0)["state"] == REJECTED
     # the live wrapper: its own state, one record for each state change, 1-minute bars only when near the trigger, nothing sent
     st = {}; rec = []; asked = []
