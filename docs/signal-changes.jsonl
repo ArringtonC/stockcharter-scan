@@ -2641,3 +2641,16 @@
 {"at": "2026-12-04T07:03:40-06:00", "scan": "2026-12-04 13:00 UTC", "event": "scan", "commit": "fa9e6c370fb490ee3dd0c1270436738f595d4810"}
 {"at": "2026-12-04T08:33:02-06:00", "scan": "2026-12-04 14:30 UTC", "commit": "9f41553411497498ded20746a88b04950983c9e0", "kind": "D", "sym": "SG", "event": "off", "data": {}}
 {"at": "2026-12-04T08:33:02-06:00", "scan": "2026-12-04 14:30 UTC", "event": "scan", "commit": "9f41553411497498ded20746a88b04950983c9e0"}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "C", "sym": "HPQ", "event": "on", "data": {"px": 33.025001525878906, "up": 9.70476265942315, "tgt": 36.22999954223633}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "C", "sym": "OKTA", "event": "off", "data": {}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "C", "sym": "PANW", "event": "off", "data": {}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "C", "sym": "ZS", "event": "off", "data": {}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "D", "sym": "MRK", "event": "on", "data": {"px": 145.625, "dd": 7.197934170751608, "up": 7.756221918589046, "rsi": 55.15502278244902}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "D", "sym": "OKTA", "event": "off", "data": {}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "D", "sym": "PLTR", "event": "off", "data": {}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "D", "sym": "U", "event": "off", "data": {}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "S", "sym": "COIN", "event": "on", "data": {"px": 92.91999816894531}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "S", "sym": "ORCL", "event": "on", "data": {"px": 98.75}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "market", "sym": "regime", "event": "change", "data": {"value": "ELEVATED"}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76", "kind": "watch", "sym": "TSLA", "event": "off", "data": {}}
+{"at": "2026-12-04T10:03:25-06:00", "scan": "2026-12-04 16:00 UTC", "event": "scan", "commit": "ffc0b64224c4e13f62205fc929e66fb0b6b0bd76"}
