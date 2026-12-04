@@ -427,23 +427,29 @@ def tick(say, now=None):
     follow_originals(st, now)
     try:        # the experimental paper tracks (ledger_v1x.py): their own state (st["v1x"]) and records (kind "v1x"); they send nothing and never touch the control
         import ledger_v1x as X
-        from autotrade import call
-        from ticket_bot import next_earnings
-        def x_chain(sym, right, ref):
-            return [(c["expiration_date"], float(c["strike_price"])) for c in call(
-                f"/options/contracts?underlying_symbols={sym}&type={'call' if right == 'C' else 'put'}&limit=1000"
-                f"&expiration_date_gte={now.date() + dt.timedelta(DTE_MIN)}&expiration_date_lte={now.date() + dt.timedelta(DTE_MAX)}"
-                f"&strike_price_gte={ref * 0.9:.2f}&strike_price_lte={ref * 1.1:.2f}").get("option_contracts", [])]
-        def x_earn(sym):
-            e = next_earnings(sym, now.date(), 12); return e.isoformat() if e else None
-        io = dict(bars=lambda sym, fine: session(yf(sym, "1d", "1m"), now.date()) if fine else (BARS.get(sym) or session(yf(sym), now.date())),
-                  chain=x_chain, quote=option_quote, pool=lambda: [s for s in dict.fromkeys(S.UNIVERSE + S.CORE) if s not in INDEXES and not s.startswith("^")],
-                  atr=lambda sym: atr([b for b in yf(sym, "10d", "15m") if b[0].date() < now.date()]), earn=x_earn)
-        X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, io, record, [X.X11, X.X11R])
+        X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, v1x_io(now), record, [X.X11, X.X11R])
     except Exception as ex: print("v1x failed", ex)
     try: json.dumps(st.get("v1x"))
     except Exception as ex: print("v1x state dropped (not JSON-safe)", ex); st.pop("v1x", None)      # the experiment must never damage the control's state file
     save_state(st); write_site(st)
+
+
+def v1x_io(now):
+    """The six data functions the experimental tracks need, on the live sources: Yahoo bars (the control's own 5-minute bars when it has
+    them), Alpaca's contract list and option quotes, the scan's stock list for the random twin."""
+    import scan_daily as S
+    from autotrade import call
+    from ticket_bot import next_earnings
+    def chain(sym, right, ref):
+        return [(c["expiration_date"], float(c["strike_price"])) for c in call(
+            f"/options/contracts?underlying_symbols={sym}&type={'call' if right == 'C' else 'put'}&limit=1000"
+            f"&expiration_date_gte={now.date() + dt.timedelta(DTE_MIN)}&expiration_date_lte={now.date() + dt.timedelta(DTE_MAX)}"
+            f"&strike_price_gte={ref * 0.9:.2f}&strike_price_lte={ref * 1.1:.2f}").get("option_contracts", [])]
+    def earn(sym):
+        e = next_earnings(sym, now.date(), 12); return e.isoformat() if e else None
+    return dict(bars=lambda sym, fine: session(yf(sym, "1d", "1m"), now.date()) if fine else (BARS.get(sym) or session(yf(sym), now.date())),
+                chain=chain, quote=option_quote, pool=lambda: [s for s in dict.fromkeys(S.UNIVERSE + S.CORE) if s not in INDEXES and not s.startswith("^")],
+                atr=lambda sym: atr([b for b in yf(sym, "10d", "15m") if b[0].date() < now.date()]), earn=earn)
 
 
 def step(sym, p, mk, st, say, now, equity, bs=None, quote_fn=None, chain=None):
