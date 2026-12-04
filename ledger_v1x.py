@@ -183,6 +183,40 @@ def close_day(tr, now):
     return tr
 
 
+def live_tick(st, plans, market, now, equity, bars_fn, chain_fn, quote_fn, record, R):
+    """The live wrapper: one call a minute from the control's loop, AFTER the control has done its own work. It keeps its own state in
+    st['v1x'] (never the control's), writes each state change with record(), and sends nothing.
+    bars_fn(sym, fine) -> today's regular-session bars (5-minute when fine is False, 1-minute when True): only stocks that are near
+    the trigger or in a position are read at 1 minute, so a quiet day costs no extra requests.
+    chain_fn(sym, right) -> [(expiry, strike)] (kept for the day); quote_fn(sym, expiry, strike, right) -> (bid, ask, time) or None."""
+    day = now.date().isoformat(); S = st.setdefault("v1x", {})
+    if S.get("day") != day:
+        S.update(day=day, tracks={}, chains={}); S.setdefault("open", {})
+    def one(sym, tr, plan_m15, earn):
+        right = "C" if plan_m15["direction"] == "CALLS" else "P"; fine = tr["state"] in (WAIT, READY, ACTIVE)
+        b = bars_fn(sym, fine)
+        if not b: return
+        if not fine: b = [x for x in b]                                 # 5-minute bars are enough to see the approach; step() only needs the last close here
+        if tr["state"] in (WAIT, READY) and sym not in S["chains"]: S["chains"][sym] = chain_fn(sym, right)
+        n = len(tr["events"])
+        step(tr, now, b, market, [tuple(x) for x in S["chains"].get(sym, [])], lambda e, k: quote_fn(sym, e, k, right), earn, equity, R)
+        if (now.hour, now.minute) >= (15, 0): close_day(tr, now)
+        for e in tr["events"][n:]: record(dict(kind="v1x", track=R["name"], sym=sym, day=tr.get("day", day), event=e, plan=plan_m15, pos=tr["pos"], times=tr["times"]))
+    for sym, tr in list(S["open"].items()):                              # positions carried from an earlier day
+        one(sym, tr, tr["plan"], None)
+        if tr["state"] == EXIT: S["open"].pop(sym)
+    for sym, p in plans.items():
+        if sym in S["open"]: continue
+        tr = S["tracks"].get(sym)
+        if tr is None:
+            tr = S["tracks"][sym] = new_track(sym, p, R, now); tr["day"] = day
+            record(dict(kind="v1x", track=R["name"], sym=sym, day=day, event=tr["events"][0], plan=tr["plan"], pos=None, times={}))
+        if tr["state"] in FINAL: continue
+        one(sym, tr, tr["plan"], (p.get("daily") or {}).get("earnings"))
+        if tr["state"] == ACTIVE and (now.hour, now.minute) >= (15, 0): S["open"][sym] = tr
+    return S
+
+
 def occ(sym, c): return f"{sym}{dt.date.fromisoformat(c['exp']):%y%m%d}{c['right']}{int(round(c['k'] * 1000)):08d}"
 
 
@@ -235,6 +269,16 @@ def selftest():
     tr = run(win + [(t0 + M(21), 100.4, 102.1, 100.4, 102.0, 300)], LV, quote=lambda now: q(now, 2.0, 2.1)); assert tr["state"] == EXIT and tr["events"][-1]["why"] == "stock target reached"
     tr = run(win + [(t0 + M(21), 100.4, 100.4, 98.8, 98.9, 300)], LV); assert tr["state"] == EXIT and tr["events"][-1]["why"] == "chart stop"
     assert new_track("X", dict(complete=False), CONTROL, t0)["state"] == REJECTED
+    # the live wrapper: its own state, one record for each state change, 1-minute bars only when near the trigger, nothing sent
+    st = {}; rec = []; asked = []
+    def bars_fn(sym, fine): asked.append(fine); return win[:bars_fn.n]
+    for n in range(1, len(win) + 1):
+        bars_fn.n = n; now = win[n - 1][0] + M(1)
+        live_tick(st, {"X": plan}, "MIXED", now, 15000, bars_fn, lambda s_, r_: chain, lambda s_, e, k, r_: (3.3, 3.4, now) if now >= t0 + M(21) else (2.0, 2.1, now), rec.append, CONTROL)
+    seq = [r["event"]["to"] for r in rec if r["event"]["frm"] != r["event"]["to"]]
+    assert seq == [WATCH, WAIT, READY, NOW, ACTIVE, EXIT] and all(r["kind"] == "v1x" and r["track"] == "1.0-control" for r in rec), seq
+    assert asked[0] is False and asked[-1] is True and set(st) == {"v1x"} and st["v1x"]["tracks"]["X"]["pos"]["pl"] > 0
+    live_tick(st, {"X": plan}, "MIXED", win[-1][0] + M(2), 15000, bars_fn, None, None, rec.append, CONTROL); assert len(rec) == len(seq)       # a finished track is left alone
     print("v1x ok")
 
 
