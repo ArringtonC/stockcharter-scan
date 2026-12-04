@@ -22,6 +22,7 @@ WS = os.path.join(H, "docs", "v1.json")
 MAX_CHARTS, MAX_COST, MAX_LOSS, MAX_LOSS_PCT, MAX_SPREAD = 7, 400.0, 200.0, 0.02, 0.10
 DTE_MIN, DTE_MAX, CHASE_ATR, CHASE_ASK, VOL_X = 3, 9, 0.25, 0.15, 1.2
 FEE = 0.66
+BARS = {}              # this minute's 5-minute bars by stock, as the control read them
 INDEXES = {"SPY", "QQQ", "IWM", "DIA", "SPX", "NDX", "XSP", "VIX", "RSP"}
 
 
@@ -424,16 +425,24 @@ def tick(say, now=None):
         try: step(sym, p, mk, st, say, now, equity)
         except Exception as ex: print("v1", sym, ex)
     follow_originals(st, now)
-    try:        # the experimental paper track 1.1x: its own state (st["v1x"]) and records (kind "v1x"); it sends nothing and never touches the control
+    try:        # the experimental paper tracks (ledger_v1x.py): their own state (st["v1x"]) and records (kind "v1x"); they send nothing and never touch the control
         import ledger_v1x as X
-        def x_chain(sym, right):
-            from autotrade import call
+        from autotrade import call
+        from ticket_bot import next_earnings
+        def x_chain(sym, right, ref):
             return [(c["expiration_date"], float(c["strike_price"])) for c in call(
                 f"/options/contracts?underlying_symbols={sym}&type={'call' if right == 'C' else 'put'}&limit=1000"
-                f"&expiration_date_gte={now.date() + dt.timedelta(DTE_MIN)}&expiration_date_lte={now.date() + dt.timedelta(DTE_MAX)}").get("option_contracts", [])]
-        X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, lambda sym, fine: session(yf(sym, "1d", "1m") if fine else yf(sym), now.date()),
-                    x_chain, lambda sym, e, k, right: option_quote(sym, e, k, right), record, X.X11)
+                f"&expiration_date_gte={now.date() + dt.timedelta(DTE_MIN)}&expiration_date_lte={now.date() + dt.timedelta(DTE_MAX)}"
+                f"&strike_price_gte={ref * 0.9:.2f}&strike_price_lte={ref * 1.1:.2f}").get("option_contracts", [])]
+        def x_earn(sym):
+            e = next_earnings(sym, now.date(), 12); return e.isoformat() if e else None
+        io = dict(bars=lambda sym, fine: session(yf(sym, "1d", "1m"), now.date()) if fine else (BARS.get(sym) or session(yf(sym), now.date())),
+                  chain=x_chain, quote=option_quote, pool=lambda: [s for s in dict.fromkeys(S.UNIVERSE + S.CORE) if s not in INDEXES and not s.startswith("^")],
+                  atr=lambda sym: atr([b for b in yf(sym, "10d", "15m") if b[0].date() < now.date()]), earn=x_earn)
+        X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, io, record, [X.X11, X.X11R])
     except Exception as ex: print("v1x failed", ex)
+    try: json.dumps(st.get("v1x"))
+    except Exception as ex: print("v1x state dropped (not JSON-safe)", ex); st.pop("v1x", None)      # the experiment must never damage the control's state file
     save_state(st); write_site(st)
 
 
@@ -441,6 +450,7 @@ def step(sym, p, mk, st, say, now, equity, bs=None, quote_fn=None, chain=None):
     """One chart: open paper position -> HOLD/OUT; else WAIT/NOW/MISSED. A Discord card only on change."""
     day = now.date().isoformat(); pos = st.setdefault("pos", {}).get(sym)
     bs = bs if bs is not None else session(yf(sym), now.date())
+    BARS[sym] = bs                                        # the experimental tracks read these same bars (no second request)
     if not bs: return
     spot = bs[-1][4]; age = (now - bs[-1][0] - dt.timedelta(minutes=5)).total_seconds() / 60
     if pos and pos["status"] == "open":

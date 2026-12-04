@@ -1,50 +1,56 @@
 #!/usr/bin/env python3
-"""Version 1 lifecycle engine (experimental track "v1x"). PAPER ONLY. It sends no message and places no order.
-The control (ledger_v1.py, rules v1.0) is not changed by this file. The same engine can run the control's rules, so both tracks are
+"""Version 1 lifecycle engine (experimental paper tracks "v1x"). PAPER ONLY. It sends no message and places no order.
+The control (ledger_v1.py, rules v1.0) is not changed by this file. The engine can run the control's rules too, so every track is
 described in the same words:
 
   WATCH   a plan exists for the day (complete, with a source)
-  WAIT    price is near the trigger; the option contract is chosen and quoted BEFORE the trigger
-  READY   everything except the trigger is in place: contract eligible, quote fresh, market state allows it
+  WAIT    price is near the trigger, but something else is not in place yet (contract, quote, market state)
+  READY   price is near the trigger and everything except the trigger is in place; the contract was chosen and quoted BEFORE the trigger
   NOW     the entry condition is met -> paper fill at the ask
   ACTIVE  the paper position is open and watched every step
   EXIT    closed, with a reason and a result
 
 A day that does not end in EXIT ends in exactly one of:
-  MISSED    an EXECUTION failure: the entry condition could not be met in time (gap past the window, ran past it, no retest, stale data)
+  MISSED    an EXECUTION failure: the entry could not be made in time (gap past the window, ran past it, stale price or quote data)
   REJECTED  a DELIBERATE decision: the trigger came but a rule said no (market state, contract cost, spread, earnings, risk)
   EXPIRED   no trigger that day: nothing to take
 
-Pure functions only (no network, no clock): the live loop or a replay passes in bars, the market state and quotes.
+Every paper entry also gets a TWIN: a random stock from a fixed list, same side, same minute, same contract rules, same exits.
+The twin is the control that tells an edge from luck. It is recorded under "<track>-twin".
+
+Pure functions (no network, no clock): the live loop or a replay passes in bars, the market state and quotes through `io`.
 Self-test: python3 ledger_v1x.py test"""
-import datetime as dt, sys
+import datetime as dt, random, sys
 
 WATCH, WAIT, READY, NOW, ACTIVE, EXIT, MISSED, REJECTED, EXPIRED = "WATCH", "WAIT", "READY", "NOW", "ACTIVE", "EXIT", "MISSED", "REJECTED", "EXPIRED"
 FINAL = (EXIT, MISSED, REJECTED, EXPIRED); FEE = 0.66
 M = lambda n: dt.timedelta(minutes=n)
 
 # The control's rules, in engine terms (ledger_v1.py v1.0). An experimental track is a copy of this dict with named changes.
-CONTROL = dict(name="1.0-control", bar=5, first_check=(8, 35), last_entry=(15, 0), vol_x=1.2, window_atr=0.25, entry="confirm_close", missed_final=True,
+CONTROL = dict(name="1.0-control", bar=5, first_check=(8, 35), last_entry=(15, 0), vol_x=1.2, window_atr=0.25, missed_final=True, skip_first_bar=False,
                wait_atr=2.0, ready_atr=0.5, dte=(3, 9), strike_at="spot", max_cost=400.0, max_loss=200.0, max_loss_pct=0.02, max_spread=0.10,
-               quote_max_age=300, exit="premium", take=1.5, cut=0.5, flat_by=None, skip_first_bar=False, precheck=False)
+               quote_max_age=300, take=1.5, cut=0.5, open_check=False)
 
 # Experimental track 1.1x, from the independent review of 2026-12-03 (thesis/secondlook/v1). Each line is one named change:
-#   precheck        a plan is followed only when its contract can be bought under the SAME dollar limits (known before the trigger)
 #   strike_at       the contract is chosen at the trigger price, so it is known and quoted before the trigger
+#   ready_atr       READY as soon as price is near the trigger and everything else is in place
+#   open_check      once, at the first check of the day: does a contract fit the limits at today's price? A LABEL only. It never ends a
+#                   plan: a plan refused at the open can still be taken later (29 of 68 such plan-days had a fitting contract later)
 #   skip_first_bar  the 08:30 bar cannot confirm (it has no volume test and its breaks were the worst); a gap open waits for a later bar
 #   window_atr None the distance past the trigger is RECORDED as a tag, not used as a gate (every distance band tested equal to chance,
-#                   and the 0.25 ATR window is smaller than one normal bar); so a break is taken when everything else is READY
-# The dollar limits, the market gate, the contract rules and the exits are the control's. This track is silent and on paper.
-# What the evidence expects from it: trades, at about the cost of trading (-7% of premium each). It exists to prove the engine and to
-# collect a forward record, not because an edge was found.
-X11 = dict(CONTROL, name="1.1x", strike_at="trigger", precheck=True, skip_first_bar=True, window_atr=None, missed_final=False)
+#                   and the 0.25 ATR window is smaller than one normal bar)
+# The dollar limits, the market gate, the contract rules and the exits are the control's. What the evidence expects from this track:
+# trades, at about the cost of trading (-7% of premium each). It exists to prove the engine and to collect a forward record.
+X11 = dict(CONTROL, name="1.1x", strike_at="trigger", ready_atr=2.0, open_check=True, skip_first_bar=True, window_atr=None, missed_final=False)
+# RESEARCH ONLY: the same track with no dollar limit on the contract. It shows what the $400 / $200 limits keep out. Never a trading rule.
+X11R = dict(X11, name="1.1x-research", max_cost=None, max_loss=None)
 BANDS = ((0.25, "0-0.25"), (1.0, "0.25-1"), (2.0, "1-2"), (4.0, "2-4"), (1e9, "over 4"))
 band = lambda d: next(lab for hi, lab in BANDS if d <= hi)
+iso = lambda t: t.isoformat(timespec="seconds")
 
 
 def agg(b1, n):
-    """1-minute bars -> n-minute bars on clock buckets."""
-    if n == 1: return list(b1)
+    """Bars -> n-minute bars on clock buckets (bars that are already n minutes long come back unchanged)."""
     out = {}
     for t, o, h, l, c, v in b1:
         k = t.replace(minute=t.minute - t.minute % n, second=0, microsecond=0)
@@ -61,7 +67,7 @@ def vwap(bs):
 
 def confirm(bs, m, now, R):
     """The confirmation rule on closed bars of R['bar'] minutes. -> (code, index of the confirming bar)
-    WAITING: no confirmed break (or price is back through the level) · INSIDE: confirmed and the last close is inside the window · PAST: beyond it."""
+    WAITING: no confirmed break (or price is back through the level) · INSIDE: confirmed and the last close can be taken · PAST: beyond the window."""
     sg = 1 if m["direction"] == "CALLS" else -1; vw = vwap(bs); w = R["bar"]
     edge = None if R["window_atr"] is None else m["chase"] if R["window_atr"] == 0.25 and m.get("chase") is not None else m["trigger"] + sg * R["window_atr"] * m["atr"]
     closed = [i for i, b in enumerate(bs) if b[0] + M(w) <= now]; hit = None
@@ -74,20 +80,6 @@ def confirm(bs, m, now, R):
     if edge is not None and sg * (last - edge) > 0: return "PAST", hit
     if sg * (last - m["trigger"]) <= 0: return "WAITING", hit
     return "INSIDE", hit
-
-
-def retest(b1, bs, m, now, R):
-    """Break, retest and hold: after a confirmed break on R['bar']-minute bars, a later 1-minute bar that comes back into the window
-    (its low for calls, its high for puts, inside trigger..edge or through the level) and CLOSES beyond the trigger. -> (code, index)"""
-    sg = 1 if m["direction"] == "CALLS" else -1; code, hit = confirm(bs, m, now, R)
-    if hit is None: return "WAITING", None
-    edge = m["trigger"] + sg * (R["window_atr"] or 0.25) * m["atr"]; t_break = bs[hit][0] + M(R["bar"])
-    for i, b in enumerate(b1):
-        if b[0] < t_break or b[0] + M(1) > now: continue
-        back = b[3] if sg > 0 else b[2]
-        if sg * (back - edge) <= 0 and sg * (b[4] - m["trigger"]) > 0:
-            return ("INSIDE", i) if b[0] + M(1) == now else ("WAITING", hit)           # only the bar that just closed can be acted on
-    return "BROKE", hit
 
 
 def contract_codes(o, earn, today, equity, R):
@@ -106,7 +98,7 @@ def contract_codes(o, earn, today, equity, R):
 def preselect(m, chain, quote, earn, today, equity, R, spot):
     """Choose the contract BEFORE the trigger. chain = [(expiry, strike)] listed for the right side; quote(exp, k) -> (bid, ask, time) or None.
     Order as in the control: earliest expiry first; at the money, then one strike in the money. The strike is taken at the trigger price
-    (R['strike_at'] == 'trigger') or at the stock price. -> (contract or None, [every candidate with its codes])"""
+    (R['strike_at'] == 'trigger') or at the stock price. -> (contract or None, [every candidate looked at, with its codes])"""
     right = "C" if m["direction"] == "CALLS" else "P"; ref = m["trigger"] if R["strike_at"] == "trigger" else spot; seen = []
     for e in sorted({e for e, _ in chain}):
         dte = (dt.date.fromisoformat(e) - today).days
@@ -117,6 +109,7 @@ def preselect(m, chain, quote, earn, today, equity, R, spot):
             q = quote(e, k); o = dict(exp=e, k=k, right=right, bid=q[0] if q else None, ask=q[1] if q else None, t=q[2] if q else None)
             o["codes"] = contract_codes(o, earn, today, equity, R); seen.append(o)
             if not o["codes"]: return o, seen
+            if set(o["codes"]) <= {"COST_FAIL", "RISK_FAIL"}: return None, seen       # too dear: the in-the-money strike and every later expiry cost more
     return None, seen
 
 
@@ -126,153 +119,218 @@ def blocked(market, direction):
 
 def new_track(sym, plan, R, now):
     ok = bool(plan.get("complete") and plan.get("source"))
-    tr = dict(sym=sym, rules=R["name"], state=WATCH if ok else REJECTED, plan=plan["m15"] if ok else None, events=[], pos=None, contract=None, times={})
+    tr = dict(sym=sym, rules=R["name"], state=WATCH if ok else REJECTED, plan=plan["m15"] if ok else None, source=(plan.get("source") or {}).get("type"),
+              events=[], pos=None, contract=None, times={})
     ev(tr, None, tr["state"], now, "plan ready" if ok else "no complete plan or no source")
     return tr
 
 
 def ev(tr, a, b, now, why, **data):
-    tr["events"].append(dict(t=now.isoformat(timespec="seconds"), frm=a, to=b, why=why, **data)); tr["state"] = b
+    tr["events"].append(dict(t=iso(now), frm=a, to=b, why=why, **data)); tr["state"] = b
+
+
+def fresh(c, now, R): return bool(c and c.get("t") and (now - c["t"]).total_seconds() <= R["quote_max_age"])
 
 
 def step(tr, now, b1, market, chain, quote, earn, equity, R):
-    """One pass for one stock. b1 = today's 1-minute bars up to now (bar start times). Mutates and returns tr."""
+    """One pass for one stock. b1 = today's bars up to now (bar start times; 1-minute bars, or 5-minute bars while the stock is only watched).
+    Mutates and returns tr."""
     if tr["state"] in FINAL or not b1: return tr
+    if tr["state"] == ACTIVE: return manage(tr, now, b1, quote, R)
     m = tr["plan"]; sg = 1 if m["direction"] == "CALLS" else -1; last = b1[-1][4]; st = tr["state"]; T = tr["times"]
-    data_age = (now - b1[-1][0] - M(1)).total_seconds()
-    if st == ACTIVE: return manage(tr, now, b1, quote, R)
+    data_age = (now - b1[-1][0]).total_seconds()                             # age of the newest bar's START: a forming 5-minute bar is at most 5 minutes old
     dist = sg * (m["trigger"] - last) / m["atr"]                              # ATRs still to go; negative = beyond the trigger
-    touched = any(sg * ((b[2] if sg > 0 else b[3]) - m["trigger"]) > 0 for b in b1)
-    if touched and "touch" not in T: T["touch"] = next(b[0] for b in b1 if sg * ((b[2] if sg > 0 else b[3]) - m["trigger"]) > 0).isoformat(timespec="minutes")
-    if R["precheck"] and "precheck" not in T and (now.hour, now.minute) >= (8, 31):
-        c0, seen0 = preselect(m, chain, quote, earn, now.date(), equity, R, last)        # can this plan be bought at all, under the same limits?
-        quoted = [o for o in seen0 if o.get("ask")]
-        if c0 or quoted or (now.hour, now.minute) >= (8, 45):
-            T["precheck"] = "ok" if c0 else "no contract under the rules: " + ",".join(sorted({x for o in seen0 for x in o["codes"]}) or ["NONE_LISTED"])
-            if not c0: ev(tr, st, REJECTED, now, "not tradable today — " + T["precheck"], cheapest=min((round(o["ask"] * 100) for o in quoted), default=None)); return tr
-    if st == WATCH and (dist <= R["wait_atr"] or touched):
-        ev(tr, WATCH, WAIT, now, f"price is {max(dist, 0):.1f} ATR from the trigger"); st = WAIT
-    if st in (WAIT, READY):
-        c, seen = preselect(m, chain, quote, earn, now.date(), equity, R, last); tr["contract"] = c; tr["candidates"] = seen
-        fresh = bool(c and c.get("t") and (now - c["t"]).total_seconds() <= R["quote_max_age"]) and data_age <= 600
-        gate = blocked(market, m["direction"])
-        why_not = ("market " + str(market)) if gate else ("no eligible contract: " + ",".join(sorted({x for o in seen for x in o["codes"]}) or ["NONE_LISTED"])) if not c else "quote is stale" if not fresh else None
-        ready = why_not is None and dist <= (R["wait_atr"] if st == READY else R["ready_atr"])     # once READY it stays READY until price leaves the WAIT zone: no flapping
-        if st == WAIT and ready: ev(tr, WAIT, READY, now, "contract eligible, quote fresh, market allows it", occ=occ(tr["sym"], c), ask=c["ask"]); st = READY; T.setdefault("ready", now.isoformat(timespec="seconds"))
-        elif st == READY and not ready: ev(tr, READY, WAIT, now, why_not or "price moved away from the trigger"); st = WAIT
-        if (now.hour, now.minute) < R["first_check"] or (now.hour, now.minute) >= R["last_entry"]: return tr
-        bs = agg(b1, R["bar"])
-        code, i = retest(b1, bs, m, now, R) if R["entry"] == "retest" else confirm(bs, m, now, R)
-        if code in ("INSIDE", "PAST", "BROKE") and "signal" not in T: T["signal"] = now.isoformat(timespec="seconds")
-        if code == "INSIDE":
-            if st == READY:
-                tr["pos"] = dict(exp=c["exp"], k=c["k"], right=c["right"], fill=c["ask"], stop=m["stop"], target=m["targets"][0], opened=now.isoformat(timespec="seconds"),
-                                 take=round(c["ask"] * R["take"], 2), cut=round(c["ask"] * R["cut"], 2), quote_age=round((now - c["t"]).total_seconds()), data_age=round(data_age), best=c["bid"], worst=c["bid"])
-                past = round(sg * (last - m["trigger"]) / m["atr"], 2); tr["pos"].update(past_atr=past, band=band(past), stock_in=last, stock_for_take=round(last + sg * c["ask"], 2))
-                ev(tr, READY, NOW, now, "entry condition met", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, band=band(past)); ev(tr, NOW, ACTIVE, now, "paper position open")
-            elif "rejected" not in T:                                         # the trigger came and a rule said no: a deliberate decision, logged once
-                T["rejected"] = why_not or "not ready"; tr["events"].append(dict(t=now.isoformat(timespec="seconds"), frm=st, to=st, why="entry refused: " + T["rejected"]))
-        elif code == "PAST" and R["missed_final"] and not gate:
-            gap = sg * (b1[0][1] - m["trigger"]) > R["window_atr"] * m["atr"]
-            ev(tr, st, MISSED, now, "opened beyond the entry window (gap)" if gap else "ran past the entry window before a bar closed inside it", stock=last)
+    ext = lambda b: b[2] if sg > 0 else b[3]
+    touched = next((b[0] for b in b1 if sg * (ext(b) - m["trigger"]) > 0), None)
+    if touched and "touch" not in T: T["touch"] = touched.isoformat(timespec="minutes")
+    if R["open_check"] and "open_check" not in T and chain:                   # a label, never a decision: does a contract fit at today's price?
+        c0, seen0 = preselect(m, chain, quote, earn, now.date(), equity, dict(R, strike_at="spot"), last); quoted = [o for o in seen0 if o.get("ask")]
+        if c0 or quoted or (now.hour, now.minute) >= (R["first_check"][0], R["first_check"][1] + 10):
+            T["open_check"] = "fits" if c0 else ",".join(sorted({x for o in seen0 for x in o["codes"]}) or ["NONE_LISTED"])
+            tr["events"].append(dict(t=iso(now), frm=st, to=st, why="contract check at the open: " + ("a contract fits the limits" if c0 else "no contract fits now (" + T["open_check"] + "); it is checked again near the trigger"),
+                                     cost=min((round(o["ask"] * 100) for o in quoted), default=None)))
+    near = dist <= R["wait_atr"] or touched is not None
+    if st == WATCH and near: ev(tr, WATCH, WAIT, now, f"price is {max(dist, 0):.1f} ATR from the trigger"); st = WAIT
+    if st not in (WAIT, READY): return tr
+    c, seen = preselect(m, chain, quote, earn, now.date(), equity, R, last); tr["contract"] = c; tr["candidates"] = seen
+    gate = blocked(market, m["direction"])
+    why_not = ("market " + str(market)) if gate else ("no eligible contract: " + ",".join(sorted({x for o in seen for x in o["codes"]}) or ["NONE_LISTED"])) if not c else \
+              "option quote is stale" if not fresh(c, now, R) else "price data is stale" if data_age > 600 else None
+    ready = why_not is None and dist <= (R["wait_atr"] if st == READY else R["ready_atr"])       # once READY it stays READY until price leaves the WAIT zone
+    if st == WAIT and ready:
+        ev(tr, WAIT, READY, now, "contract eligible, quote fresh, market allows it", occ=occ(tr["sym"], c), ask=c["ask"]); st = READY; T.setdefault("ready", iso(now))
+    elif st == READY and not ready: ev(tr, READY, WAIT, now, why_not or "price moved away from the trigger"); st = WAIT
+    if (now.hour, now.minute) < R["first_check"] or (now.hour, now.minute) >= R["last_entry"]: return tr
+    code, i = confirm(agg(b1, R["bar"]), m, now, R)
+    if code in ("INSIDE", "PAST") and "signal" not in T: T["signal"] = iso(now)
+    if code == "INSIDE":
+        if st == READY:
+            past = round(sg * (last - m["trigger"]) / m["atr"], 2)
+            tr["pos"] = dict(exp=c["exp"], k=c["k"], right=c["right"], fill=c["ask"], stop=m["stop"], opened=iso(now), take=round(c["ask"] * R["take"], 2), cut=round(c["ask"] * R["cut"], 2),
+                             quote_age=round((now - c["t"]).total_seconds()), data_age=round(data_age), best=c["bid"], worst=c["bid"],
+                             past_atr=past, band=band(past), stock_in=last, stock_for_take=round(last + sg * c["ask"], 2))
+            ev(tr, READY, NOW, now, "entry condition met", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, band=band(past)); ev(tr, NOW, ACTIVE, now, "paper position open")
+        elif "refused" not in T:                                              # the trigger came and something was not in place: logged once, with the reason
+            T["refused"] = why_not or "not ready"; tr["events"].append(dict(t=iso(now), frm=st, to=st, why="entry refused: " + T["refused"]))
+    elif code == "PAST" and R["missed_final"] and not gate:
+        gap = sg * (b1[0][1] - m["trigger"]) > R["window_atr"] * m["atr"]
+        ev(tr, st, MISSED, now, "opened beyond the entry window (gap)" if gap else "ran past the entry window before a bar closed inside it", stock=last)
     return tr
 
 
 def manage(tr, now, b1, quote, R):
+    """An open paper position: out at the chart stop, the premium target, the premium stop, or 14:45 CT on expiry day (the control's exits)."""
     p = tr["pos"]; sg = 1 if p["right"] == "C" else -1; spot = b1[-1][4]; q = quote(p["exp"], p["k"]); bid = q[0] if q else None
     if bid: p["best"] = max(p["best"] or 0, bid); p["worst"] = min(p["worst"] or 9e9, bid)
-    why = None
-    if sg * (spot - p["stop"]) <= 0: why = "chart stop"
-    elif R["exit"] == "levels" and sg * (spot - p["target"]) >= 0: why = "stock target reached"
-    elif R["exit"] == "premium" and bid and bid >= p["take"]: why = "premium target"
-    elif bid and bid <= p["cut"]: why = "premium stop"
-    elif R["flat_by"] and (now.hour, now.minute) >= R["flat_by"]: why = "end of day"
-    elif now.date().isoformat() >= p["exp"] and (now.hour, now.minute) >= (14, 45): why = "expiry day"
+    why = "chart stop" if sg * (spot - p["stop"]) <= 0 else "premium target" if bid and bid >= p["take"] else "premium stop" if bid and bid <= p["cut"] else \
+          "expiry day" if now.date().isoformat() >= p["exp"] and (now.hour, now.minute) >= (14, 45) else None
     if why:
-        px = bid or 0.0; p.update(exit=px, closed=now.isoformat(timespec="seconds"), pl=round((px - p["fill"]) * 100 - 2 * FEE, 2))
+        px = bid or 0.0; p.update(exit=px, closed=iso(now), pl=round((px - p["fill"]) * 100 - 2 * FEE, 2), stock_out=spot)
         ev(tr, ACTIVE, EXIT, now, why, exit=px, pl=p["pl"], stock=spot)
     return tr
 
 
 def close_day(tr, now):
-    """End of the session: a track that never got a trigger is EXPIRED; a refused entry is REJECTED; a break with no valid entry is MISSED."""
+    """End of the session for a track with no position: EXPIRED (no trigger), REJECTED (a rule refused the entry) or MISSED (an execution failure)."""
     if tr["state"] in FINAL or tr["state"] == ACTIVE: return tr
-    T = tr["times"]
-    if T.get("rejected") == "quote is stale": ev(tr, tr["state"], MISSED, now, "the break came but the option quote was stale (data)")
-    elif "rejected" in T: ev(tr, tr["state"], REJECTED, now, T["rejected"])
-    elif "signal" in T: ev(tr, tr["state"], MISSED, now, "the break came but no valid entry followed (no retest, or back through the level)")
+    T = tr["times"]; r = T.get("refused")
+    if r and "stale" in r: ev(tr, tr["state"], MISSED, now, "the break came but the " + r + " (data)")
+    elif r: ev(tr, tr["state"], REJECTED, now, r)
+    elif "signal" in T: ev(tr, tr["state"], MISSED, now, "the break came but no valid entry followed (back through the level before it could be taken)")
     else: ev(tr, tr["state"], EXPIRED, now, "no trigger today" + ("" if "touch" not in T else " (price touched the level but the break was not confirmed)"))
     return tr
 
 
-def live_tick(st, plans, market, now, equity, bars_fn, chain_fn, quote_fn, record, R):
-    """The live wrapper: one call a minute from the control's loop, AFTER the control has done its own work. It keeps its own state in
-    st['v1x'] (never the control's), writes each state change with record(), and sends nothing.
-    bars_fn(sym, fine) -> today's regular-session bars (5-minute when fine is False, 1-minute when True): only stocks that are near
-    the trigger or in a position are read at 1 minute, so a quiet day costs no extra requests.
-    chain_fn(sym, right) -> [(expiry, strike)] (kept for the day); quote_fn(sym, expiry, strike, right) -> (bid, ask, time) or None."""
-    day = now.date().isoformat(); S = st.setdefault("v1x", {})
-    if S.get("day") != day:
-        S.update(day=day, tracks={}, chains={}); S.setdefault("open", {})
-    def one(sym, tr, plan_m15, earn):
-        right = "C" if plan_m15["direction"] == "CALLS" else "P"; fine = tr["state"] in (WAIT, READY, ACTIVE)
-        b = bars_fn(sym, fine)
-        if not b: return
-        if not fine: b = [x for x in b]                                 # 5-minute bars are enough to see the approach; step() only needs the last close here
-        if tr["state"] in (WAIT, READY) and sym not in S["chains"]: S["chains"][sym] = chain_fn(sym, right)
-        n = len(tr["events"])
-        step(tr, now, b, market, [tuple(x) for x in S["chains"].get(sym, [])], lambda e, k: quote_fn(sym, e, k, right), earn, equity, R)
-        if (now.hour, now.minute) >= (15, 0): close_day(tr, now)
-        for e in tr["events"][n:]: record(dict(kind="v1x", track=R["name"], sym=sym, day=tr.get("day", day), event=e, plan=plan_m15, pos=tr["pos"], times=tr["times"]))
-    for sym, tr in list(S["open"].items()):                              # positions carried from an earlier day
-        one(sym, tr, tr["plan"], None)
-        if tr["state"] == EXIT: S["open"].pop(sym)
-    for sym, p in plans.items():
-        if sym in S["open"]: continue
-        tr = S["tracks"].get(sym)
-        if tr is None:
-            tr = S["tracks"][sym] = new_track(sym, p, R, now); tr["day"] = day
-            record(dict(kind="v1x", track=R["name"], sym=sym, day=day, event=tr["events"][0], plan=tr["plan"], pos=None, times={}))
-        if tr["state"] in FINAL: continue
-        one(sym, tr, tr["plan"], (p.get("daily") or {}).get("earnings"))
-        if tr["state"] == ACTIVE and (now.hour, now.minute) >= (15, 0): S["open"][sym] = tr
-    for tr in list(S["tracks"].values()) + list(S["open"].values()):       # the state file is JSON: no datetime objects, no bulky candidate lists
-        tr.pop("candidates", None)
-        if tr.get("contract") and not isinstance(tr["contract"].get("t"), (str, type(None))): tr["contract"] = dict(tr["contract"], t=tr["contract"]["t"].isoformat())
-    return S
+def twin(parent, pid, now, io, equity, R):
+    """The randomized control for one paper entry: a random stock from io['pool'](), the same side, the same minute, the same contract
+    rules and exits. Its chart stop is as many of ITS OWN 15-minute ATRs away as the parent's stop was from the parent's entry.
+    The choice is seeded by the entry itself, so a replay picks the same twin. -> an ACTIVE track, or None when no stock qualifies."""
+    p, m = parent["pos"], parent["plan"]; sg = 1 if m["direction"] == "CALLS" else -1; right = p["right"]
+    k = max(0.25, sg * (p["stock_in"] - m["stop"]) / m["atr"]); pool = sorted(s for s in io["pool"]() if s != parent["sym"]); random.Random(pid + R["name"]).shuffle(pool)
+    for n, sym in enumerate(pool[:8], 1):
+        try:
+            b1 = io["bars"](sym, True); a = io["atr"](sym)
+            if not b1 or not a or (now - b1[-1][0]).total_seconds() > 600: continue
+            last = b1[-1][4]; tm = dict(direction=m["direction"], trigger=last, atr=round(a, 4), stop=round(last - sg * k * a, 2))
+            c, _ = preselect(tm, io["chain"](sym, right, last), lambda e, kk: io["quote"](sym, e, kk, right), io["earn"](sym), now.date(), equity, dict(R, strike_at="spot"), last)
+            if not fresh(c, now, R): continue
+        except Exception: continue
+        tw = dict(sym=sym, rules=R["name"] + "-twin", state=ACTIVE, plan=tm, source="random control", events=[], contract=None, times={}, parent=pid,
+                  pos=dict(exp=c["exp"], k=c["k"], right=right, fill=c["ask"], stop=tm["stop"], opened=iso(now), take=round(c["ask"] * R["take"], 2), cut=round(c["ask"] * R["cut"], 2),
+                           quote_age=round((now - c["t"]).total_seconds()), best=c["bid"], worst=c["bid"], stock_in=last, stop_atrs=round(k, 2)))
+        ev(tw, None, ACTIVE, now, f"random control for {parent['sym']} (stock {n} of the shuffled list)", fill=c["ask"], cost=round(c["ask"] * 100), stock=last)
+        return tw
+    return None
 
 
 def occ(sym, c): return f"{sym}{dt.date.fromisoformat(c['exp']):%y%m%d}{c['right']}{int(round(c['k'] * 1000)):08d}"
 
 
+def rollover(S, R, record, when):
+    """A new day (or the end of a replay): give every unfinished track of the day before its final state; carry open positions."""
+    for sym, tr in S.get("tracks", {}).items():
+        if tr["state"] == ACTIVE: S.setdefault("open", {})[sym] = tr
+        elif tr["state"] not in FINAL:
+            close_day(tr, when); record(dict(kind="v1x", track=R["name"], sym=sym, day=S.get("day"), event=tr["events"][-1], plan=tr["plan"], pos=None, times=tr["times"]))
+    S["tracks"] = {}
+
+
+def live_tick(st, plans, market, now, equity, io, record, tracks):
+    """The live wrapper: one call a minute from the control's loop, AFTER the control has done its own work. It keeps its own state in
+    st['v1x'] (never the control's), writes each state change with record(kind='v1x'), and sends nothing.
+    io = dict of data functions (the live loop and the replay supply the same six):
+      bars(sym, fine) -> today's regular-session bars (5-minute when fine is False, 1-minute when True)
+      chain(sym, right, ref) -> [(expiry, strike)] near price ref · quote(sym, expiry, strike, right) -> (bid, ask, time) or None
+      pool() -> the stocks a twin may be drawn from · atr(sym) -> its 15-minute ATR · earn(sym) -> next earnings day or None
+    Only stocks near the trigger or in a position are read at 1 minute and quoted, so a quiet day costs almost nothing.
+    One stock's failure never stops the others; failures are counted in st['v1x']['errors']."""
+    day = now.date().isoformat(); V = st.setdefault("v1x", {}); memo = {}; errs = V.setdefault("errors", [])
+    if V.get("day") != day:
+        prev = V.get("day")
+        for R in tracks:
+            S = V.setdefault("tracks", {}).setdefault(R["name"], {})
+            if prev: rollover(S, R, record, dt.datetime.fromisoformat(prev + "T15:00:00").replace(tzinfo=now.tzinfo))
+            S["day"] = day
+        V.update(day=day, chains={}); del errs[:-20]
+    def get(kind, *a):
+        if (kind,) + a not in memo: memo[(kind,) + a] = io[kind](*a)
+        return memo[(kind,) + a]
+    def chain(sym, right, ref):
+        if f"{sym}:{right}" not in V["chains"]: V["chains"][f"{sym}:{right}"] = [list(x) for x in io["chain"](sym, right, ref)]
+        return [tuple(x) for x in V["chains"][f"{sym}:{right}"]]
+    mio = dict(io, bars=lambda s, f: get("bars", s, f), chain=chain, quote=lambda s, e, k, r: get("quote", s, e, k, r), atr=lambda s: get("atr", s), earn=lambda s: get("earn", s))
+    def rec(R, sym, tr, n, track=None):
+        for e in tr["events"][n:]: record(dict(kind="v1x", track=track or R["name"], sym=sym, day=day, event=e, plan=tr["plan"], pos=tr["pos"], times=tr["times"], parent=tr.get("parent")))
+    def one(R, S, sym, tr, earn):
+        m = tr["plan"]; right = "C" if m["direction"] == "CALLS" else "P"; n = len(tr["events"]); had = tr["pos"] is not None
+        fine = tr["state"] in (WAIT, READY, ACTIVE); b = get("bars", sym, fine)
+        if not b: return
+        need = fine or (R["open_check"] and "open_check" not in tr["times"])
+        step(tr, now, b, market, chain(sym, right, m["trigger"]) if need and tr["state"] != ACTIVE else [], lambda e, k: get("quote", sym, e, k, right), earn, equity, R)
+        rec(R, sym, tr, n)
+        if tr["pos"] is not None and not had:                                 # a fresh paper entry: draw its random control now, at the same minute
+            pid = f"{day}:{sym}"; tw = twin(tr, pid, now, mio, equity, R)
+            if tw: S.setdefault("twins", {})[pid] = tw; rec(R, tw["sym"], tw, 0, R["name"] + "-twin")
+            else: record(dict(kind="v1x", track=R["name"] + "-twin", sym=None, day=day, parent=pid, event=dict(t=iso(now), frm=None, to=None, why="no random control found (no listed stock passed the contract rules at this minute)")))
+    for R in tracks:
+        S = V["tracks"].setdefault(R["name"], {"day": day}); S.setdefault("tracks", {}); S.setdefault("open", {}); S.setdefault("twins", {})
+        for sym, tr in list(S["open"].items()):                               # positions carried from an earlier day
+            try: one(R, S, sym, tr, None)
+            except Exception as ex: errs.append([iso(now), R["name"], sym, str(ex)[:120]])
+            if tr["state"] == EXIT: S["open"].pop(sym)
+        for pid, tw in list(S["twins"].items()):                              # open random controls
+            try:
+                n = len(tw["events"]); b = get("bars", tw["sym"], True)
+                if b: manage(tw, now, b, lambda e, k: get("quote", tw["sym"], e, k, tw["pos"]["right"]), R); rec(R, tw["sym"], tw, n, R["name"] + "-twin")
+            except Exception as ex: errs.append([iso(now), R["name"] + "-twin", tw["sym"], str(ex)[:120]])
+            if tw["state"] == EXIT: S["twins"].pop(pid)
+        for sym, p in plans.items():
+            if sym in S["open"]: continue
+            tr = S["tracks"].get(sym)
+            try:
+                if tr is None:
+                    tr = S["tracks"][sym] = new_track(sym, p, R, now); tr["day"] = day; rec(R, sym, tr, 0)
+                if tr["state"] not in FINAL: one(R, S, sym, tr, (p.get("daily") or {}).get("earnings"))
+            except Exception as ex: errs.append([iso(now), R["name"], sym, str(ex)[:120]])
+    for R in tracks:                                                          # the state file is JSON: no datetime objects, no bulky candidate lists
+        S = V["tracks"][R["name"]]
+        for tr in list(S["tracks"].values()) + list(S["open"].values()) + list(S["twins"].values()):
+            tr.pop("candidates", None)
+            if tr.get("contract") and not isinstance(tr["contract"].get("t"), (str, type(None))): tr["contract"] = dict(tr["contract"], t=tr["contract"]["t"].isoformat())
+    return V
+
+
 def selftest():
-    import ledger_v1 as L
+    import json, ledger_v1 as L
     CT = L.CT; t0 = dt.datetime(2026, 12, 1, 8, 30, tzinfo=CT); day = t0.date()
     m = dict(direction="CALLS", trigger=100.0, atr=1.0, stop=99.0, targets=[102.0, 103.0], chase=100.25); plan = dict(complete=True, source=dict(type="level"), m15=m)
-    flat = [(t0 + M(i), 98.0, 98.1, 97.9, 98.0, 100) for i in range(10)]
+    flat = [(t0 + M(i), 97.0, 97.1, 96.9, 97.0, 100) for i in range(10)]
     near = [(t0 + M(10 + i), 99.6, 99.8, 99.5, 99.7, 100) for i in range(5)]
     brk = [(t0 + M(15 + i), 99.9, 100.2, 99.9, 100.1 + 0.02 * i, 500) for i in range(5)]
-    chain = [("2026-12-04", 99.0), ("2026-12-04", 100.0), ("2026-12-04", 101.0)]
+    chain = [("2026-12-04", 99.0), ("2026-12-04", 100.0), ("2026-12-04", 101.0), ("2026-12-08", 100.0)]
     def q(now, bid=2.0, ask=2.1): return lambda e, k: (bid, ask, now - dt.timedelta(seconds=30))
-    def run(bars, R=CONTROL, market="MIXED", quote=q, upto=None):
+    def run(bars, R=CONTROL, market="MIXED", quote=q):
         tr = new_track("X", plan, R, t0 - M(90))
         for n in range(1, len(bars) + 1):
             now = bars[n - 1][0] + M(1); step(tr, now, bars[:n], market, chain, quote(now), None, 15000, R)
         return tr
-    # parity with the live code: the same confirmation answer on every close of the made-up day
+    seq = lambda tr: [e["to"] for e in tr["events"] if e["frm"] != e["to"]]
+    # parity with the live code: the same confirmation answer on every close of the made-up day, and the same contract codes
     b1 = flat + near + brk + [(t0 + M(20 + i), 100.3, 100.9, 100.2, 100.8, 400) for i in range(5)]
     for n in range(5, len(b1) + 1, 5):
         now = b1[n - 1][0] + M(1); mine = confirm(agg(b1[:n], 5), m, now, CONTROL)[0]; live = L.trigger_state(agg(b1[:n], 5), dict(m15=m), now)[0]
         assert live == {"WAITING": "TRIGGER_WAITING", "INSIDE": "TRIGGER_CONFIRMED", "PAST": "CHASE_EXCEEDED"}[mine], (n, mine, live)
+    assert agg(agg(b1, 5), 5) == agg(b1, 5)                                   # 5-minute bars pass through unchanged
     o = dict(exp="2026-12-04", k=100, bid=1.5, ask=1.6); assert contract_codes(o, None, day, 12000, CONTROL) == L.contract_codes(dict(o, right="C"), None, day, 12000) == []
     o = dict(exp="2026-12-04", k=100, bid=4.4, ask=4.5); assert contract_codes(o, None, day, 12000, CONTROL) == L.contract_codes(dict(o, right="C"), None, day, 12000) == ["COST_FAIL", "RISK_FAIL"]
-    # the whole lifecycle: WATCH -> WAIT -> READY -> NOW -> ACTIVE -> EXIT
+    asked = []; preselect(m, chain, lambda e, k: (asked.append((e, k)), (4.4, 4.5, t0))[1], None, day, 15000, CONTROL, 100.0); assert asked == [("2026-12-04", 100.0)]   # too dear: one quote, then stop
+    # the whole lifecycle: WATCH -> WAIT -> READY -> NOW -> ACTIVE -> EXIT, with the contract chosen before the entry
     win = flat + near + brk + [(t0 + M(20), 100.2, 100.5, 100.1, 100.4, 300)]
     tr = run(win, quote=lambda now: (lambda e, k: (3.3, 3.4, now) if now >= t0 + M(21) else (2.0, 2.1, now)))
-    assert [e["to"] for e in tr["events"] if e["frm"] != e["to"]] == [WATCH, WAIT, READY, NOW, ACTIVE, EXIT], [(e["frm"], e["to"], e["why"]) for e in tr["events"]]
+    assert seq(tr) == [WATCH, WAIT, READY, NOW, ACTIVE, EXIT], [(e["frm"], e["to"], e["why"]) for e in tr["events"]]
     assert tr["pos"]["fill"] == 2.1 and tr["events"][-1]["why"] == "premium target" and tr["pos"]["pl"] == round((3.3 - 2.1) * 100 - 1.32, 2) and tr["pos"]["quote_age"] == 0
-    assert tr["contract"]["k"] == 100.0 and tr["times"]["touch"] and tr["times"]["ready"] < tr["pos"]["opened"]          # the contract was chosen before the entry
-    # MISSED = execution: the confirming bar closes past the window
+    assert tr["contract"]["k"] == 100.0 and tr["times"]["touch"] and tr["times"]["ready"] <= tr["pos"]["opened"]
+    # MISSED = execution: the confirming bar closes past the window, or the day opens past it
     fast = flat + near + [(t0 + M(15 + i), 100.0, 100.9, 100.0, 100.5 + 0.1 * i, 900) for i in range(5)]
     tr = close_day(run(fast), t0 + M(390)); assert tr["state"] == MISSED and "ran past" in tr["events"][-1]["why"]
     gapd = [(t0 + M(i), 101.0, 101.2, 100.9, 101.1, 500) for i in range(6)]
@@ -281,38 +339,51 @@ def selftest():
     tr = close_day(run(flat + near + brk, market="BEARISH"), t0 + M(390)); assert tr["state"] == REJECTED and "market BEARISH" in tr["events"][-1]["why"]
     tr = close_day(run(flat + near + brk, quote=lambda now: q(now, 5.0, 5.2)), t0 + M(390)); assert tr["state"] == REJECTED and "COST_FAIL" in tr["events"][-1]["why"]
     assert any(e["why"].startswith("entry refused") for e in tr["events"]) and all(e["to"] != NOW for e in tr["events"])
-    # EXPIRED = nothing to take; and a stale quote can never become an entry
-    tr = close_day(run(flat), t0 + M(390)); assert tr["state"] == EXPIRED and all(e["to"] not in (READY, NOW) for e in tr["events"])
-    tr = close_day(run(flat + near + brk, quote=lambda now: (lambda e, k: (2.0, 2.1, now - M(30)))), t0 + M(390)); assert tr["state"] == MISSED and "stale" in tr["events"][-1]["why"]
-    # track 1.1x: a strong break far past the old window is TAKEN and tagged with its distance band; a contract over the limit is refused at the pre-check
-    tr = run(fast, X11); assert tr["state"] == ACTIVE and tr["pos"]["band"] == "0.25-1" and tr["pos"]["stock_for_take"] == round(tr["pos"]["stock_in"] + 2.1, 2), tr["events"][-1]
-    tr = run(fast, X11, quote=lambda now: q(now, 5.0, 5.2)); assert tr["state"] == REJECTED and tr["events"][-1]["why"].startswith("not tradable today") and tr["events"][-1]["cheapest"] == 520 and tr["events"][-1]["t"][11:16] == "08:31"
-    tr = close_day(run(gapd, X11), t0 + M(390)); assert tr["state"] != MISSED and all(e["to"] != NOW for e in tr["events"] if e["t"][11:16] <= "08:35")    # the 08:30 bar cannot confirm; a gap waits
+    # EXPIRED = nothing to take; stale data is an execution failure and can never become an entry; READY does not flap
+    tr = close_day(run(flat), t0 + M(390)); assert tr["state"] == EXPIRED and seq(tr) == [WATCH, EXPIRED]
+    tr = close_day(run(flat + near + brk, quote=lambda now: (lambda e, k: (2.0, 2.1, now - M(30)))), t0 + M(390)); assert tr["state"] == MISSED and "option quote is stale" in tr["events"][-1]["why"]
+    wob = flat + near + [(t0 + M(15 + i), 99.6, 99.7, 98.9 if i % 2 else 99.6, 99.0 if i % 2 else 99.7, 100) for i in range(8)]
+    tr = run(wob); assert sum(1 for e in tr["events"] if e["to"] == READY) == 1 and tr["state"] == READY
+    # track 1.1x: a strong break far past the old window is TAKEN and tagged; the open check is a label and never ends the plan;
+    # a contract over the limit is refused AT THE BREAK (deliberate); the 08:30 bar cannot confirm, a gap waits for a later bar
+    tr = run(fast, X11); assert tr["state"] == ACTIVE and tr["pos"]["band"] == "0.25-1" and tr["pos"]["stock_for_take"] == round(tr["pos"]["stock_in"] + 2.1, 2) and tr["times"]["open_check"] == "fits"
+    tr = close_day(run(fast, X11, quote=lambda now: q(now, 5.0, 5.2)), t0 + M(390)); assert tr["state"] == REJECTED and "COST_FAIL" in tr["events"][-1]["why"] and tr["times"]["open_check"] == "COST_FAIL,RISK_FAIL"
+    cheap_later = lambda now: (lambda e, k: (5.0, 5.2, now) if now < t0 + M(12) else (2.0, 2.1, now))
+    tr = run(fast, X11, quote=cheap_later); assert tr["state"] == ACTIVE and tr["times"]["open_check"] != "fits"       # refused at the open, tradable later: still taken
+    tr = run(fast, X11R, quote=lambda now: q(now, 5.0, 5.2)); assert tr["state"] == ACTIVE and tr["pos"]["fill"] == 5.2    # research track: no dollar limit
+    tr = close_day(run(gapd, X11), t0 + M(390)); assert tr["state"] == EXPIRED and all(e["to"] != NOW for e in tr["events"])
     late = gapd + [(t0 + M(6 + i), 101.1, 101.6, 101.0, 101.5, 900) for i in range(4)]
     tr = run(late, X11); assert tr["state"] == ACTIVE and tr["pos"]["opened"][11:16] == "08:40" and tr["pos"]["band"] == "1-2", [(e["t"][11:16], e["to"], e["why"]) for e in tr["events"]]
-    # break, retest and hold: no entry on the break itself; entry on the 1-minute bar that comes back to the level and closes above it
-    RT = dict(CONTROL, name="x-retest", entry="retest", missed_final=False, strike_at="trigger")
-    back = flat + near + [(t0 + M(15 + i), 100.0, 100.9, 100.0, 100.5 + 0.1 * i, 900) for i in range(5)] + [(t0 + M(20), 100.8, 100.9, 100.6, 100.7, 300), (t0 + M(21), 100.7, 100.7, 100.1, 100.3, 300)]
-    tr = run(back, RT); assert tr["state"] == ACTIVE and tr["pos"]["opened"][11:16] == "08:52", (tr["state"], [(e["t"][11:16], e["to"], e["why"]) for e in tr["events"]])
-    tr = close_day(run(back[:-1], RT), t0 + M(390)); assert tr["state"] == MISSED and "no retest" in tr["events"][-1]["why"]
-    # exits by stock levels: out at the stock target, not at a premium number
-    LV = dict(CONTROL, name="x-levels", exit="levels")
-    tr = run(win + [(t0 + M(21), 100.4, 102.1, 100.4, 102.0, 300)], LV, quote=lambda now: q(now, 2.0, 2.1)); assert tr["state"] == EXIT and tr["events"][-1]["why"] == "stock target reached"
-    tr = run(win + [(t0 + M(21), 100.4, 100.4, 98.8, 98.9, 300)], LV); assert tr["state"] == EXIT and tr["events"][-1]["why"] == "chart stop"
-    wob = flat + near + [(t0 + M(15 + i), 99.6, 99.7, 98.9 if i % 2 else 99.6, 99.0 if i % 2 else 99.7, 100) for i in range(8)]     # price wobbles 0.3 .. 1.0 ATR under the trigger
-    tr = run(wob); assert sum(1 for e in tr["events"] if e["to"] == READY) == 1 and tr["state"] == READY, [(e["to"], e["why"]) for e in tr["events"]]
     assert new_track("X", dict(complete=False), CONTROL, t0)["state"] == REJECTED
-    # the live wrapper: its own state, one record for each state change, 1-minute bars only when near the trigger, nothing sent
-    st = {}; rec = []; asked = []
-    def bars_fn(sym, fine): asked.append(fine); return win[:bars_fn.n]
-    for n in range(1, len(win) + 1):
-        bars_fn.n = n; now = win[n - 1][0] + M(1)
-        live_tick(st, {"X": plan}, "MIXED", now, 15000, bars_fn, lambda s_, r_: chain, lambda s_, e, k, r_: (3.3, 3.4, now) if now >= t0 + M(21) else (2.0, 2.1, now), rec.append, CONTROL)
-    seq = [r["event"]["to"] for r in rec if r["event"]["frm"] != r["event"]["to"]]
-    assert seq == [WATCH, WAIT, READY, NOW, ACTIVE, EXIT] and all(r["kind"] == "v1x" and r["track"] == "1.0-control" for r in rec), seq
-    assert asked[0] is False and asked[-1] is True and set(st) == {"v1x"} and st["v1x"]["tracks"]["X"]["pos"]["pl"] > 0
-    live_tick(st, {"X": plan}, "MIXED", win[-1][0] + M(2), 15000, bars_fn, None, None, rec.append, CONTROL); assert len(rec) == len(seq)       # a finished track is left alone
-    import json; json.dumps(st); json.dumps(rec, default=str)                                                                              # state and records are JSON-safe
+    # the live wrapper, called the way the server calls it: from 08:35, two tracks, a chain fetched once, 5-minute bars while only watching,
+    # a twin for each entry, a position carried to the next day, final states written at the day change, a JSON-safe state, one bad stock isolated
+    st = {}; rec = []; calls = dict(chain=0, fine=0, coarse=0); other = [(b[0], b[1] - 50, b[2] - 50, b[3] - 50, b[4] - 50, b[5]) for b in win]
+    def io_for(n, now, bid, ask):
+        def bars(sym, fine):
+            calls["fine" if fine else "coarse"] += 1
+            if sym == "BAD": raise RuntimeError("no data")
+            src = win if sym == "X" else other
+            return agg(src[:n], 1 if fine else 5)
+        def ch(sym, right, ref): calls["chain"] += 1; return chain if sym == "X" else [("2026-12-04", 50.0), ("2026-12-04", 49.0)]
+        return dict(bars=bars, chain=ch, quote=lambda s, e, k, r: (bid, ask, now), pool=lambda: ["X", "TWN", "BAD"], atr=lambda s: 0.5, earn=lambda s: None)
+    plans = {"X": plan, "BAD": dict(complete=True, source=dict(type="level"), m15=dict(m, trigger=10.0))}
+    for n in range(6, len(win) + 1):                                         # 08:36 onward, as the server loop does
+        now = win[n - 1][0] + M(1); live_tick(st, plans, "MIXED", now, 15000, io_for(n, now, 2.0, 2.1), rec.append, [X11, X11R])
+    S = st["v1x"]["tracks"]["1.1x"]; tx = S["tracks"]["X"]
+    assert tx["state"] == ACTIVE and seq(tx)[:5] == [WATCH, WAIT, READY, NOW, ACTIVE] and calls["chain"] == 2, (seq(tx), calls)     # one chain a stock and side a day, shared by both tracks (X and the twin)
+    tw = S["twins"]["2026-12-01:X"]; assert tw["sym"] == "TWN" and tw["pos"]["stop_atrs"] == round((tx["pos"]["stock_in"] - 99.0) / 1.0, 2) and tw["pos"]["stop"] == round(tw["pos"]["stock_in"] - tw["pos"]["stop_atrs"] * 0.5, 2)
+    assert st["v1x"]["tracks"]["1.1x-research"]["tracks"]["X"]["state"] == ACTIVE and any(e[2] == "BAD" for e in st["v1x"]["errors"]) and st["v1x"]["tracks"]["1.1x"]["tracks"]["BAD"]["state"] == WATCH
+    json.loads(json.dumps(st)); st = json.loads(json.dumps(st))               # the state survives the round trip through the state file
+    d2 = t0 + dt.timedelta(days=1); bars2 = [(d2 + M(i), 100.4, 100.5, 100.3, 100.4, 100) for i in range(8)]; n_before = len(rec)
+    for n in range(6, 9):
+        now = bars2[n - 1][0] + M(1)
+        io2 = dict(bars=lambda s, f: bars2[:n] if s in ("X", "TWN") else [], chain=lambda *a: chain, quote=lambda s, e, k, r: (3.3, 3.4, now), pool=lambda: [], atr=lambda s: 0.5, earn=lambda s: None)
+        live_tick(st, {}, "MIXED", now, 15000, io2, rec.append, [X11, X11R])
+    S = st["v1x"]["tracks"]["1.1x"]; new = rec[n_before:]
+    assert not S["open"] and not S["twins"] and not S["tracks"], S                                           # the carried position and its twin were closed on day 2
+    assert sum(1 for r in new if r["event"]["to"] == EXIT and r["track"] == "1.1x") == 1 and sum(1 for r in new if r["event"]["to"] == EXIT and r["track"] == "1.1x-twin") == 1
+    assert any(r["sym"] == "BAD" and r["event"]["to"] == EXPIRED and r["day"] == "2026-12-01" for r in new)   # day 1's unfinished track got its final state at the day change
+    assert all(r["kind"] == "v1x" for r in rec) and json.dumps(rec, default=str) and json.dumps(st)
     print("v1x ok")
 
 
