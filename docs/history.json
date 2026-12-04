@@ -2005,7 +2005,7 @@
  },
  {
   "date": "2026-12-04",
-  "vix": 20.010000228881836,
+  "vix": 21.06999969482422,
   "regime": "ELEVATED",
   "vix_fires": false,
   "F": [],
@@ -2014,13 +2014,11 @@
    "HPQ",
    "MRNA",
    "U",
-   "MRK",
    "BMY",
-   "OKTA"
+   "OKTA",
+   "DOCU"
   ],
-  "C": [
-   "HPQ"
-  ],
+  "C": [],
   "S": [
    "ORCL",
    "COIN"
