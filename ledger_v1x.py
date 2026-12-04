@@ -158,6 +158,9 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
     if st == WATCH and near: ev(tr, WATCH, WAIT, now, f"price is {max(dist, 0):.1f} ATR from the trigger"); st = WAIT
     if st not in (WAIT, READY): return tr
     c, seen = preselect(m, chain, quote, earn, now.date(), equity, R, last); tr["contract"] = c; tr["candidates"] = seen
+    cand = c or min((o for o in seen if o.get("ask")), key=lambda o: o["ask"], default=None)      # the contract it would take, or the cheapest one it looked at
+    if touched is not None and "ask_first" not in T and cand and cand.get("ask"):   # the REAL ask when the level was first reached: no price history can give this later
+        T["ask_first"] = cand["ask"]; T["ask_first_t"] = iso(now)
     gate = blocked(market, m["direction"]); hard = gate and R.get("market_gate") != "tag"          # "tag": the market read is recorded, never a reason to refuse
     why_not = ("market " + str(market)) if hard else ("no eligible contract: " + ",".join(sorted({x for o in seen for x in o["codes"]}) or ["NONE_LISTED"])) if not c else \
               "option quote is stale" if not fresh(c, now, R) else "price data is stale" if data_age > 600 else None
@@ -173,14 +176,35 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
             past = round(sg * (last - m["trigger"]) / m["atr"], 2)
             tr["pos"] = dict(exp=c["exp"], k=c["k"], right=c["right"], fill=c["ask"], stop=m["stop"], opened=iso(now), take=round(c["ask"] * R["take"], 2), cut=round(c["ask"] * R["cut"], 2),
                              quote_age=round((now - c["t"]).total_seconds()), data_age=round(data_age), best=c["bid"], worst=c["bid"],
-                             past_atr=past, band=band(past), stock_in=last, stock_for_take=round(last + sg * c["ask"], 2), market=market, market_against=gate)
+                             past_atr=past, band=band(past), stock_in=last, stock_for_take=round(last + sg * c["ask"], 2), market=market, market_against=gate,
+                             tags=entry_tags(m, sg, last, b1, c, T, now))
             ev(tr, READY, NOW, now, "entry condition met", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, band=band(past), market=market, market_against=gate); ev(tr, NOW, ACTIVE, now, "paper position open")
         elif "refused" not in T:                                              # the trigger came and something was not in place: logged once, with the reason
-            T["refused"] = why_not or "not ready"; tr["events"].append(dict(t=iso(now), frm=st, to=st, why="entry refused: " + T["refused"]))
+            T["refused"] = why_not or "not ready"; tr["events"].append(dict(t=iso(now), frm=st, to=st, why="entry refused: " + T["refused"], tags=entry_tags(m, sg, last, b1, cand, T, now)))
     elif code == "PAST" and R["missed_final"] and not hard:
         gap = sg * (b1[0][1] - m["trigger"]) > R["window_atr"] * m["atr"]
         ev(tr, st, MISSED, now, "opened beyond the entry window (gap)" if gap else "ran past the entry window before a bar closed inside it", stock=last)
     return tr
+
+
+def entry_tags(m, sg, last, b1, c, T, now):
+    """What is written down at every entry and at every refused entry (owner, 2026-12-04: entry ranges). TAGS, NEVER GATES: on 47,000
+    past breaks no entry zone took better trades than it refused (research repo, thesis/firstwin/entryzone), so nothing here decides.
+    dist, dist_pct   how far past the level the entry is, in dollars and in % of the level
+    in_old_window    would the control's 0.25 ATR window have allowed it
+    rr_plan          what is left to the plan's far target against the distance to the plan's stop
+    gap_open         the day opened past the level
+    mins_from_touch  minutes since price first traded at the level today
+    ask_first, ask_mult   the contract's real ask when the level was first reached, and today's ask as a multiple of it
+    Distances in the stock's own 15-minute range or in its daily range can be rebuilt later from public bars; the asks cannot."""
+    d = sg * (last - m["trigger"]); risk = sg * (last - m["stop"]); tg = m.get("targets") or []
+    t0 = dt.datetime.fromisoformat(T["touch"]) if T.get("touch") else None
+    return dict(dist=round(d, 2), dist_pct=round(100 * d / m["trigger"], 3), in_old_window=d <= 0.25 * m["atr"],
+                rr_plan=round(sg * (tg[-1] - last) / risk, 2) if tg and risk > 0 else None,
+                gap_open=bool(b1) and sg * (b1[0][1] - m["trigger"]) > 0,
+                mins_from_touch=None if t0 is None else round((now - t0).total_seconds() / 60),
+                ask_first=T.get("ask_first"), ask_first_t=T.get("ask_first_t"),
+                ask_mult=round(c["ask"] / T["ask_first"], 3) if c and c.get("ask") and T.get("ask_first") else None)
 
 
 def manage(tr, now, b1, quote, R):
@@ -376,6 +400,15 @@ def selftest():
     late = gapd + [(t0 + M(6 + i), 101.1, 101.6, 101.0, 101.5, 900) for i in range(4)]
     tr = run(late, X11); assert tr["state"] == ACTIVE and tr["pos"]["opened"][11:16] == "08:40" and tr["pos"]["band"] == "1-2", [(e["t"][11:16], e["to"], e["why"]) for e in tr["events"]]
     assert new_track("X", dict(complete=False), CONTROL, t0)["state"] == REJECTED
+    # entry tags: written at every entry and every refused entry; they never decide anything
+    tr = run(fast, X11); g = tr["pos"]["tags"]
+    assert g["in_old_window"] is False and g["dist"] == round(tr["pos"]["stock_in"] - 100.0, 2) and g["dist_pct"] == round(g["dist"], 3) and g["gap_open"] is False, g
+    assert g["rr_plan"] == round((103.0 - tr["pos"]["stock_in"]) / (tr["pos"]["stock_in"] - 99.0), 2) and g["ask_first"] == 2.1 and g["ask_mult"] == 1.0 and g["mins_from_touch"] >= 0, g
+    tr = run(fast, X11, quote=cheap_later); g = tr["pos"]["tags"]; assert g["ask_first"] in (5.2, 2.1) and g["ask_mult"] == round(2.1 / g["ask_first"], 3), g
+    tr = run(late, X11); assert tr["pos"]["tags"]["gap_open"] is True                                                            # the day opened past the level
+    tr = close_day(run(fast, X11, quote=lambda now: q(now, 5.0, 5.2)), t0 + M(390)); rf = next(e for e in tr["events"] if e["why"].startswith("entry refused"))
+    assert rf["tags"]["in_old_window"] is False and rf["tags"]["ask_first"] == 5.2 and rf["tags"]["ask_mult"] == 1.0 and rf["tags"]["dist"] > 0   # a refused entry carries the same tags, with the ask of the contract that was too dear
+    a0, b0 = run(win, CONTROL), run(win, X11); assert a0["pos"]["tags"]["in_old_window"] is True and {k: v for k, v in a0["pos"].items() if k != "tags"}.keys() == {k: v for k, v in b0["pos"].items() if k != "tags"}.keys()
     # the market gate as a tag (1.1x-gate-tag): the same break with the market against it is TAKEN and tagged; 1.1x itself still refuses it;
     # with the market on its side the two tracks do the same thing
     tr = run(fast, X11T, market="BEARISH"); assert tr["state"] == ACTIVE and tr["pos"]["market_against"] is True and tr["pos"]["market"] == "BEARISH", tr["events"][-1]
