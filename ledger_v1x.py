@@ -44,6 +44,11 @@ CONTROL = dict(name="1.0-control", bar=5, first_check=(8, 35), last_entry=(15, 0
 X11 = dict(CONTROL, name="1.1x", strike_at="trigger", ready_atr=2.0, open_check=True, skip_first_bar=True, window_atr=None, missed_final=False)
 # RESEARCH ONLY: the same track with no dollar limit on the contract. It shows what the $400 / $200 limits keep out. Never a trading rule.
 X11R = dict(X11, name="1.1x-research", max_cost=None, max_loss=None)
+# The same track with the market gate as a TAG, not a filter (owner, 2026-12-04). On 23,803 breaks the entries the gate blocked did no
+# worse than the ones it allowed (research repo, thesis/firstwin/engine): the gate only lowers the count. Every other rule is 1.1x's.
+# An entry the gate would have refused is taken and marked market_against=True, so 1.1x (gate refuses) and this track (gate tags) can be
+# compared trade by trade on paper. The original stays as it is.
+X11T = dict(X11, name="1.1x-gate-tag", market_gate="tag")
 BANDS = ((0.25, "0-0.25"), (1.0, "0.25-1"), (2.0, "1-2"), (4.0, "2-4"), (1e9, "over 4"))
 band = lambda d: next(lab for hi, lab in BANDS if d <= hi)
 iso = lambda t: t.isoformat(timespec="seconds")
@@ -153,12 +158,12 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
     if st == WATCH and near: ev(tr, WATCH, WAIT, now, f"price is {max(dist, 0):.1f} ATR from the trigger"); st = WAIT
     if st not in (WAIT, READY): return tr
     c, seen = preselect(m, chain, quote, earn, now.date(), equity, R, last); tr["contract"] = c; tr["candidates"] = seen
-    gate = blocked(market, m["direction"])
-    why_not = ("market " + str(market)) if gate else ("no eligible contract: " + ",".join(sorted({x for o in seen for x in o["codes"]}) or ["NONE_LISTED"])) if not c else \
+    gate = blocked(market, m["direction"]); hard = gate and R.get("market_gate") != "tag"          # "tag": the market read is recorded, never a reason to refuse
+    why_not = ("market " + str(market)) if hard else ("no eligible contract: " + ",".join(sorted({x for o in seen for x in o["codes"]}) or ["NONE_LISTED"])) if not c else \
               "option quote is stale" if not fresh(c, now, R) else "price data is stale" if data_age > 600 else None
     ready = why_not is None and dist <= (R["wait_atr"] if st == READY else R["ready_atr"])       # once READY it stays READY until price leaves the WAIT zone
     if st == WAIT and ready:
-        ev(tr, WAIT, READY, now, "contract eligible, quote fresh, market allows it", occ=occ(tr["sym"], c), ask=c["ask"]); st = READY; T.setdefault("ready", iso(now))
+        ev(tr, WAIT, READY, now, "contract eligible, quote fresh, market " + ("against it (tagged, not refused)" if gate else "allows it"), occ=occ(tr["sym"], c), ask=c["ask"]); st = READY; T.setdefault("ready", iso(now))
     elif st == READY and not ready: ev(tr, READY, WAIT, now, why_not or "price moved away from the trigger"); st = WAIT
     if (now.hour, now.minute) < R["first_check"] or (now.hour, now.minute) >= R["last_entry"]: return tr
     code, i = confirm(agg(b1, R["bar"]), m, now, R)
@@ -168,11 +173,11 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
             past = round(sg * (last - m["trigger"]) / m["atr"], 2)
             tr["pos"] = dict(exp=c["exp"], k=c["k"], right=c["right"], fill=c["ask"], stop=m["stop"], opened=iso(now), take=round(c["ask"] * R["take"], 2), cut=round(c["ask"] * R["cut"], 2),
                              quote_age=round((now - c["t"]).total_seconds()), data_age=round(data_age), best=c["bid"], worst=c["bid"],
-                             past_atr=past, band=band(past), stock_in=last, stock_for_take=round(last + sg * c["ask"], 2))
-            ev(tr, READY, NOW, now, "entry condition met", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, band=band(past)); ev(tr, NOW, ACTIVE, now, "paper position open")
+                             past_atr=past, band=band(past), stock_in=last, stock_for_take=round(last + sg * c["ask"], 2), market=market, market_against=gate)
+            ev(tr, READY, NOW, now, "entry condition met", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, band=band(past), market=market, market_against=gate); ev(tr, NOW, ACTIVE, now, "paper position open")
         elif "refused" not in T:                                              # the trigger came and something was not in place: logged once, with the reason
             T["refused"] = why_not or "not ready"; tr["events"].append(dict(t=iso(now), frm=st, to=st, why="entry refused: " + T["refused"]))
-    elif code == "PAST" and R["missed_final"] and not gate:
+    elif code == "PAST" and R["missed_final"] and not hard:
         gap = sg * (b1[0][1] - m["trigger"]) > R["window_atr"] * m["atr"]
         ev(tr, st, MISSED, now, "opened beyond the entry window (gap)" if gap else "ran past the entry window before a bar closed inside it", stock=last)
     return tr
@@ -371,6 +376,14 @@ def selftest():
     late = gapd + [(t0 + M(6 + i), 101.1, 101.6, 101.0, 101.5, 900) for i in range(4)]
     tr = run(late, X11); assert tr["state"] == ACTIVE and tr["pos"]["opened"][11:16] == "08:40" and tr["pos"]["band"] == "1-2", [(e["t"][11:16], e["to"], e["why"]) for e in tr["events"]]
     assert new_track("X", dict(complete=False), CONTROL, t0)["state"] == REJECTED
+    # the market gate as a tag (1.1x-gate-tag): the same break with the market against it is TAKEN and tagged; 1.1x itself still refuses it;
+    # with the market on its side the two tracks do the same thing
+    tr = run(fast, X11T, market="BEARISH"); assert tr["state"] == ACTIVE and tr["pos"]["market_against"] is True and tr["pos"]["market"] == "BEARISH", tr["events"][-1]
+    assert any("tagged, not refused" in e["why"] for e in tr["events"]) and next(e for e in tr["events"] if e["to"] == NOW)["market_against"] is True
+    tr = close_day(run(fast, X11, market="BEARISH"), t0 + M(390)); assert tr["state"] == REJECTED and "market BEARISH" in tr["events"][-1]["why"]
+    tr = close_day(run(fast, X11T, market="CHOPPY"), t0 + M(390)); assert tr["state"] == ACTIVE and tr["pos"]["market_against"] is True
+    a, b = run(fast, X11), run(fast, X11T); assert a["state"] == b["state"] == ACTIVE and b["pos"]["market_against"] is False and {k: v for k, v in a["pos"].items()} == {k: v for k, v in b["pos"].items()}
+    tr = close_day(run(fast, X11T, market="BEARISH", quote=lambda now: q(now, 5.0, 5.2)), t0 + M(390)); assert tr["state"] == REJECTED and "COST_FAIL" in tr["events"][-1]["why"]   # the dollar limits still hold
     # the live wrapper, called the way the server calls it: from 08:35, two tracks, a chain fetched once, 5-minute bars while only watching,
     # a twin for each entry, a position carried to the next day, final states written at the day change, a JSON-safe state, one bad stock isolated
     st = {}; rec = []; calls = dict(chain=0, fine=0, coarse=0); other = [(b[0], b[1] - 50, b[2] - 50, b[3] - 50, b[4] - 50, b[5]) for b in win]

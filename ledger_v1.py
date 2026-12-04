@@ -427,7 +427,7 @@ def tick(say, now=None):
     follow_originals(st, now)
     try:        # the experimental paper tracks (ledger_v1x.py): their own state (st["v1x"]) and records (kind "v1x"); they send nothing and never touch the control
         import ledger_v1x as X
-        X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, v1x_io(now), record, [X.X11, X.X11R])
+        X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, v1x_io(now), record, [X.X11, X.X11R, X.X11T])
     except Exception as ex: print("v1x failed", ex)
     try: json.dumps(st.get("v1x"))
     except Exception as ex: print("v1x state dropped (not JSON-safe)", ex); st.pop("v1x", None)      # the experiment must never damage the control's state file
