@@ -19,10 +19,7 @@ CT = zoneinfo.ZoneInfo("America/Chicago")
 H = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.expanduser("~/.ledger-v1"); DB = os.path.join(STORE, "decisions.jsonl"); ST = os.path.join(STORE, "state.json")
 WS = os.path.join(H, "docs", "v1.json")
-MAX_CHARTS, MAX_LOSS_PCT, MAX_SPREAD = 7, 0.02, 0.10
-# Real-trading dollar limits. The defaults are the locked values. They can be set in the server's env file (LEDGER_MAX_PREMIUM, LEDGER_MAX_LOSS)
-# without a code change. Research never reads these: it uses thesis/premiumcap/limits.json in the research repo.
-MAX_COST = float(os.environ.get("LEDGER_MAX_PREMIUM", 400.0)); MAX_LOSS = float(os.environ.get("LEDGER_MAX_LOSS", 200.0))
+MAX_CHARTS, MAX_COST, MAX_LOSS, MAX_LOSS_PCT, MAX_SPREAD = 7, 400.0, 200.0, 0.02, 0.10
 DTE_MIN, DTE_MAX, CHASE_ATR, CHASE_ASK, VOL_X = 3, 9, 0.25, 0.15, 1.2
 FEE = 0.66
 INDEXES = {"SPY", "QQQ", "IWM", "DIA", "SPX", "NDX", "XSP", "VIX", "RSP"}
@@ -318,7 +315,7 @@ def build_workspace(st, now=None):
 PLAIN = {"NO_SOURCE": "no Ledger signal on this name", "PREP_MISSING": "the chart plan is not complete", "DATA_STALE": "quotes are not current",
          "MARKET_CONFLICT": "the market read is against this side", "TREND_CONFLICT": "the chart favors the other side", "TRIGGER_WAITING": "the trigger has not confirmed",
          "TRIGGER_CONFIRMED": "trigger confirmed", "CHASE_EXCEEDED": "moved past the chase line", "DTE_FAIL": "no 3-9 day expiry", "EARNINGS_FAIL": "earnings land before expiry",
-         "INDEX_OPTION": "index options are out", "SPREAD_FAIL": "the spread is over 10%", "COST_FAIL": f"one contract costs over ${MAX_COST:,.0f}", "RISK_FAIL": f"planned loss over ${MAX_LOSS:,.0f}",
+         "INDEX_OPTION": "index options are out", "SPREAD_FAIL": "the spread is over 10%", "COST_FAIL": "one contract costs over $400", "RISK_FAIL": "planned loss over $200",
          "THESIS_INVALID": "the stock crossed the trade stop", "TARGET_HIT": "take-profit reached", "STOP_HIT": "the -50% stop hit", "EXPIRY_CLOSE": "expiry day close", "THESIS_VALID": "the chart still holds"}
 plain = lambda codes: ", ".join(PLAIN.get(c, c.lower().replace("_", " ")) for c in codes)
 
