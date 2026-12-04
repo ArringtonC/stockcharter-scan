@@ -2637,3 +2637,5 @@
 {"at": "2026-12-03T16:33:15-06:00", "scan": "2026-12-03 22:30 UTC", "commit": "1ab388b65e8fd7f849ee0e8be66904f318d35e4d", "kind": "blocked", "sym": "IBM", "event": "off", "data": {}}
 {"at": "2026-12-03T16:33:15-06:00", "scan": "2026-12-03 22:30 UTC", "commit": "1ab388b65e8fd7f849ee0e8be66904f318d35e4d", "kind": "forming", "sym": "BE", "event": "on", "data": {"px": 227.17999267578125, "dd": 35.3279453811105, "up": 54.6262919730895, "tgt": 351.2799987792969, "why": "trend broken"}}
 {"at": "2026-12-03T16:33:15-06:00", "scan": "2026-12-03 22:30 UTC", "event": "scan", "commit": "1ab388b65e8fd7f849ee0e8be66904f318d35e4d"}
+{"at": "2026-12-04T07:03:40-06:00", "scan": "2026-12-04 13:00 UTC", "commit": "fa9e6c370fb490ee3dd0c1270436738f595d4810", "kind": "forming", "sym": "BE", "event": "off", "data": {}}
+{"at": "2026-12-04T07:03:40-06:00", "scan": "2026-12-04 13:00 UTC", "event": "scan", "commit": "fa9e6c370fb490ee3dd0c1270436738f595d4810"}

@@ -2005,18 +2005,17 @@
  },
  {
   "date": "2026-12-04",
-  "vix": 19.899999618530273,
+  "vix": 19.6200008392334,
   "regime": "NORMAL",
   "vix_fires": false,
   "F": [],
   "D": [
-   "TSLA",
    "PLTR",
+   "TSLA",
    "HPQ",
    "MRNA",
    "BMY",
    "U",
-   "SG",
    "OKTA"
   ],
   "C": [
