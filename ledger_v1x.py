@@ -236,6 +236,9 @@ def live_tick(st, plans, market, now, equity, bars_fn, chain_fn, quote_fn, recor
         if tr["state"] in FINAL: continue
         one(sym, tr, tr["plan"], (p.get("daily") or {}).get("earnings"))
         if tr["state"] == ACTIVE and (now.hour, now.minute) >= (15, 0): S["open"][sym] = tr
+    for tr in list(S["tracks"].values()) + list(S["open"].values()):       # the state file is JSON: no datetime objects, no bulky candidate lists
+        tr.pop("candidates", None)
+        if tr.get("contract") and not isinstance(tr["contract"].get("t"), (str, type(None))): tr["contract"] = dict(tr["contract"], t=tr["contract"]["t"].isoformat())
     return S
 
 
@@ -309,6 +312,7 @@ def selftest():
     assert seq == [WATCH, WAIT, READY, NOW, ACTIVE, EXIT] and all(r["kind"] == "v1x" and r["track"] == "1.0-control" for r in rec), seq
     assert asked[0] is False and asked[-1] is True and set(st) == {"v1x"} and st["v1x"]["tracks"]["X"]["pos"]["pl"] > 0
     live_tick(st, {"X": plan}, "MIXED", win[-1][0] + M(2), 15000, bars_fn, None, None, rec.append, CONTROL); assert len(rec) == len(seq)       # a finished track is left alone
+    import json; json.dumps(st); json.dumps(rec, default=str)                                                                              # state and records are JSON-safe
     print("v1x ok")
 
 

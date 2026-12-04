@@ -424,6 +424,16 @@ def tick(say, now=None):
         try: step(sym, p, mk, st, say, now, equity)
         except Exception as ex: print("v1", sym, ex)
     follow_originals(st, now)
+    try:        # the experimental paper track 1.1x: its own state (st["v1x"]) and records (kind "v1x"); it sends nothing and never touches the control
+        import ledger_v1x as X
+        def x_chain(sym, right):
+            from autotrade import call
+            return [(c["expiration_date"], float(c["strike_price"])) for c in call(
+                f"/options/contracts?underlying_symbols={sym}&type={'call' if right == 'C' else 'put'}&limit=1000"
+                f"&expiration_date_gte={now.date() + dt.timedelta(DTE_MIN)}&expiration_date_lte={now.date() + dt.timedelta(DTE_MAX)}").get("option_contracts", [])]
+        X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, lambda sym, fine: session(yf(sym, "1d", "1m") if fine else yf(sym), now.date()),
+                    x_chain, lambda sym, e, k, right: option_quote(sym, e, k, right), record, X.X11)
+    except Exception as ex: print("v1x failed", ex)
     save_state(st); write_site(st)
 
 
