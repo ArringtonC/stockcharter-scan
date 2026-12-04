@@ -371,6 +371,67 @@ def card(state, sym, p, mk, codes, risk=None, opt=None, label="PAPER", pos=None)
     return "\n".join(L)
 
 
+# ---------- the experimental paper tracks' own messages (owner, 2026-12-04: "its own clearly labeled notifications") ----------
+V1X_CFG = os.path.join(H, "v1x_config.json"); V1X_LABEL = "🧪 1.1x PAPER TEST"
+V1X_NOTE = {"1.1x": "", "1.1x-research": " (no dollar limit, research only)", "1.1x-gate-tag": " (market gate as a tag)"}
+
+
+def v1x_notify():
+    """True when the experimental tracks may send their own cards. A missing or broken file means no (the default)."""
+    try: return json.load(open(V1X_CFG)).get("notify") is True
+    except Exception: return False
+
+
+def v1x_why(text):
+    """An engine reason in plain words; its rule codes go through the control's own table."""
+    if text.startswith("market "): return f"the market read ({text[7:]}) is against this side"
+    if "no eligible contract: " in text: return plain(text.split("no eligible contract: ", 1)[1].split(","))
+    return text
+
+
+def v1x_cards(recs, mk, now):
+    """Pure. The cards for the records ONE pass wrote: one card per stock for a paper ENTRY, an entry REFUSED at the trigger, a paper EXIT.
+    Every track that did something at that minute is on the card, by name. Random controls (twins) get no card. Every card starts with
+    the label and ends with: not Version 1, no order placed."""
+    by = {}
+    for r in recs:
+        e = r.get("event") or {}
+        if r.get("kind") != "v1x" or not r.get("sym") or str(r.get("track", "")).endswith("-twin"): continue
+        kind = "ENTERED" if e.get("to") == "NOW" else "OUT" if e.get("to") == "EXIT" else "REFUSED" if str(e.get("why", "")).startswith("entry refused") else None
+        if kind: by.setdefault(r["sym"], []).append((kind, r))
+    out = []
+    for sym, items in by.items():
+        m = items[0][1]["plan"]; side = m["direction"]; up = side == "CALLS"; kinds = list(dict.fromkeys(k for k, _ in items))
+        L = [f"**{V1X_LABEL} · {sym} {side} · {' / '.join(kinds)}**", f"Plan: {'calls above' if up else 'puts below'} ${m['trigger']:,.2f} · stop ${m['stop']:,.2f}"]
+        did = {}                                                   # tracks that did the same thing share one line
+        for kind, r in items:
+            e = r["event"]; p = r.get("pos") or {}; name = r["track"] + V1X_NOTE.get(r["track"], "")
+            if kind == "ENTERED":
+                text = (f"bought 1× {sym} {p['exp'][5:].replace('-', '/')} ${p['k']:g} {'call' if p['right'] == 'C' else 'put'} at ${p['fill']:.2f} (paper, ${e.get('cost')}) · stock ${e.get('stock'):,.2f} · "
+                        f"sell at ${p['take']:.2f} · cut at ${p['cut']:.2f} · out if {sym} {'under' if up else 'over'} ${p['stop']:,.2f}" + (" · market read against it (tagged)" if p.get("market_against") else ""))
+            elif kind == "REFUSED": text = f"no entry · {v1x_why(e['why'][len('entry refused: '):])}"
+            else: text = f"sold at ${e.get('exit'):.2f} · {e['why']} · result {'+' if (e.get('pl') or 0) >= 0 else '−'}${abs(e.get('pl') or 0):,.0f} (bought ${p.get('fill'):.2f} at {dt.datetime.fromisoformat(p['opened']).strftime('%-I:%M %p')})"
+            did.setdefault(text, []).append(name)
+        L += [f"• {' + '.join(names)}: {text}" for text, names in did.items()]
+        L.append(f"_{now.strftime('%-I:%M %p CT')} · market {(mk or {}).get('state', '—')} · experimental paper tracks, not Version 1 · no order placed · rules v1.1x_")
+        out.append("\n".join(L))
+    return out
+
+
+def v1x_recap(st, day, tracks):
+    """Pure. The closing lines of the experimental tracks: each plan's end state on each track, in the engine's words."""
+    import copy, ledger_v1x as X
+    V = st.get("v1x") or {}; L = [f"**{V1X_LABEL} · CLOSING RECAP · {day}**"]; end = dt.datetime.fromisoformat(day + "T15:00:00").replace(tzinfo=CT)
+    for R in tracks:
+        S = (V.get("tracks") or {}).get(R["name"]) or {}; rows = []
+        for sym, tr in {**S.get("tracks", {}), **S.get("open", {})}.items():
+            t = X.close_day(copy.deepcopy(tr), end); p = t.get("pos") or {}
+            rows.append(f"{sym} " + (f"OUT {'+' if p['pl'] >= 0 else '−'}${abs(p['pl']):,.0f}" if p.get("pl") is not None else f"OPEN {p['k']:g}{p['right']} bought ${p['fill']:.2f}" if p
+                                     else "no trigger" if t["state"] == "EXPIRED" else t["state"] + (f" ({v1x_why(t['events'][-1]['why'])})" if t["state"] in ("REJECTED", "MISSED") else "")))
+        L.append(f"{R['name']}{V1X_NOTE.get(R['name'], '')}: " + (" · ".join(rows) if rows else "no plan"))
+    return "\n".join(L) + "\n_experimental paper tracks, not Version 1 · no order placed · rules v1.1x_"
+
+
 def recap(st, day):
     """Pure. The closing recap: the market, each chart's final state, today's paper results. Plans that
     finished or broke leave the workspace tomorrow morning; pinned charts stay."""
@@ -398,6 +459,10 @@ def tick(say, now=None):
     if (now.hour, now.minute) >= (15, 0):
         if st.get("recap") != day and st.get("day") == day:
             st["recap"] = day; save_state(st); say(recap(st, day))
+            try:
+                if v1x_notify():
+                    import ledger_v1x as X; say(v1x_recap(st, day, [X.X11, X.X11R, X.X11T]))
+            except Exception as ex: print("v1x recap failed", ex)
         return
     if st.get("day") != day:
         build_workspace(st, now); st["sent"] = {}; st["mk"] = {}; st["states"] = {}; save_state(st)   # MISSED is final for the day only
@@ -425,9 +490,11 @@ def tick(say, now=None):
         try: step(sym, p, mk, st, say, now, equity)
         except Exception as ex: print("v1", sym, ex)
     follow_originals(st, now)
-    try:        # the experimental paper tracks (ledger_v1x.py): their own state (st["v1x"]) and records (kind "v1x"); they send nothing and never touch the control
-        import ledger_v1x as X
-        X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, v1x_io(now), record, [X.X11, X.X11R, X.X11T])
+    try:        # the experimental paper tracks (ledger_v1x.py): their own state (st["v1x"]) and records (kind "v1x"); they never touch the control.
+        import ledger_v1x as X                                    # Their own labelled cards go out only when v1x_config.json says notify: true (default: nothing is sent)
+        new = []; X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, v1x_io(now), lambda r: (record(r), new.append(r)), [X.X11, X.X11R, X.X11T])
+        if v1x_notify():
+            for c in v1x_cards(new, mk, now): say(c)
     except Exception as ex: print("v1x failed", ex)
     try: json.dumps(st.get("v1x"))
     except Exception as ex: print("v1x state dropped (not JSON-safe)", ex); st.pop("v1x", None)      # the experiment must never damage the control's state file
@@ -948,6 +1015,35 @@ if __name__ == "__main__":
         back = records()[-1]
         assert all(back.get(k) is not None for k in ("id", "sym", "logged", "env", "request", "rule_version", "market", "daily", "m15",
                                                        "source", "option", "risk", "state", "codes")) and back["rule_version"] == "1.0"
+        # the experimental tracks' own cards: labelled, one per stock event, every track named, twins silent; off unless the settings file says so
+        import ledger_v1x as X
+        V1X_CFG = os.path.join(tempfile.mkdtemp(), "v1x_config.json"); assert v1x_notify() is False
+        open(V1X_CFG, "w").write("{broken"); assert v1x_notify() is False
+        json.dump(dict(notify="yes"), open(V1X_CFG, "w")); assert v1x_notify() is False
+        json.dump(dict(notify=True), open(V1X_CFG, "w")); assert v1x_notify() is True
+        pm = dict(direction="PUTS", trigger=285.41, atr=0.63, stop=286.04); t1 = dt.datetime(2026, 12, 4, 10, 40, tzinfo=CT)
+        pos = dict(exp="2026-12-11", k=285.0, right="P", fill=6.12, stop=286.04, take=9.18, cut=3.06, opened="2026-12-04T10:40:00-06:00", market_against=False)
+        rec = lambda track, sym, e, pos=None, plan=pm: dict(kind="v1x", track=track, sym=sym, event=dict(t="2026-12-04T10:40:00-06:00", **e), plan=plan, pos=pos, times={})
+        R = [rec("1.1x", "GOOG", dict(frm="WAIT", to="WAIT", why="entry refused: no eligible contract: COST_FAIL,RISK_FAIL")),
+             rec("1.1x-research", "GOOG", dict(frm="READY", to="NOW", why="entry condition met", fill=6.12, cost=612, stock=284.8282, band="0.25-1"), pos),
+             rec("1.1x-research", "GOOG", dict(frm="NOW", to="ACTIVE", why="paper position open"), pos),
+             rec("1.1x-research-twin", "MSFT", dict(frm=None, to="ACTIVE", why="random control for GOOG"), pos),
+             rec("1.1x", "AAPL", dict(frm="ACTIVE", to="EXIT", why="chart stop", exit=2.04, pl=-48.32, stock=348.87), dict(pos, k=350.0, right="C", fill=2.51, opened="2026-12-04T08:46:00-06:00"), dict(direction="CALLS", trigger=349.49, atr=0.61, stop=348.88)),
+             dict(kind="market", day="2026-12-04")]
+        C = v1x_cards(R, dict(state="MIXED"), t1); assert len(C) == 2 and all(c.startswith("**" + V1X_LABEL) and "not Version 1 · no order placed · rules v1.1x" in c for c in C), C
+        g = C[0]; assert "GOOG PUTS · REFUSED / ENTERED" in g and "• 1.1x: no entry · one contract costs over $400, planned loss over $200" in g, g
+        assert "• 1.1x-research (no dollar limit, research only): bought 1× GOOG 12/11 $285 put at $6.12 (paper, $612)" in g and "out if GOOG over $286.04" in g and "MSFT" not in g and g.count("•") == 2
+        both = v1x_cards([R[1], dict(R[1], track="1.1x")], dict(state="MIXED"), t1)[0]; assert "• 1.1x-research (no dollar limit, research only) + 1.1x: bought 1× GOOG" in both and both.count("•") == 1   # the same action: one line
+        a = C[1]; assert "AAPL CALLS · OUT" in a and "• 1.1x: sold at $2.04 · chart stop · result −$48 (bought $2.51 at 8:46 AM)" in a, a
+        assert v1x_cards([dict(kind="v1x", track="1.1x", sym="X", event=dict(t="t", frm="WATCH", to="WAIT", why="price is 1.0 ATR from the trigger"), plan=pm, pos=None)], {}, t1) == []   # a state change that is not an entry, a refusal or an exit: no card
+        assert v1x_why("market BEARISH") == "the market read (BEARISH) is against this side" and v1x_why("no eligible contract: SPREAD_FAIL") == "the spread is over 10%"
+        tr = lambda state, **k: {**dict(sym="S", state=state, plan=pm, events=[dict(t="t", frm=None, to=state, why="x")], pos=None, times={}), **k}
+        V = dict(tracks={"1.1x": dict(tracks={"GOOG": tr("WAIT", times={"refused": "no eligible contract: COST_FAIL,RISK_FAIL"}), "AMZN": tr("WATCH"),
+                                               "AAPL": dict(tr("EXIT"), pos=dict(pos, pl=-48.32))}, open={}, twins={}),
+                         "1.1x-research": dict(tracks={"GOOG": dict(tr("ACTIVE"), pos=pos)}, open={}, twins={})})
+        rc = v1x_recap(dict(v1x=V), "2026-12-04", [X.X11, X.X11R, X.X11T]); assert rc.startswith("**" + V1X_LABEL + " · CLOSING RECAP") and "not Version 1" in rc, rc
+        assert "1.1x: GOOG REJECTED (one contract costs over $400, planned loss over $200) · AMZN no trigger · AAPL OUT −$48" in rc and "1.1x-research (no dollar limit, research only): GOOG OPEN 285P bought $6.12" in rc and "1.1x-gate-tag (market gate as a tag): no plan" in rc, rc
+        assert V["tracks"]["1.1x"]["tracks"]["GOOG"]["state"] == "WAIT"                                    # the recap reads a copy: the live state is untouched
         print("v1 ok")
     elif sys.argv[1:] == ["report"]: print(report())
     elif sys.argv[1:] == ["replay"]: print(replay())
