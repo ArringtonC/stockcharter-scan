@@ -1,63 +1,71 @@
 {
  "generated": "2026-12-04",
- "market_open": true,
+ "market_open": false,
  "paused": false,
  "reconcile_failed": [],
  "books": {
   "f": {
    "name": "F V1",
    "exit": "252",
-   "equity": 95143.82,
-   "ret": -0.0486,
-   "dd": -0.0661,
-   "spy_value": 75195.08,
+   "equity": 95221.21,
+   "ret": -0.0478,
+   "dd": -0.0653,
+   "spy_value": 75317.15,
    "spy_units": 103.4462,
    "cash": 0.0,
-   "exposure": 0.2097,
+   "exposure": 0.209,
    "realized": 0,
-   "unrealized": -462.11,
+   "unrealized": -506.79,
    "positions": [
     {
      "sym": "ZS",
      "q": 32,
      "entry": 211.66,
-     "now": 298.71,
+     "now": 296.94,
      "opened": "2026-10-20",
      "tgt": 336.99,
      "armed": false,
-     "pl": 2785.55,
-     "ret": 0.4113,
-     "sessions": 31,
-     "value": 9558.72
+     "pl": 2728.91,
+     "ret": 0.4029,
+     "sessions": 32,
+     "value": 9502.08
     },
     {
      "sym": "NOW",
      "q": 46,
      "entry": 149.4,
-     "now": 84.87,
+     "now": 84.46,
      "opened": "2026-10-20",
      "tgt": 192.97,
      "armed": false,
-     "pl": -2968.35,
-     "ret": -0.4319,
-     "sessions": 31,
-     "value": 3904.02
+     "pl": -2987.21,
+     "ret": -0.4347,
+     "sessions": 32,
+     "value": 3885.16
     },
     {
      "sym": "SHOP",
      "q": 46,
      "entry": 147.07,
-     "now": 141.0,
+     "now": 141.67,
      "opened": "2026-11-04",
      "tgt": 180.88,
      "armed": false,
-     "pl": -279.31,
-     "ret": -0.0413,
-     "sessions": 20,
-     "value": 6486.0
+     "pl": -248.49,
+     "ret": -0.0367,
+     "sessions": 21,
+     "value": 6516.82
     }
    ],
-   "pending": [],
+   "pending": [
+    {
+     "id": "2026-12-04-BE-buy",
+     "side": "buy",
+     "sym": "BE",
+     "tgt": 351.2799987792969,
+     "made": "2026-12-04"
+    }
+   ],
    "trades": [],
    "events": [
     {
@@ -175,6 +183,17 @@
      "quote_time": "2026-11-04T14:37:12+00:00",
      "age_s": 2,
      "source": "yahoo"
+    },
+    {
+     "date": "2026-12-04",
+     "at": "16:33",
+     "kind": "order",
+     "id": "2026-12-04-BE-buy",
+     "side": "buy",
+     "sym": "BE",
+     "px": 215.50999450683594,
+     "tgt": 351.2799987792969,
+     "why": "Setup F fire; 7% of equity at the next open"
     }
    ],
    "curve": [
@@ -364,66 +383,74 @@
     ],
     [
      "2026-12-04",
-     95143.82
+     95221.21
     ]
    ],
-   "last_decision": "2026-12-03",
+   "last_decision": "2026-12-04",
    "since": "2026-10-19"
   },
   "c": {
    "name": "SHADOW C",
    "exit": "C",
-   "equity": 95153.23,
-   "ret": -0.0485,
-   "dd": -0.0661,
-   "spy_value": 75204.49,
+   "equity": 95230.63,
+   "ret": -0.0477,
+   "dd": -0.0653,
+   "spy_value": 75326.57,
    "spy_units": 103.4592,
    "cash": 0.0,
-   "exposure": 0.2096,
+   "exposure": 0.209,
    "realized": 0,
-   "unrealized": -452.2,
+   "unrealized": -496.88,
    "positions": [
     {
      "sym": "ZS",
      "q": 32,
      "entry": 211.66,
-     "now": 298.71,
+     "now": 296.94,
      "opened": "2026-10-20",
      "tgt": 336.99,
      "armed": false,
-     "pl": 2785.55,
-     "ret": 0.4113,
-     "sessions": 31,
-     "value": 9558.72
+     "pl": 2728.91,
+     "ret": 0.4029,
+     "sessions": 32,
+     "value": 9502.08
     },
     {
      "sym": "NOW",
      "q": 46,
      "entry": 149.17,
-     "now": 84.87,
+     "now": 84.46,
      "opened": "2026-10-20",
      "tgt": 192.97,
      "armed": false,
-     "pl": -2957.75,
-     "ret": -0.431,
-     "sessions": 31,
-     "value": 3904.02
+     "pl": -2976.61,
+     "ret": -0.4338,
+     "sessions": 32,
+     "value": 3885.16
     },
     {
      "sym": "SHOP",
      "q": 46,
      "entry": 147.09,
-     "now": 141.0,
+     "now": 141.67,
      "opened": "2026-11-04",
      "tgt": 180.88,
      "armed": false,
-     "pl": -280.0,
-     "ret": -0.0414,
-     "sessions": 20,
-     "value": 6486.0
+     "pl": -249.18,
+     "ret": -0.0368,
+     "sessions": 21,
+     "value": 6516.82
     }
    ],
-   "pending": [],
+   "pending": [
+    {
+     "id": "2026-12-04-BE-buy",
+     "side": "buy",
+     "sym": "BE",
+     "tgt": 351.2799987792969,
+     "made": "2026-12-04"
+    }
+   ],
    "trades": [],
    "events": [
     {
@@ -541,6 +568,17 @@
      "quote_time": "2026-11-04T14:37:13+00:00",
      "age_s": 3,
      "source": "yahoo"
+    },
+    {
+     "date": "2026-12-04",
+     "at": "16:33",
+     "kind": "order",
+     "id": "2026-12-04-BE-buy",
+     "side": "buy",
+     "sym": "BE",
+     "px": 215.50999450683594,
+     "tgt": 351.2799987792969,
+     "why": "Setup F fire; 7% of equity at the next open"
     }
    ],
    "curve": [
@@ -730,66 +768,74 @@
     ],
     [
      "2026-12-04",
-     95153.23
+     95230.63
     ]
    ],
-   "last_decision": "2026-12-03",
+   "last_decision": "2026-12-04",
    "since": "2026-10-19"
   },
   "x": {
    "name": "F CAP 70",
    "exit": "252",
-   "equity": 95143.16,
-   "ret": -0.0486,
-   "dd": -0.0661,
-   "spy_value": 75194.42,
+   "equity": 95220.55,
+   "ret": -0.0478,
+   "dd": -0.0653,
+   "spy_value": 75316.49,
    "spy_units": 103.4453,
    "cash": 0.0,
-   "exposure": 0.2097,
+   "exposure": 0.209,
    "realized": 0,
-   "unrealized": -462.8,
+   "unrealized": -507.48,
    "positions": [
     {
      "sym": "ZS",
      "q": 32,
      "entry": 211.66,
-     "now": 298.71,
+     "now": 296.94,
      "opened": "2026-10-20",
      "tgt": 336.99,
      "armed": false,
-     "pl": 2785.55,
-     "ret": 0.4113,
-     "sessions": 31,
-     "value": 9558.72
+     "pl": 2728.91,
+     "ret": 0.4029,
+     "sessions": 32,
+     "value": 9502.08
     },
     {
      "sym": "NOW",
      "q": 46,
      "entry": 149.4,
-     "now": 84.87,
+     "now": 84.46,
      "opened": "2026-10-20",
      "tgt": 192.97,
      "armed": false,
-     "pl": -2968.35,
-     "ret": -0.4319,
-     "sessions": 31,
-     "value": 3904.02
+     "pl": -2987.21,
+     "ret": -0.4347,
+     "sessions": 32,
+     "value": 3885.16
     },
     {
      "sym": "SHOP",
      "q": 46,
      "entry": 147.09,
-     "now": 141.0,
+     "now": 141.67,
      "opened": "2026-11-04",
      "tgt": 180.88,
      "armed": false,
-     "pl": -280.0,
-     "ret": -0.0414,
-     "sessions": 20,
-     "value": 6486.0
+     "pl": -249.18,
+     "ret": -0.0368,
+     "sessions": 21,
+     "value": 6516.82
     }
    ],
-   "pending": [],
+   "pending": [
+    {
+     "id": "2026-12-04-BE-buy",
+     "side": "buy",
+     "sym": "BE",
+     "tgt": 351.2799987792969,
+     "made": "2026-12-04"
+    }
+   ],
    "trades": [],
    "events": [
     {
@@ -907,6 +953,17 @@
      "quote_time": "2026-11-04T14:37:13+00:00",
      "age_s": 3,
      "source": "yahoo"
+    },
+    {
+     "date": "2026-12-04",
+     "at": "16:33",
+     "kind": "order",
+     "id": "2026-12-04-BE-buy",
+     "side": "buy",
+     "sym": "BE",
+     "px": 215.50999450683594,
+     "tgt": 351.2799987792969,
+     "why": "Setup F fire; 7% of equity at the next open"
     }
    ],
    "curve": [
@@ -1096,79 +1153,87 @@
     ],
     [
      "2026-12-04",
-     95143.16
+     95220.55
     ]
    ],
-   "last_decision": "2026-12-03",
+   "last_decision": "2026-12-04",
    "since": "2026-10-19"
   },
   "s": {
    "name": "F FULL S&P",
    "exit": "252",
-   "equity": 94719.43,
-   "ret": -0.0528,
-   "dd": -0.0733,
-   "spy_value": 70301.68,
+   "equity": 94845.17,
+   "ret": -0.0515,
+   "dd": -0.072,
+   "spy_value": 70415.8,
    "spy_units": 96.7144,
    "cash": 0.0,
-   "exposure": 0.2578,
+   "exposure": 0.2576,
    "realized": 0,
-   "unrealized": -1845.22,
+   "unrealized": -1833.6,
    "positions": [
     {
      "sym": "P",
      "q": 56,
      "entry": 124.66,
-     "now": 112.49,
+     "now": 112.41,
      "opened": "2026-10-26",
      "tgt": 157.57,
      "armed": false,
-     "pl": -682.05,
-     "ret": -0.0977,
-     "sessions": 27,
-     "value": 6299.16
+     "pl": -686.25,
+     "ret": -0.0983,
+     "sessions": 28,
+     "value": 6294.96
     },
     {
      "sym": "COF",
      "q": 34,
      "entry": 208.89,
-     "now": 176.57,
+     "now": 177.09,
      "opened": "2026-10-29",
      "tgt": 256.63,
      "armed": false,
-     "pl": -1098.67,
-     "ret": -0.1547,
-     "sessions": 24,
-     "value": 6003.55
+     "pl": -1081.16,
+     "ret": -0.1522,
+     "sessions": 25,
+     "value": 6021.06
     },
     {
      "sym": "STLD",
      "q": 29,
      "entry": 223.14,
-     "now": 231.48,
+     "now": 232.91,
      "opened": "2026-11-06",
      "tgt": 287.4,
      "armed": false,
-     "pl": 241.78,
-     "ret": 0.0374,
-     "sessions": 18,
-     "value": 6712.92
+     "pl": 283.25,
+     "ret": 0.0438,
+     "sessions": 19,
+     "value": 6754.39
     },
     {
      "sym": "MPWR",
      "q": 4,
      "entry": 1427.1,
-     "now": 1350.53,
+     "now": 1339.74,
      "opened": "2026-11-11",
      "tgt": 1708.96,
      "armed": false,
-     "pl": -306.28,
-     "ret": -0.0537,
-     "sessions": 15,
-     "value": 5402.12
+     "pl": -349.44,
+     "ret": -0.0612,
+     "sessions": 16,
+     "value": 5358.96
     }
    ],
-   "pending": [],
+   "pending": [
+    {
+     "id": "2026-12-04-BE-buy",
+     "side": "buy",
+     "sym": "BE",
+     "tgt": 351.28,
+     "made": "2026-12-04"
+    }
+   ],
    "trades": [],
    "events": [
     {
@@ -1340,6 +1405,17 @@
      "units": 0.036722480642918484,
      "px": 739.9500122070312,
      "usd": 27.200000000000003
+    },
+    {
+     "date": "2026-12-04",
+     "at": "16:33",
+     "kind": "order",
+     "id": "2026-12-04-BE-buy",
+     "side": "buy",
+     "sym": "BE",
+     "px": 215.51,
+     "tgt": 351.28,
+     "why": "Setup F fire; 7% of equity at the next open"
     }
    ],
    "curve": [
@@ -1513,10 +1589,10 @@
     ],
     [
      "2026-12-04",
-     94719.43
+     94845.17
     ]
    ],
-   "last_decision": "2026-12-03",
+   "last_decision": "2026-12-04",
    "since": "2026-10-23"
   }
  },
@@ -1561,6 +1637,18 @@
     "why": "Setup F fire; 7% of equity at the next open",
     "status": "proposed",
     "model": "filled 46 @ $146.93 14:37:12"
+   },
+   {
+    "id": "2026-12-04-BE-buy",
+    "date": "2026-12-04",
+    "side": "buy",
+    "sym": "BE",
+    "q": 4,
+    "px": 215.51,
+    "usd": 862.04,
+    "why": "Setup F fire; 7% of equity at the next open",
+    "status": "proposed",
+    "model": "pending"
    }
   ]
  }

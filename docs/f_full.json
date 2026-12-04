@@ -1,6 +1,6 @@
 {
- "date": "2026-12-03",
- "generated": "2026-12-03T16:32-06:00",
+ "date": "2026-12-04",
+ "generated": "2026-12-04T16:32-06:00",
  "rule": "setup-f research rule, full S&P 500",
  "members_source": "wikipedia",
  "counts": {
@@ -8,29 +8,64 @@
   "bars": 502,
   "stale": 2,
   "short": 3,
-  "chart": 2,
-  "rev_pass": 0,
-  "rev_fail": 2,
+  "chart": 6,
+  "rev_pass": 2,
+  "rev_fail": 4,
   "rev_unknown": 0
  },
- "F": [],
- "in_66": [],
+ "F": [
+  {
+   "sym": "BE",
+   "px": 215.51,
+   "dd": 38.7,
+   "tgt": 351.28,
+   "up": 63.0,
+   "rev": 110.6
+  },
+  {
+   "sym": "MPWR",
+   "px": 1339.74,
+   "dd": 21.6,
+   "tgt": 1708.96,
+   "up": 27.6,
+   "rev": 40.5
+  }
+ ],
+ "in_66": [
+  "BE"
+ ],
  "chart_only": [
   {
+   "sym": "ARES",
+   "px": 137.75,
+   "dd": 20.8,
+   "tgt": 173.99,
+   "up": 26.3,
+   "rev": 7.6
+  },
+  {
    "sym": "BR",
-   "px": 178.93,
-   "dd": 21.7,
+   "px": 180.62,
+   "dd": 21.0,
    "tgt": 228.65,
-   "up": 27.8,
+   "up": 26.6,
    "rev": 7.1
   },
   {
    "sym": "CTSH",
-   "px": 64.7,
-   "dd": 23.9,
+   "px": 66.02,
+   "dd": 22.4,
    "tgt": 85.04,
-   "up": 31.4,
+   "up": 28.8,
    "rev": 5.0
+  },
+  {
+   "sym": "NXPI",
+   "px": 268.6,
+   "dd": 20.5,
+   "tgt": 337.68,
+   "up": 25.7,
+   "rev": 14.6
   }
  ]
 }

@@ -2005,18 +2005,19 @@
  },
  {
   "date": "2026-12-04",
-  "vix": 21.479999542236328,
+  "vix": 21.670000076293945,
   "regime": "ELEVATED",
   "vix_fires": false,
-  "F": [],
+  "F": [
+   "BE"
+  ],
   "D": [
    "TSLA",
    "HPQ",
    "MRNA",
-   "BMY",
-   "DOCU",
    "OKTA",
-   "SG"
+   "BMY",
+   "DOCU"
   ],
   "C": [],
   "S": [
