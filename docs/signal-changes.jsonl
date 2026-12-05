@@ -2664,3 +2664,7 @@
 {"at": "2026-12-04T14:33:11-06:00", "scan": "2026-12-04 20:30 UTC", "commit": "94ba8f8c2eedd194337ea1087ab4cfa431d6d977", "kind": "D", "sym": "SG", "event": "on", "data": {"px": 13.75, "dd": 5.106968825445746, "up": 5.381816517223004, "rsi": 63.30701426071192}}
 {"at": "2026-12-04T14:33:11-06:00", "scan": "2026-12-04 20:30 UTC", "commit": "94ba8f8c2eedd194337ea1087ab4cfa431d6d977", "kind": "D", "sym": "U", "event": "off", "data": {}}
 {"at": "2026-12-04T14:33:11-06:00", "scan": "2026-12-04 20:30 UTC", "event": "scan", "commit": "94ba8f8c2eedd194337ea1087ab4cfa431d6d977"}
+{"at": "2026-12-04T16:33:31-06:00", "scan": "2026-12-04 22:30 UTC", "commit": "b9b30b224dced6110ee8518c01e2cfe82d6569ca", "kind": "D", "sym": "SG", "event": "off", "data": {}}
+{"at": "2026-12-04T16:33:31-06:00", "scan": "2026-12-04 22:30 UTC", "commit": "b9b30b224dced6110ee8518c01e2cfe82d6569ca", "kind": "F", "sym": "BE", "event": "on", "data": {"px": 215.50999450683594, "dd": 38.650081059059346, "up": 62.99940036802067, "tgt": 351.2799987792969}}
+{"at": "2026-12-04T16:33:31-06:00", "scan": "2026-12-04 22:30 UTC", "commit": "b9b30b224dced6110ee8518c01e2cfe82d6569ca", "kind": "blocked", "sym": "BE", "event": "off", "data": {}}
+{"at": "2026-12-04T16:33:31-06:00", "scan": "2026-12-04 22:30 UTC", "event": "scan", "commit": "b9b30b224dced6110ee8518c01e2cfe82d6569ca"}

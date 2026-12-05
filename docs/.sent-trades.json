@@ -30,5 +30,32 @@
   "near|2026-09-03-MSFT-sh",
   "near|2026-09-08-SHOP-sh",
   "near|2026-09-24-SHOP-auto"
- ]
+ ],
+ "runs": {
+  "66": {
+   "bar": "2026-12-04",
+   "syms": {
+    "BE": {
+     "start": null,
+     "kind": "CARRIED",
+     "card": "none"
+    }
+   }
+  },
+  "sp500": {
+   "bar": "2026-12-04",
+   "syms": {
+    "BE": {
+     "start": null,
+     "kind": "CARRIED",
+     "card": "none"
+    },
+    "MPWR": {
+     "start": null,
+     "kind": "CARRIED",
+     "card": "none"
+    }
+   }
+  }
+ }
 }
