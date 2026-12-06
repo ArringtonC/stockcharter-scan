@@ -9,6 +9,7 @@ the scan file is what crashed. It changes no rule and decides nothing: callers s
   phone.py relay       MAC SIDE (2026-12-05: the provider refuses requests from the server's country). Reads the server's
                        outbox over SSH (read-only) and sends each row once, from the Mac. A row older than its limit is not
                        sent: a late entry text does harm. Works only while the Mac is awake.
+  phone.py status      MAC SIDE. Asks the provider if each sent text was DELIVERED and keeps the answer in ~/.ledger-phone/sent.json.
   phone.py test-send   ONE labelled test through every channel (Discord, Telegram, text). Real messages: run it only on the
                        owner's word. PHONE_TEST=1 adds the provider's test suffix to the key: the request is checked, no text
                        is sent and no credit is used.
@@ -72,15 +73,31 @@ def relay(fetch=None, post=None, now=None, sent_file=None):
         try: r = json.loads(l)
         except ValueError: continue
         if r["id"] in done: continue
-        age = (now - dt.datetime.fromisoformat(r["at"])).total_seconds() / 60
+        age = (now - dt.datetime.fromisoformat(r["at"])).total_seconds() / 60; tid = None
         if age > MAX_AGE_MIN.get(r["kind"], 10): res = f"not sent: {age:.0f} minutes old"
         else:
             got, why = provider(r["text"], post); res = f"failed: {why}" if why else "sent"
             if why and age < MAX_AGE_MIN.get(r["kind"], 10) - 1: out.append((r["id"], res + " (will try again)")); continue
-        done[r["id"]] = dict(at=now.isoformat(timespec="seconds"), result=res, kind=r["kind"]); out.append((r["id"], res))
+            if isinstance(got, str): tid = got
+        done[r["id"]] = dict(at=now.isoformat(timespec="seconds"), result=res, kind=r["kind"], queued=r["at"], **({"text_id": tid} if tid else {})); out.append((r["id"], res))
     if out:
         os.makedirs(os.path.dirname(sent_file), exist_ok=True)
         json.dump(dict(list(done.items())[-500:]), open(sent_file + ".tmp", "w"), indent=1); os.replace(sent_file + ".tmp", sent_file)
+    return out
+
+
+def status(fetch=None, sent_file=None):
+    """Mac side. Asks the provider what became of each text it took (its status page for a text id; no key needed) and keeps the answer
+    beside the row: DELIVERED, SENT, FAILED, UNKNOWN. A final answer is not asked again. Returns [(id, status)]."""
+    sent_file = sent_file or SENT; out = []
+    fetch = fetch or (lambda tid: json.loads(urllib.request.urlopen("https://textbelt.com/status/" + urllib.parse.quote(tid, safe=""), timeout=20).read()).get("status"))
+    try: done = json.load(open(sent_file))
+    except Exception: return out
+    for rid, v in done.items():
+        if not v.get("text_id") or v.get("status") in ("DELIVERED", "FAILED"): continue
+        try: v["status"] = str(fetch(v["text_id"]))[:20]; v["status_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"); out.append((rid, v["status"]))
+        except Exception as e: out.append((rid, f"status not read: {type(e).__name__}"))
+    if out: json.dump(done, open(sent_file + ".tmp", "w"), indent=1); os.replace(sent_file + ".tmp", sent_file)
     return out
 
 
@@ -120,6 +137,9 @@ def selftest():
     text("entry", "ENTER GOOG", at("17:00"), ok)
     assert [r for _, r in relay(rows, no, at("17:01"), sf)][0].endswith("(will try again)") and [r for _, r in relay(rows, no, at("17:09"), sf)][0].startswith("failed: North America")
     assert relay(rows, ok, at("17:10"), sf) == []
+    # the provider's text id is kept, so the Mac can ask later what became of the text; a final answer is asked once
+    kept = json.load(open(sf)); first = next(v for v in kept.values() if v["result"] == "sent"); assert first["text_id"] == "t1" and first["queued"].startswith("2026-12-07T15:00")
+    assert set(s for _, s in status(lambda tid: "DELIVERED", sf)) == {"DELIVERED"} and status(lambda tid: 1 / 0, sf) == []
     # direct: asks the provider at once and returns its text id; a refusal returns False; a switched-off kind sends nothing; the test suffix
     json.dump(dict(sms=dict(via="direct", exit=False)), open(os.path.join(T, "alerts_config.json"), "w"))
     assert text("entry", "ENTER MSFT", at("18:00"), ok) == "t1" and text("entry", "ENTER NVDA", at("18:00"), no) is False and text("exit", "EXIT MSFT", at("18:00"), ok) is False
@@ -135,4 +155,6 @@ if __name__ == "__main__":
     if a == ["test"]: selftest()
     elif a == ["relay"]:
         for rid, res in relay(): print(f"{dt.datetime.now():%F %H:%M} {rid} {res}")
+    elif a == ["status"]:
+        for rid, res in status(): print(f"{dt.datetime.now():%F %H:%M} {rid} {res}")
     elif a == ["test-send"]: test_send()

@@ -164,6 +164,11 @@ got = []; S.dispatch(dd2, [held], [], 5, send_tg=lambda t: got.append(("tg", t))
 wk = [(w, t) for w, t in got if "MARKET REPORT" not in t]; tr = [t for w, t in wk if w == "trades"]
 assert len(tr) == 1 and tr[0].startswith("<b>Setup F — Existing Opportunities</b>") and "<b>NEWB</b> · Qualified" in tr[0] and "Now $50.00" in tr[0] and "Paper portfolio:" in tr[0], wk
 assert not any("BUY" in t or "NEW TRADES" in t for _, t in wk) and "Setup F — Existing Opportunities" in wk[0][1] and "WEEKEND REPORT" in wk[0][1], wk
+# a long Saturday part goes to Discord in pieces, cut between positions: nothing is lost, no piece is over the limit
+_many = [dict(held, id=f"P{i}", symbol=f"S{i:03d}") for i in range(40)]; got = []
+S.dispatch(dd2, _many, [], 5, send_tg=lambda t: None, send_dc=lambda t, r: got.append((r, t)))
+_up = [t for r, t in got if r == "updates"]; assert len(_up) > 1 and all(len(t) <= 1900 for t in _up) and all(f"S{i:03d} ·" in "\n".join(_up) for i in range(40)), [len(t) for t in _up]
+assert all(t.startswith("<b>") for t in _up) and S.pieces("") == [] and S.pieces("a\n\nb", 100) == ["a\n\nb"] and [len(x) for x in S.pieces("x" * 30 + "\n" + "y" * 30, 40)] == [30, 30]
 print("dispatch twice ok")
 
 # #trades holds only buys; G watches go to the watch part; weekend closes say CLOSED THIS WEEK + date

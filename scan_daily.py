@@ -1851,6 +1851,19 @@ def f_sms(r):
     return f"LEDGER TESTED SETUP F: {r['sym']} bullish, ${r['px']:,.2f}, target ${r['tgt']:,.0f}, no stop, sell after 1 year. Chart and full card in Discord. You place any order yourself."
 
 
+def pieces(text, limit=1900):
+    """Pure. A message cut into pieces of at most `limit` characters, between blocks (blank lines). A single block longer than the limit is cut at line ends."""
+    out, cur = [], ""
+    for block in (text or "").split("\n\n"):
+        while len(block) > limit:                                   # one huge block: cut at the last line end that fits
+            k = block.rfind("\n", 0, limit); k = k if k > 0 else limit
+            if cur: out.append(cur); cur = ""
+            out.append(block[:k]); block = block[k:].lstrip("\n")
+        if cur and len(cur) + 2 + len(block) > limit: out.append(cur); cur = block
+        else: cur = (cur + "\n\n" + block) if cur else block
+    return out + ([cur] if cur else [])
+
+
 def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, send_sms=None):
     """Who gets what, when (Arrington 2026-10-03):
       every run   market report when it has news (first run of the day = the premarket briefing)
@@ -1889,7 +1902,7 @@ def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, 
         P = summary(wd if SHARE_REAL else {**wd, "taken": []}, pub(open_), pub(closed), parts=True, **full)
         if ex: P["trades"] = "\n".join(ex).strip()
         for route, part in P.items():
-            if part: send_dc(part, "trades" if route == "watch" else route)
+            for piece in pieces(part): send_dc(piece, "trades" if route == "watch" else route)   # 2026-12-05 (approved): Discord takes 2,000 characters; a longer part goes out as several messages, cut between positions, so none is lost
         out.append(("weekend", "all positions"))
     elif dow < 5:
         nd = fresh(d)
