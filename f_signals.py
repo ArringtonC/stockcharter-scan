@@ -210,6 +210,38 @@ def paper(book, lst, outs, final=False, mem=None):
         if r and (final or book not in r.get("paper", {})): _fill(rid, paper={book: text})
 
 
+def existing(F, close_on=None, pm=None, mem=None):
+    """Saturday report (2026-12-05, the owner's title: "Setup F — Existing Opportunities"): the stocks on the 66-name list
+    whose signal was reported before. Never a BUY line. Returns (lines, waiting). waiting = stocks whose own card has not
+    gone out yet: they stay out of this part, their card is a separate message at the next weekday scan.
+    close_on(sym, day) = that day's close, for a signal carried in from before the record began (it has no row).
+    pm = the paper books' page (docs/pm.json); the paper portfolio is the F V1 book."""
+    st = _mem(mem or MEM); m = st.get("runs", {}).get("66", {}).get("syms", {}); R = {r["id"]: r for r in rows()}
+    try: book = (pm if pm is not None else json.load(open(os.path.join(H, "docs", "pm.json"))))["books"]["f"]
+    except Exception: book = None
+    day_ = lambda iso: dt.date.fromisoformat(iso).strftime("%b %-d, %Y")
+    L, wait = [], []
+    for r in F:
+        s = r["sym"]; x = m.get(s)
+        if not x or x.get("end") or x.get("card") == "pending": wait.append(s); continue
+        row = R.get(x.get("id")) or {}; day = row.get("bar") or x.get("start") or st["F"].get(s); px0 = row.get("px")
+        if px0 is None and day and close_on:
+            try: px0 = close_on(s, day)
+            except Exception: px0 = None
+        word = {"REQUALIFIED": "Re-qualified", "FLICKER": "Back on the list"}.get(x.get("kind"), "Qualified")
+        L.append(f"<b>{s}</b> · {word} {day_(day) if day else 'before the record began'}" + (f" at ${px0:,.2f}" if px0 else " · signal price not on record"))
+        L.append(f"Now ${r['px']:,.2f}" + (f" · {(r['px'] / px0 - 1) * 100:+.1f}% since then" if px0 else ""))
+        if book is None: hold = "not available"
+        else:
+            p = next((p for p in book.get("positions", []) if p.get("sym") == s), None)
+            o = next((o for o in book.get("pending", []) if o.get("sym") == s), None)
+            if p: hold = f"holds {p['q']} shares since {day_(p['opened'])}" + (" · a sell order waits for the next open" if o and o.get("side") == "sell" else "")
+            else: hold = "a buy order waits for the next open" if o and o.get("side") == "buy" else "does not hold it"
+        L += [f"Paper portfolio: {hold}", ""]
+    if L: L = ["<b>Setup F — Existing Opportunities</b>", "<i>Reported before. Not new signals.</i>", ""] + L
+    return L, wait
+
+
 # ---------- proof of delivery (private ids in PROOF; only the result goes into the row) ----------
 def _proof():
     try: return json.load(open(PROOF))
@@ -335,6 +367,20 @@ def selftest():
     amd = lambda: [r for r in rows() if r["symbol"] == "AMD"][-1]["paper"]; assert amd() == {"F V1": "skipped: already held"}
     paper("SHADOW C", "66", {"AMD": "entered: order for the next open"}); paper("SHADOW C", "66", {"AMD": "rejected at the open: unfunded"}, final=True)
     assert amd() == {"F V1": "skipped: already held", "SHADOW C": "rejected at the open: unfunded"}
+    # the Saturday part: a reported signal is listed with its first day, first price, change and the paper book's state, never as BUY;
+    # a stock whose card has not gone out yet (pending, or not in the memory) is left to its own card
+    pmj = dict(books=dict(f=dict(positions=[dict(sym="MU", q=7, opened="2026-11-30")], pending=[dict(sym="AMD", side="buy")])))
+    cur = lambda *syms: [dict(sym=s, px=110.0) for s in syms]
+    L, wait = existing(cur("MU", "AMD", "ZS", "OLD", "QQ", "GHOST"), close_on=lambda s, d: 50.0, pm=pmj); t = "\n".join(L)
+    assert wait == ["OLD", "GHOST"], wait                                                                                       # OLD's run ended; GHOST is not in the memory
+    assert L[0] == "<b>Setup F — Existing Opportunities</b>" and "BUY" not in t and "NEW" not in t, t
+    assert "<b>MU</b> · Qualified Nov 27, 2026 at $100.12\nNow $110.00 · +9.9% since then\nPaper portfolio: holds 7 shares since Nov 30, 2026" in t, t
+    assert "<b>ZS</b> · Re-qualified Dec 9, 2026 at $100.12" in t and "<b>AMD</b> · Qualified Dec 11, 2026" in t and "Paper portfolio: a buy order waits for the next open" in t and "does not hold it" in t, t
+    track("66", f("MU", "ZS", "AMD", "QQ", "WAIT"), "2026-12-18", mem, now=at("2026-12-19", "09:00"), hold="weekend")              # first read on a Saturday: its card waits
+    assert existing(cur("WAIT"), pm=pmj) == ([], ["WAIT"])
+    json.dump({"F": {"BE": "2026-12-04"}, "runs": {"66": {"bar": "2026-12-04", "syms": {"BE": dict(start=None, kind="CARRIED", card="none")}}}}, open(os.path.join(T, "carried.json"), "w"))
+    L, wait = existing([dict(sym="BE", px=220.0)], close_on=lambda s, d: 215.51 if (s, d) == ("BE", "2026-12-04") else None, pm={}, mem=os.path.join(T, "carried.json"))
+    assert wait == [] and L[3:6] == ["<b>BE</b> · Qualified Dec 4, 2026 at $215.51", "Now $220.00 · +2.1% since then", "Paper portfolio: not available"], L   # carried in: the day from the old memory, the price from that day's close
     paper("F V1", "66", {"LATE": "skipped: already held"}); assert [r for r in rows() if r["symbol"] == "LATE"][0]["paper"] == {}        # LATE's signal has ended: a decision is not written on its old row
     # proof of delivery 1: the text provider's own status for the stored text id
     asked = []; zs = lambda: rows()[0]["delivery"]

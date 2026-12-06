@@ -158,6 +158,11 @@ assert any("BUY NEWB" in t for _, t in runs[0]) and not any("ZS" in t for _, t i
 # Saturday: every open position is in the weekend report, even ones already sent
 got = []; S.dispatch(dd2, [held], [], 5, send_tg=got.append, send_dc=lambda t, r: None)
 assert "WEEKEND REPORT" in got[-1] and "ZS" in got[-1]
+# Saturday (2026-12-05): a signal reported before is an EXISTING OPPORTUNITY, never BUY / NEW TRADES, in Telegram and in #trades
+got = []; S.dispatch(dd2, [held], [], 5, send_tg=lambda t: got.append(("tg", t)), send_dc=lambda t, r: got.append((r, t)))
+wk = [(w, t) for w, t in got if "MARKET REPORT" not in t]; tr = [t for w, t in wk if w == "trades"]
+assert len(tr) == 1 and tr[0].startswith("<b>Setup F — Existing Opportunities</b>") and "<b>NEWB</b> · Qualified" in tr[0] and "Now $50.00" in tr[0] and "Paper portfolio:" in tr[0], wk
+assert not any("BUY" in t or "NEW TRADES" in t for _, t in wk) and "Setup F — Existing Opportunities" in wk[0][1] and "WEEKEND REPORT" in wk[0][1], wk
 print("dispatch twice ok")
 
 # #trades holds only buys; G watches go to the watch part; weekend closes say CLOSED THIS WEEK + date

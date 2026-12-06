@@ -1878,8 +1878,17 @@ def dispatch(d, open_, closed, dow, send_tg=None, send_dc=None, send_file=None, 
         t = market_report(d); send_tg(t); send_dc(t, "market"); out.append(("market", why))
     if dow == 5:
         full = dict(title="WEEKEND REPORT · ALL TRADES", closed_days=7)
-        send_tg(summary(d, open_, closed, **full))
-        for route, part in summary(d if SHARE_REAL else {**d, "taken": []}, pub(open_), pub(closed), parts=True, **full).items():
+        # 2026-12-05 (approved by the owner): a Setup F signal reported before is listed as an existing opportunity, never under BUY / NEW TRADES.
+        # A new or re-qualified signal keeps its own card (the weekday branch below); on a Saturday it is only named here.
+        try:
+            ex, wait = f_signals.existing(d["F"], lambda s, day: next((x[1] for x in reversed(bars(s)) if x[0] <= day), None), mem=SENT)
+            if wait: ex += [f"New since the last report: {', '.join(wait)} · each gets its own card at the next weekday scan", ""]
+        except Exception as e: ex = [f"Setup F stocks on the list: {', '.join(r['sym'] for r in d['F'])} (details failed: {str(e)[:40]})", ""] if d["F"] else []
+        wd = {**d, "F": []}
+        send_tg(summary(wd, open_, closed, extra=ex, **full))
+        P = summary(wd if SHARE_REAL else {**wd, "taken": []}, pub(open_), pub(closed), parts=True, **full)
+        if ex: P["trades"] = "\n".join(ex).strip()
+        for route, part in P.items():
             if part: send_dc(part, "trades" if route == "watch" else route)
         out.append(("weekend", "all positions"))
     elif dow < 5:
@@ -2379,7 +2388,7 @@ def left(dte, today=None):
     return f"<b>⚠ {dte}d left</b>" if dte <= 10 else f"{dte}d left"
 
 
-def summary(d, open_, closed=(), parts=False, title="TRADE REPORT", closed_days=0, after_close=False):
+def summary(d, open_, closed=(), parts=False, title="TRADE REPORT", closed_days=0, after_close=False, extra=()):   # extra: ready lines placed after the buys (the Saturday "existing opportunities" part)
     """BUY -> UPDATE -> CLOSED. One job per line, so the whole thing reads without
     doing any arithmetic: what it is, what to do, what it is worth."""
     cap = round(PLAN["balance"] * 0.07 / 50) * 50
@@ -2505,7 +2514,7 @@ def summary(d, open_, closed=(), parts=False, title="TRADE REPORT", closed_days=
         head = "<b>NEW TRADES · AFTER CLOSE · for tomorrow</b>" if after_close else "<b>NEW TRADES</b>"
         return dict(trades=j([head, ""] + B) if B else "", watch=j(["<b>WATCHLIST</b>", ""] + W_) if W_ else "",
                     updates=j(U), ledger=j(C))
-    L = [f"<b>{title}</b>", ""] + C + B + W_ + U
+    L = [f"<b>{title}</b>", ""] + C + B + list(extra) + W_ + U
     if not (C + B + U): L += ["NOTHING TO BUY TODAY", ""]
     while L and L[-1] == "": L.pop()
 
