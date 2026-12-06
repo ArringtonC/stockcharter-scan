@@ -1,0 +1,15 @@
+[Unit]
+Description=Ledger 1.1x paper tracks (experimental, PAPER ONLY). Own job: it cannot delay the trade manager, Version 1 or the real-trade alerts
+[Service]
+Type=oneshot
+WorkingDirectory=/root/ledger
+# killed 50 seconds after its start (second 25 + 50 = second 15 of the next minute): a pass can never reach the next one
+TimeoutStartSec=50
+TimeoutStopSec=5
+# its own limits: a runaway pass is stopped alone, and it yields the processor to everything else
+MemoryMax=300M
+MemorySwapMax=0
+CPUWeight=20
+Nice=10
+# the env file uses "export X=..." lines, so a shell sources it (EnvironmentFile= cannot)
+ExecStart=/bin/bash -c 'set -a; . /root/.stockcharter.env; set +a; exec /usr/bin/python3 /root/ledger/v1x_job.py'

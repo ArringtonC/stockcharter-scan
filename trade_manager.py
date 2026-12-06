@@ -397,7 +397,6 @@ def v1_tick():
 
 
 def main():
-    t_job = time.monotonic()
     st = json.load(open(STATE)) if os.path.exists(STATE) else {}
     msgs = api(f"/channels/{CH}/messages?limit=20" + (f"&after={st['last']}" if st.get("last") else ""))
     for m in sorted(msgs, key=lambda x: int(x["id"])):
@@ -457,9 +456,6 @@ def main():
             for fid in FRIENDS: watch_charts(rows(fid), st, f"<@{fid}> ")
     except Exception as e: print("watch failed", e)
     json.dump(st, open(STATE, "w"))
-    try:        # the 1.1x paper tracks: LAST, after every alert and after this file's own state is saved. 25 seconds of data requests at most, less when this run is already late (the next run starts at the minute)
-        import ledger_v1 as V; V.v1x_pass(say, budget=max(0.0, min(25.0, 45.0 - (time.monotonic() - t_job))))
-    except Exception as e: print("v1x failed", e)
 
 
 if __name__ == "__main__":
