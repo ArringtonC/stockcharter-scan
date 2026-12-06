@@ -174,18 +174,23 @@ def confirm_note(tr, bs, m, now, R, code, hit):
     """RECORDS ONLY. Called at every look where step() judges the confirmation, with confirm()'s own answer (code, hit). It keeps a tally of
     the day in tr['confirm'] (each closed bar once) and returns what this look saw. It decides nothing; a fault is written down, never raised.
       tr['confirm']: bars (closed bars judged) · close_failed (bars that did not close through the trigger) · nearest (the best of those:
-        its close and how far it was short) · through (every bar that DID close through the trigger, with all its parts and values; 12 at most,
-        through_more counts the rest) · now (this look: result, still_through, window)
+        its close and how far it was short) · through_n and failed_together (the bars that DID close through the trigger, and how many of
+        them failed which parts) · through (the first 6 of them, with all parts and values) · best (the one with the fewest failed parts) ·
+        confirmed (the first bar with no failed part; after it the tally of bars that closed through stops: the question is answered) ·
+        now (this look: result, still_through, window). Kept small on purpose: it sits in the state file.
       still_through  after a bar confirmed, the newest closed bar must still close through the trigger (else the engine waits)
       window         the control's entry window (rule sets without a window: "not evaluated")"""
     try:
-        sg = 1 if m["direction"] == "CALLS" else -1; C = tr.setdefault("confirm", dict(bars=0, close_failed=0, nearest=None, through=[], through_more=0, last=None)); rows = confirm_parts(bs, m, now, R)
+        sg = 1 if m["direction"] == "CALLS" else -1; C = tr.setdefault("confirm", dict(bars=0, close_failed=0, nearest=None, through_n=0, failed_together={}, through=[], best=None, confirmed=None, last=None)); rows = confirm_parts(bs, m, now, R)
         for x in rows:
             if C["last"] and x["t"] <= C["last"]: continue
             C["bars"] += 1; C["last"] = x["t"]
             if x["parts"]["close"] == "passed":
-                if len(C["through"]) < 12: C["through"].append(x)
-                else: C["through_more"] += 1
+                if C["confirmed"]: continue
+                C["through_n"] += 1; k = " + ".join(x["failed"]) or "none"; C["failed_together"][k] = C["failed_together"].get(k, 0) + 1
+                if len(C["through"]) < 6: C["through"].append(x)
+                if C["best"] is None or len(x["failed"]) < len(C["best"]["failed"]): C["best"] = x
+                if not x["failed"]: C["confirmed"] = x["t"]
             else:
                 C["close_failed"] += 1; short = round(sg * (m["trigger"] - x["close"]), 4)
                 if C["nearest"] is None or short < C["nearest"]["short_by"]: C["nearest"] = dict(t=x["t"], close=x["close"], trigger=m["trigger"], short_by=short)
@@ -202,8 +207,8 @@ def confirm_day(C):
     of volume, vwap, first_bar failed. A bar that did confirm while the engine was not looking, with the price back through the level at every
     later look -> ["still_through"]."""
     if not C: n = "not evaluated: the confirmation was never judged at a look"; return dict(close=n, vwap=n, volume=n, first_bar=n, still_through=n), []
-    if not C["through"]: n = "not evaluated: no 5-minute bar closed through the trigger"; return dict(close="failed", vwap=n, volume=n, first_bar=n, still_through=n), ["close"]
-    best = min(C["through"], key=lambda x: len(x["failed"])); st = (C.get("now") or {}).get("still_through", "not evaluated: no look")
+    if not C["best"]: n = "not evaluated: no 5-minute bar closed through the trigger"; return dict(close="failed", vwap=n, volume=n, first_bar=n, still_through=n), ["close"]
+    best = C["best"]; st = (C.get("now") or {}).get("still_through", "not evaluated: no look")
     return dict(best["parts"], still_through=st, bar=best["t"]), (best["failed"] or (["still_through"] if st == "failed" else []))
 
 
@@ -832,13 +837,14 @@ def selftest():
     # a day that ends with a touch and no confirmation says which part failed: the close · the volume · the VWAP side · the first bar; the day's tally is on the record
     def day_end(bars_, R_=X11): e = close_day(run(bars_, R_), t0 + M(390))["events"][-1]; return e["blockers"][0]["failed"], e["blockers"][0]["parts"], e["confirmation"]
     f, P_, C_ = day_end(flat + near + [(t0 + M(15 + i), 99.9, 100.2, 99.9, 99.95, 100) for i in range(5)])
-    assert f == ["close"] and P_["close"] == "failed" and P_["volume"].startswith("not evaluated: no 5-minute bar closed") and C_["through"] == [] and C_["nearest"] == dict(t=iso(t0 + M(15))[:16] + "-06:00", close=99.95, trigger=100.0, short_by=0.05) and C_["day_failed"] == ["close"], (f, P_, C_)
-    f, P_, C_ = day_end(lowv); assert f == ["volume"] and P_["close"] == "passed" and P_["vwap"] == "passed" and len(C_["through"]) == 1 and C_["bars"] == 4 and C_["close_failed"] == 3, (f, C_)
-    f, P_, C_ = day_end(high); assert f == ["vwap"] and P_["volume"] == "passed" and [len(r["failed"]) for r in C_["through"]] == [2, 2, 1], (f, C_)       # three bars closed through the trigger; the best one (one failed part) says why the day did not confirm
+    assert f == ["close"] and P_["close"] == "failed" and P_["volume"].startswith("not evaluated: no 5-minute bar closed") and C_["through"] == [] and C_["through_n"] == 0 and C_["nearest"] == dict(t=iso(t0 + M(15))[:16] + "-06:00", close=99.95, trigger=100.0, short_by=0.05) and C_["day_failed"] == ["close"], (f, P_, C_)
+    f, P_, C_ = day_end(lowv); assert f == ["volume"] and P_["close"] == "passed" and P_["vwap"] == "passed" and len(C_["through"]) == 1 and C_["bars"] == 4 and C_["close_failed"] == 3 and C_["failed_together"] == {"volume": 1} and C_["best"]["t"][11:16] == "08:45" and C_["confirmed"] is None, (f, C_)
+    f, P_, C_ = day_end(high); assert f == ["vwap"] and P_["volume"] == "passed" and [len(r["failed"]) for r in C_["through"]] == [2, 2, 1] and C_["failed_together"] == {"vwap + first_bar": 1, "vwap + volume": 1, "vwap": 1} and C_["best"]["failed"] == ["vwap"], (f, C_)       # three bars closed through the trigger; the best one (one failed part) says why the day did not confirm
     f, P_, C_ = day_end(gapd); assert f == ["first_bar"] and P_["first_bar"] == "failed" and P_["close"] == "passed", (f, P_)
     # the entry, a refusal and the control's MISSED carry the parts of the confirming bar and what the look saw; the tally is JSON
     tr = run(fast, X11); cf = next(e for e in tr["events"] if e["to"] == NOW)["confirmation"]
     assert cf["result"] == "INSIDE" and cf["bar"]["failed"] == [] and cf["bar"]["parts"]["volume"] == "passed" and cf["still_through"] == "passed" and cf["window"].startswith("not evaluated: this rule set has no entry window") and json.dumps(tr["confirm"]), cf
+    assert tr["confirm"]["confirmed"] == cf["bar"]["t"] and tr["confirm"]["through_n"] == 1 and len(json.dumps(run(win + [(t0 + M(21 + i), 100.4, 100.5, 100.3, 100.4, 100) for i in range(60)], X11T, market="BEARISH", quote=lambda now: q(now, 5.0, 5.2))["confirm"])) < 1500   # after a bar confirmed the tally stops growing
     tr = run(fast); assert tr["events"][-1]["confirmation"]["window"] == "failed" and tr["events"][-1]["confirmation"]["result"] == "PAST"
     rf = next(e for e in run(fast, X11, market="BEARISH")["events"] if e["why"].startswith("entry refused")); assert rf["confirmation"]["bar"]["failed"] == [] and rf["first_blocker"] == "MARKET_GATE"
     assert confirm_day(None)[1] == [] and confirm_day(None)[0]["close"].startswith("not evaluated: the confirmation was never judged") and "confirm_error" in confirm_note({}, [], m, t0, X11, "WAITING", 0)
