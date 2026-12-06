@@ -5,6 +5,7 @@ today = str(datetime.date.today())
 import f_signals as FS   # the Setup F signal record: its file, settings, memory and private ids point at a temp folder, never at the real ones
 _T = tempfile.mkdtemp(); FS.LOG, FS.PROOF, FS.CFG, FS.MEM = (os.path.join(_T, x) for x in ("signals.jsonl", "proof.json", "alerts_config.json", "sent.json"))
 S.ALERT_STATE = os.path.join(tempfile.mkdtemp(), "state.json")
+import phone; phone.H = _T; phone.OUT = os.path.join(_T, "outbox.jsonl")   # the text outbox and its settings: the temp folder too (no "sms" setting there = ask the provider directly)
 S.PLAN = {**S.PLAN, "balance": 8355.13}   # pins the 7% cap at $600 for these checks
 # pin the clock mid-session so the closing-run rule (always push after 3pm ET) cannot fire
 class _DT(datetime.datetime):
@@ -233,6 +234,12 @@ try:
     assert len(_tg) == 2 and "Out of quota" in _tg[0] and "LEDGER &lt;test&gt;" in _tg[0] and "OSError" in _tg[1], _tg
 finally:
     S.urllib.request.urlopen, S.notify = _real_open, _real_notify; os.environ.pop("TEXTBELT_KEY"); os.environ.pop("SMS_TO")
+# the relay setting (2026-12-05): the scan asks no provider; the text waits in the outbox for the Mac; no number and no key in that file
+import json as _j; _j.dump(dict(sms=dict(via="relay")), open(FS.CFG, "w")); os.environ.update(TEXTBELT_KEY="k", SMS_TO="5550000000")
+try:
+    S.urllib.request.urlopen = lambda *a, **k: 1 / 0; assert S.sms("LEDGER relay test") is True
+    _o = open(phone.OUT).read(); assert "LEDGER relay test" in _o and '"kind": "entry"' in _o and "5550000000" not in _o and '"k"' not in _o
+finally: S.urllib.request.urlopen = _real_open; os.remove(FS.CFG); os.environ.pop("TEXTBELT_KEY"); os.environ.pop("SMS_TO")
 print("sms ok")
 # Setup F reads finished closes: a live bar can neither make a fire nor remove one (the pinned clock is noon ET on 2026-09-24)
 _c = [20 + i * 80 / 259 for i in range(260)] + [100 - 4 * k for k in range(1, 11)] + [60 + 19 * k / 40 for k in range(1, 41)]   # long rise, drop to 60, 40 days back up to 79

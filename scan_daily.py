@@ -2050,6 +2050,8 @@ def sms(text):
     If Textbelt refuses (quota used up, bad number) or is down, the same words go to Telegram at once."""
     key, to = os.environ.get("TEXTBELT_KEY"), os.environ.get("SMS_TO")
     if not (key and to): return False
+    import phone
+    if phone.cfg()["via"] == "relay": return phone.text("entry", text)   # 2026-12-05: the provider refuses the server's country, so the Mac reads the outbox and sends it. True = queued; no text id comes back
     try:
         r = json.loads(urllib.request.urlopen("https://textbelt.com/text", urllib.parse.urlencode(dict(phone=to, message=text[:450], key=key)).encode(), timeout=20).read())
         if r.get("success"):
