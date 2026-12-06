@@ -148,6 +148,65 @@ def confirm(bs, m, now, R):
     return "INSIDE", hit
 
 
+def confirm_parts(bs, m, now, R):
+    """RECORDS ONLY (owner, 2026-12-05: "record the individual components of entry confirmation separately: candle close, volume, VWAP and
+    first-bar restrictions"). The parts of the rule in confirm(), for every closed bar, each judged on its own with its values. confirm()
+    is not changed and still decides; a bar confirms there exactly when no part here has failed.
+      close      the bar closed through the trigger
+      vwap       the close is on the right side of the day's VWAP at that bar
+      volume     the bar's volume is at least R['vol_x'] times the average of the (up to 20) bars before it; with no bar before it the engine
+                 lets it pass: "not evaluated"
+      first_bar  the 08:30 bar cannot confirm (only where the rule set has that restriction; else "not evaluated")
+    Each part: "passed", "failed" or "not evaluated: <reason>"."""
+    sg = 1 if m["direction"] == "CALLS" else -1; vw = vwap(bs); out = []
+    for i, b in enumerate(bs):
+        if b[0] + M(R["bar"]) > now: continue
+        prev = [x[5] for x in bs[max(0, i - 20):i]]; avg = sum(prev) / len(prev) if prev else 0; yn = lambda x: "passed" if x else "failed"
+        P = dict(close=yn(sg * (b[4] - m["trigger"]) > 0), vwap=yn(sg * (b[4] - vw[i]) > 0),
+                 volume=yn(b[5] >= R["vol_x"] * avg) if avg else "not evaluated: no earlier bar to compare with (the engine lets it pass)",
+                 first_bar=yn((b[0].hour, b[0].minute) != (8, 30)) if R["skip_first_bar"] else "not evaluated: this rule set has no first-bar restriction")
+        out.append(dict(t=b[0].isoformat(timespec="minutes"), close=round(b[4], 4), trigger=m["trigger"], vwap=round(vw[i], 4), volume=b[5], reference=round(avg, 1), factor=R["vol_x"],
+                        parts=P, failed=[k for k in ("close", "vwap", "volume", "first_bar") if P[k] == "failed"]))
+    return out
+
+
+def confirm_note(tr, bs, m, now, R, code, hit):
+    """RECORDS ONLY. Called at every look where step() judges the confirmation, with confirm()'s own answer (code, hit). It keeps a tally of
+    the day in tr['confirm'] (each closed bar once) and returns what this look saw. It decides nothing; a fault is written down, never raised.
+      tr['confirm']: bars (closed bars judged) · close_failed (bars that did not close through the trigger) · nearest (the best of those:
+        its close and how far it was short) · through (every bar that DID close through the trigger, with all its parts and values; 12 at most,
+        through_more counts the rest) · now (this look: result, still_through, window)
+      still_through  after a bar confirmed, the newest closed bar must still close through the trigger (else the engine waits)
+      window         the control's entry window (rule sets without a window: "not evaluated")"""
+    try:
+        sg = 1 if m["direction"] == "CALLS" else -1; C = tr.setdefault("confirm", dict(bars=0, close_failed=0, nearest=None, through=[], through_more=0, last=None)); rows = confirm_parts(bs, m, now, R)
+        for x in rows:
+            if C["last"] and x["t"] <= C["last"]: continue
+            C["bars"] += 1; C["last"] = x["t"]
+            if x["parts"]["close"] == "passed":
+                if len(C["through"]) < 12: C["through"].append(x)
+                else: C["through_more"] += 1
+            else:
+                C["close_failed"] += 1; short = round(sg * (m["trigger"] - x["close"]), 4)
+                if C["nearest"] is None or short < C["nearest"]["short_by"]: C["nearest"] = dict(t=x["t"], close=x["close"], trigger=m["trigger"], short_by=short)
+        none = "not evaluated: no bar has confirmed yet"
+        C["now"] = dict(t=iso(now), result=code, still_through=none if hit is None else "failed" if sg * (rows[-1]["close"] - m["trigger"]) <= 0 else "passed",
+                        window="not evaluated: this rule set has no entry window" if R["window_atr"] is None else none if hit is None else "failed" if code == "PAST" else "passed")
+        return dict(C["now"], bar=None if hit is None else next((x for x in rows if x["t"] == bs[hit][0].isoformat(timespec="minutes")), None))
+    except Exception as ex: return dict(confirm_error=str(ex)[:80])
+
+
+def confirm_day(C):
+    """RECORDS ONLY. Which part kept a day from a confirmed entry, from the day's tally: -> (parts of the best bar, the parts that failed).
+    No bar closed through the trigger -> ["close"]. Else the bar that closed through with the fewest failed parts (the first such) says which
+    of volume, vwap, first_bar failed. A bar that did confirm while the engine was not looking, with the price back through the level at every
+    later look -> ["still_through"]."""
+    if not C: n = "not evaluated: the confirmation was never judged at a look"; return dict(close=n, vwap=n, volume=n, first_bar=n, still_through=n), []
+    if not C["through"]: n = "not evaluated: no 5-minute bar closed through the trigger"; return dict(close="failed", vwap=n, volume=n, first_bar=n, still_through=n), ["close"]
+    best = min(C["through"], key=lambda x: len(x["failed"])); st = (C.get("now") or {}).get("still_through", "not evaluated: no look")
+    return dict(best["parts"], still_through=st, bar=best["t"]), (best["failed"] or (["still_through"] if st == "failed" else []))
+
+
 def contract_codes(o, earn, today, equity, R):
     """The hard contract rules that fail for one quoted contract o = dict(exp, k, bid, ask)."""
     codes = []; dte = (dt.date.fromisoformat(o["exp"]) - today).days
@@ -234,6 +293,7 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
     elif st == READY and not ready: ev(tr, READY, WAIT, now, why_not or "price moved away from the trigger", **said_no()); st = WAIT
     if (now.hour, now.minute) < R["first_check"] or (now.hour, now.minute) >= R["last_entry"]: return tr
     code, i = confirm(agg(b1, R["bar"]), m, now, R)
+    cp = confirm_note(tr, agg(b1, R["bar"]), m, now, R, code, i)                 # records only: the parts of the confirmation at this look
     if code in ("INSIDE", "PAST") and "signal" not in T: T["signal"] = iso(now)
     if code == "INSIDE":
         if st == READY:
@@ -243,14 +303,14 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
                              past_atr=past, band=band(past), stock_in=last, stock_for_take=round(last + sg * c["ask"], 2), market=market, market_against=gate,
                              tags=entry_tags(m, sg, last, b1, c, T, now),
                              entry_bid=c["bid"], entry_ask=c["ask"], entry_quote_t=iso(c["t"]), entry_quote_label=c["quote_label"], entry_quote_source=c["quote_source"])
-            ev(tr, READY, NOW, now, "entry condition met", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, band=band(past), market=market, market_against=gate); ev(tr, NOW, ACTIVE, now, "paper position open")
+            ev(tr, READY, NOW, now, "entry condition met", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, band=band(past), market=market, market_against=gate, confirmation=cp); ev(tr, NOW, ACTIVE, now, "paper position open")
         elif "refused" not in T:                                              # the trigger came and something was not in place: logged once, with the reason
             T["refused"] = why_not or "not ready"; tr["refusal"] = said_no()
-            tr["events"].append(dict(t=iso(now), frm=st, to=st, why="entry refused: " + T["refused"], tags=entry_tags(m, sg, last, b1, cand, T, now), ask_label=cand.get("quote_label") if cand else "missing", **tr["refusal"]))
+            tr["events"].append(dict(t=iso(now), frm=st, to=st, why="entry refused: " + T["refused"], tags=entry_tags(m, sg, last, b1, cand, T, now), ask_label=cand.get("quote_label") if cand else "missing", confirmation=cp, **tr["refusal"]))
     elif code == "PAST" and R["missed_final"] and not hard:
         gap = sg * (b1[0][1] - m["trigger"]) > R["window_atr"] * m["atr"]
         ev(tr, st, MISSED, now, "opened beyond the entry window (gap)" if gap else "ran past the entry window before a bar closed inside it", stock=last,
-           **said_no([blk("ENTRY_WINDOW", f"the last 5-minute close is more than {R['window_atr']} ATR past the trigger")]))
+           confirmation=cp, **said_no([blk("ENTRY_WINDOW", f"the last 5-minute close is more than {R['window_atr']} ATR past the trigger")]))
     return tr
 
 
@@ -375,8 +435,11 @@ def close_day(tr, now):
     if r and "stale" in r: ev(tr, tr["state"], MISSED, now, "the break came but the " + r + " (data)", **(tr.get("refusal") or {}))
     elif r: ev(tr, tr["state"], REJECTED, now, r, **(tr.get("refusal") or {}))
     elif "signal" in T: ev(tr, tr["state"], MISSED, now, "the break came but no valid entry followed (back through the level before it could be taken)")
-    else: ev(tr, tr["state"], EXPIRED, now, "no trigger today" + ("" if "touch" not in T else " (price touched the level but the break was not confirmed)"),
-             **({} if "touch" not in T else blockers([blk("CONFIRMATION", "price touched the level and no 5-minute bar confirmed the break; which part failed (close, VWAP side, volume, first bar) is not recorded")])))
+    elif "touch" not in T: ev(tr, tr["state"], EXPIRED, now, "no trigger today")
+    else:
+        try: parts, failed = confirm_day(tr.get("confirm")); b = dict(blk("CONFIRMATION", "price touched the level and no 5-minute bar confirmed the break; failed: " + (", ".join(failed) or "not known")), parts=parts, failed=failed); extra = dict(blockers([b]), confirmation=dict(tr.get("confirm") or {}, day_failed=failed))
+        except Exception as ex: extra = dict(confirm_error=str(ex)[:80])
+        ev(tr, tr["state"], EXPIRED, now, "no trigger today (price touched the level but the break was not confirmed)", **extra)
     return tr
 
 
@@ -754,6 +817,31 @@ def selftest():
     assert (p["entry_bid"], p["entry_ask"], p["entry_quote_label"], p["entry_quote_source"], p["entry_quote_t"]) == (2.0, 2.1, "indicative", "alpaca indicative", p["opened"]) and tr["times"]["ask_first_label"] == "indicative", p
     assert [(e.get("quote_label"), e.get("quote_source")) for e in tr["events"] if e["to"] == READY or "contract check" in e["why"]] == [("indicative", "alpaca indicative")] * 2
     assert run(fast, X11)["pos"]["entry_quote_label"] == "unnamed" and run(fast, X11, quote=lambda now: (lambda e, k: (2.0, 2.1, now, "trade print (replay)")))["pos"]["entry_quote_label"] == "print"
+    # RECORDS ONLY: the parts of the confirmation, each on its own (close, VWAP side, volume, first bar), with the values. confirm() still decides:
+    # a bar confirms there exactly when no part has failed here
+    lowv = flat + near + [(t0 + M(15 + i), 99.9, 100.2, 99.9, 100.1, 100) for i in range(5)]                  # closes through the trigger, on ordinary volume
+    high = [(t0 + M(i), 103.0, 103.1, 102.9, 103.0, 100) for i in range(10)] + [(t0 + M(10 + i), 100.5, 100.6, 100.1, 100.2, 900) for i in range(5)]   # falls to just over the trigger: under the day's VWAP
+    for bars_, R_ in ((win, CONTROL), (win, X11), (fast, X11), (gapd, X11), (gapd, CONTROL), (lowv, X11), (high, X11), (late, X11), (wob, CONTROL)):
+        for n in range(5, len(bars_) + 1):
+            now_ = bars_[n - 1][0] + M(1); b5 = agg(bars_[:n], 5); rows = confirm_parts(b5, m, now_, R_); hit_ = confirm(b5, m, now_, R_)[1]
+            mine = next((x["t"] for x in rows if not x["failed"]), None); assert mine == (None if hit_ is None else b5[hit_][0].isoformat(timespec="minutes")), (n, mine, hit_)
+    x = confirm_parts(agg(lowv, 5), m, t0 + M(20), X11)[-1]
+    assert x["failed"] == ["volume"] and x["parts"] == dict(close="passed", vwap="passed", volume="failed", first_bar="passed") and (x["close"], x["trigger"], x["volume"], x["reference"], x["factor"]) == (100.1, 100.0, 500, 500.0, 1.2), x
+    x = confirm_parts(agg(high, 5), m, t0 + M(15), X11); assert [r["failed"] for r in x] == [["vwap", "first_bar"], ["vwap", "volume"], ["vwap"]] and x[2]["vwap"] > x[2]["close"] > 100 and x[0]["parts"]["volume"].startswith("not evaluated: no earlier bar"), x
+    assert confirm_parts(agg(gapd, 5), m, t0 + M(5), CONTROL)[0]["parts"]["first_bar"] == "not evaluated: this rule set has no first-bar restriction"
+    # a day that ends with a touch and no confirmation says which part failed: the close · the volume · the VWAP side · the first bar; the day's tally is on the record
+    def day_end(bars_, R_=X11): e = close_day(run(bars_, R_), t0 + M(390))["events"][-1]; return e["blockers"][0]["failed"], e["blockers"][0]["parts"], e["confirmation"]
+    f, P_, C_ = day_end(flat + near + [(t0 + M(15 + i), 99.9, 100.2, 99.9, 99.95, 100) for i in range(5)])
+    assert f == ["close"] and P_["close"] == "failed" and P_["volume"].startswith("not evaluated: no 5-minute bar closed") and C_["through"] == [] and C_["nearest"] == dict(t=iso(t0 + M(15))[:16] + "-06:00", close=99.95, trigger=100.0, short_by=0.05) and C_["day_failed"] == ["close"], (f, P_, C_)
+    f, P_, C_ = day_end(lowv); assert f == ["volume"] and P_["close"] == "passed" and P_["vwap"] == "passed" and len(C_["through"]) == 1 and C_["bars"] == 4 and C_["close_failed"] == 3, (f, C_)
+    f, P_, C_ = day_end(high); assert f == ["vwap"] and P_["volume"] == "passed" and [len(r["failed"]) for r in C_["through"]] == [2, 2, 1], (f, C_)       # three bars closed through the trigger; the best one (one failed part) says why the day did not confirm
+    f, P_, C_ = day_end(gapd); assert f == ["first_bar"] and P_["first_bar"] == "failed" and P_["close"] == "passed", (f, P_)
+    # the entry, a refusal and the control's MISSED carry the parts of the confirming bar and what the look saw; the tally is JSON
+    tr = run(fast, X11); cf = next(e for e in tr["events"] if e["to"] == NOW)["confirmation"]
+    assert cf["result"] == "INSIDE" and cf["bar"]["failed"] == [] and cf["bar"]["parts"]["volume"] == "passed" and cf["still_through"] == "passed" and cf["window"].startswith("not evaluated: this rule set has no entry window") and json.dumps(tr["confirm"]), cf
+    tr = run(fast); assert tr["events"][-1]["confirmation"]["window"] == "failed" and tr["events"][-1]["confirmation"]["result"] == "PAST"
+    rf = next(e for e in run(fast, X11, market="BEARISH")["events"] if e["why"].startswith("entry refused")); assert rf["confirmation"]["bar"]["failed"] == [] and rf["first_blocker"] == "MARKET_GATE"
+    assert confirm_day(None)[1] == [] and confirm_day(None)[0]["close"].startswith("not evaluated: the confirmation was never judged") and "confirm_error" in confirm_note({}, [], m, t0, X11, "WAITING", 0)
     print("v1x ok")
 
 

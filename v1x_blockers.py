@@ -12,6 +12,9 @@ Not counted again: the day's final REJECTED line (a copy of the refusal) and REA
 For each day and over all days: refusals; in how many of them each CLASS and each RULE says no (a refusal with several blockers counts in
 each); how often each rule is the first one the engine asks (today's reason text starts there); single blocker against several; and how often a rule could not be
 judged ("not evaluated": no quote, no contract).
+CONFIRMATION PARTS (owner, 2026-12-05: "which condition fails rather than one combined blocker"): for the days that ended "touched, not
+confirmed", which part failed, alone and together: close (no 5-minute bar closed through the trigger), volume, vwap, first_bar (taken from
+the bar that closed through the trigger with the fewest failed parts), still_through. A stock and day counts once for each track.
   python3 v1x_blockers.py [records file]      default: the tracks' own records file
   python3 v1x_blockers.py test"""
 import collections, json, sys
@@ -42,8 +45,17 @@ def table(rows):
                 touched_not_confirmed=len(rows) - len(R))
 
 
+def confirmation(records):
+    """The days that ended with a touch and no confirmed break: which part failed. -> dict(days, alone_or_together, part, by_track, bars_through)"""
+    D = [r for r in records if r.get("kind") == "v1x" and (r.get("event") or {}).get("to") == "EXPIRED" and "confirmation" in r["event"] and not str(r.get("track", "")).endswith("-twin")]
+    C = collections.Counter; F = [tuple(r["event"]["confirmation"].get("day_failed") or ["not known"]) for r in D]; bars = [x for r in D for x in r["event"]["confirmation"].get("through", [])]
+    return dict(days=len(D), alone_or_together=dict(C(" + ".join(f) for f in F).most_common()), part=dict(C(p for f in F for p in f).most_common()),
+                by_track={t: dict(C(" + ".join(f) for r, f in zip(D, F) if r["track"] == t).most_common()) for t in sorted({r["track"] for r in D})},
+                bars_through=dict(n=len(bars), failed=dict(C(p for x in bars for p in x["failed"]).most_common()), failed_together=dict(C(" + ".join(x["failed"]) or "none" for x in bars).most_common())))
+
+
 def text(records):
-    rows = refusals(records); L = []
+    rows = refusals(records); L = []; c = confirmation(records)
     def block(name, t):
         L.append(f"{name}: {t['refusals']} refusals ({', '.join(f'{k} {v}' for k, v in t['by_kind'].items()) or 'none'}) · one blocker {t['single']} · several {t['several']} · touched, not confirmed {t['touched_not_confirmed']}")
         if not t["refusals"]: return
@@ -54,6 +66,11 @@ def text(records):
         if t["not_evaluated"]: L.append("  not evaluated: " + " · ".join(f"{k} {v}" for k, v in t["not_evaluated"].items()))
         L.append("  by track: " + " · ".join(f"{k} {v}" for k, v in t["by_track"].items()))
     block("ALL DAYS", table(rows))
+    if c["days"]:
+        L.append(f"CONFIRMATION PARTS: {c['days']} track-days ended touched, not confirmed · which part failed: " + " · ".join(f"{k} {v}" for k, v in c["alone_or_together"].items()))
+        L.append("  any part: " + " · ".join(f"{k} {v}" for k, v in c["part"].items()))
+        L += [f"  {t}: " + " · ".join(f"{k} {v}" for k, v in d.items()) for t, d in c["by_track"].items()]
+        b = c["bars_through"]; L.append(f"  the {b['n']} bars that closed through the trigger on those days failed: " + (" · ".join(f"{k} {v}" for k, v in b["failed_together"].items()) or "none"))
     for d in sorted({x["day"] for x in rows}): block(d, table([x for x in rows if x["day"] == d]))
     return "\n".join(L)
 
@@ -79,6 +96,16 @@ def selftest():
     assert (t["single"], t["several"], t["no_blocker_judged"]) == (3, 2, 0) and t["not_evaluated"] == {"SPREAD_FAIL": 1, "COST_FAIL": 1} and t["classes_together"] == {"configured capital limit + hard portfolio risk + strategy rule": 1}, t
     assert table(refusals([x for x in R if x.get("day") == "2026-12-07"]))["refusals"] == 2 and text(R) == text(json.loads(json.dumps(R))) and text(R).splitlines()[0].startswith("ALL DAYS: 5 refusals")
     assert "2026-12-07: 2 refusals" in text(R) and "2026-12-08: 3 refusals" in text(R) and table(refusals([dict(kind="v1x", track="1.1x", sym="A", event=dict(t="t", why="entry refused: x"))]))["refusals"] == 0   # records from before this change hold no list
+    # the confirmation parts of the days that ended touched, not confirmed
+    def day(track, sym, failed, through=()):
+        return dict(kind="v1x", track=track, sym=sym, day="2026-12-09", event=dict(t="2026-12-09T15:00:00-06:00", frm="WAIT", to="EXPIRED", why="no trigger today (price touched the level but the break was not confirmed)",
+                    blockers=[dict(b("CONFIRMATION", "strategy rule"), failed=failed)], first_blocker="CONFIRMATION", confirmation=dict(day_failed=failed, through=[dict(failed=f) for f in through])))
+    Q = [day("1.1x", "A", ["close"]), day("1.1x", "B", ["volume"], [["volume"], ["vwap", "volume"]]), day("1.1x", "C", ["vwap", "volume"], [["vwap", "volume"]]), day("1.1x", "D", ["first_bar"], [["first_bar"]]),
+         day("1.0-control", "A", ["close"]), day("1.1x-twin", "T", ["close"]), R[8]]
+    c = confirmation(Q)
+    assert c["days"] == 5 and c["alone_or_together"] == {"close": 2, "volume": 1, "vwap + volume": 1, "first_bar": 1} and c["part"] == {"close": 2, "volume": 2, "vwap": 1, "first_bar": 1}, c
+    assert c["by_track"] == {"1.0-control": {"close": 1}, "1.1x": {"close": 1, "volume": 1, "vwap + volume": 1, "first_bar": 1}} and c["bars_through"] == dict(n=4, failed={"volume": 3, "vwap": 2, "first_bar": 1}, failed_together={"volume": 1, "vwap + volume": 2, "first_bar": 1}), c
+    assert "CONFIRMATION PARTS: 5 track-days" in text(Q) and "CONFIRMATION PARTS" not in text(R[:8]) and confirmation(R)["days"] == 0                 # records from before this change: no parts, no table
     print("v1x blockers ok")
 
 
