@@ -211,25 +211,92 @@ def entry_tags(m, sg, last, b1, c, T, now):
                 ask_mult=round(c["ask"] / T["ask_first"], 3) if c and c.get("ask") and T.get("ask_first") else None)
 
 
+def quote_view(q, now, R):
+    """EXIT LOGGING. What one look saw of an option quote, q = (bid, ask, quote time[, source]) or None, with a label. Nothing is invented:
+    what was not there is None. label: missing (no quote, no quote time, or neither bid nor ask) · stale (older than the engine's own
+    freshness rule, R['quote_max_age']) · indicative (the source says so: not a firm market) · ok. source None = the data function named none."""
+    t = q[2] if q and len(q) > 2 else None; src = q[3] if q and len(q) > 3 else None; age = None if t is None else round((now - t).total_seconds())
+    if not q or t is None or not (q[0] or q[1]): return dict(bid=None, ask=None, t=iso(t) if t else None, age=age, source=src, label="missing")
+    return dict(bid=q[0], ask=q[1], t=iso(t), age=age, source=src, label="stale" if age > R["quote_max_age"] else "indicative" if "indicative" in str(src or "").lower() else "ok")
+
+
+def look_log(p, sg, now, b1, v):
+    """EXIT LOGGING ONLY (owner, 2026-12-05). Called at every look at an open position, with the bars and the quote view that look already
+    has: no data request, no decision. It writes into the position:
+      stop_touch_t, stop_touch_px   the FIRST bar that began at or after the entry look whose low (calls) or high (puts) is at or through the
+                                    stop: the crossing MINUTE (the bar's start) and that low/high. Not a tick: finer data is not read.
+      stop_touch_evidence           "1-minute bar" (the width of the bars read), or "last price at the look" when no bar shows the crossing
+                                    and the engine's last price is through the stop (then the time is the look itself)
+      stop_worst_px                 the worst low (calls) / high (puts) from that bar up to this look
+      stop_touch_bid (+ _t, _label) the option bid of a look whose quote is stamped inside the crossing minute; None + stop_touch_bid_why when
+                                    no usable quote (ok or indicative) has such a stamp. The engine looks once a minute, so often there is none.
+      quote_seen                    this look's bid, its stamp and label, kept for the next look only"""
+    t0 = dt.datetime.fromisoformat(p["opened"]); since = [b for b in b1 if b[0] >= t0]; ext = lambda b: b[3] if sg > 0 else b[2]; last = round(b1[-1][4], 4)
+    if "stop_touch_t" not in p:
+        hit = next((b for b in since if sg * (ext(b) - p["stop"]) <= 0), None); seen = [x for x in (p.get("quote_seen"), v) if x and x["label"] in ("ok", "indicative")]; near = None
+        if hit is not None:
+            gaps = [(b[0] - a[0]).total_seconds() / 60 for a, b in zip(b1, b1[1:])]; w = max(1, round(min(gaps))) if gaps else 1
+            p.update(stop_touch_t=hit[0].isoformat(timespec="minutes"), stop_touch_px=round(ext(hit), 4), stop_touch_evidence=f"{w}-minute bar")
+            near = [x for x in seen if 0 <= (dt.datetime.fromisoformat(x["t"]) - hit[0]).total_seconds() < 60 * w]
+        elif sg * (last - p["stop"]) <= 0:
+            p.update(stop_touch_t=iso(now), stop_touch_px=last, stop_touch_evidence="last price at the look"); near = [x for x in seen if x is v]
+        if near: c = min(near, key=lambda x: dt.datetime.fromisoformat(x["t"])); p.update(stop_touch_bid=c["bid"], stop_touch_bid_t=c["t"], stop_touch_bid_label=c["label"])
+        elif near is not None: p.update(stop_touch_bid=None, stop_touch_bid_why="no usable option quote is stamped inside the crossing minute")
+    if "stop_touch_t" in p:
+        T = dt.datetime.fromisoformat(p["stop_touch_t"]); vals = [ext(b) for b in since if b[0] >= T.replace(second=0)] + [last] + ([p["stop_worst_px"]] if "stop_worst_px" in p else [])
+        p["stop_worst_px"] = round(min(vals) if sg > 0 else max(vals), 4)
+    p["quote_seen"] = {k: v[k] for k in ("bid", "t", "label")}
+
+
+def exit_log(p, now, b1, v, gone):
+    """EXIT LOGGING ONLY. The fields of the exit record (they sit in the position, which every record carries). Observed values only.
+      exit_bid, exit_ask, exit_quote_t, exit_quote_source, exit_quote_label   the quote of the exact contract at the look that acted
+                                    (exit_quote_age, its age at that look, was already there)
+      exit_data_age                 seconds since the start of the newest stock bar at that look (None for an expired option: its value
+                                    comes from the stock price of an earlier look)
+      acted_t, touch_to_act_s       the look that acted; seconds from the START of the crossing minute to it (None: the stop was never touched)
+      available_price_change        exit_bid minus stop_touch_bid: the change in the price that was on offer. None, with
+                                    available_price_change_why, when either quote is not there. This is NOT realized slippage: a paper
+                                    position has no fill price."""
+    for k in ("stop_touch_t", "stop_touch_px", "stop_touch_evidence", "stop_worst_px", "stop_touch_bid", "stop_seen_t", "stop_seen_stock"): p.setdefault(k, None)
+    T, tb = p["stop_touch_t"], p["stop_touch_bid"]; firm = not gone and v["label"] in ("ok", "indicative") and v["bid"] is not None
+    chg = round(v["bid"] - tb, 2) if firm and tb is not None else None
+    why = None if chg is not None else "no option quote at the exit: the value comes from the stock price" if not firm else "the stop was never touched" if not T else p.get("stop_touch_bid_why")
+    p.update(exit_bid=v["bid"], exit_ask=v["ask"], exit_quote_t=v["t"], exit_quote_source=v["source"], exit_quote_label=v["label"],
+             exit_data_age=None if gone else round((now - b1[-1][0]).total_seconds()), acted_t=iso(now),
+             touch_to_act_s=round((now - dt.datetime.fromisoformat(T)).total_seconds()) if T else None, available_price_change=chg, available_price_change_why=why)
+    p.pop("quote_seen", None)
+
+
 def manage(tr, now, b1, quote, R):
     """An open paper position: out at the chart stop, the premium target, the premium stop, or 14:45 CT on expiry day (the control's exits).
     Data freshness is part of the rule here: a premium target or stop needs a FRESH quote (an old bid proves nothing); a chart stop or the
-    expiry-day exit with no fresh quote waits for one and says so; an option past its expiry is closed at what it is worth."""
+    expiry-day exit with no fresh quote waits for one and says so; an option past its expiry is closed at what it is worth.
+    Exit logging (quote_view, look_log, exit_log) only writes fields. It decides nothing, and a fault in it is noted (exit_log_error), never raised."""
     p = tr["pos"]; sg = 1 if p["right"] == "C" else -1; spot = round(b1[-1][4], 4); q = quote(p["exp"], p["k"])
     age = (now - q[2]).total_seconds() if q and q[2] else None; live = q is not None and q[0] and age is not None and age <= R["quote_max_age"]; bid = q[0] if live else None
     if bid: p["best"] = max(p["best"] or 0, bid); p["worst"] = min(p["worst"] or 9e9, bid)
     today = now.date().isoformat(); gone = today > p["exp"]
     if gone: spot = p.get("stock_seen", spot)                                # past its expiry: worth what the stock was at the last pass up to the expiry day, not today's price
     else: p["stock_seen"] = spot
+    v = None
+    try:
+        v = quote_view(q, now, R)
+        if not gone: look_log(p, sg, now, b1, v)
+    except Exception as ex: p["exit_log_error"] = str(ex)[:80]
     why = p.get("exit_pending") or ("chart stop" if sg * (spot - p["stop"]) <= 0 else "premium target" if bid and bid >= p["take"] else "premium stop" if bid and bid <= p["cut"] else
                                      "expiry day" if gone or (today == p["exp"] and (now.hour, now.minute) >= (14, 45)) else None)
     if not why: return tr
     if today > p["exp"]: px, why, age = round(max(0.0, sg * (spot - p["k"])), 2), "expired (valued at stock price minus strike)", None
     elif bid: px = bid
     else:
-        if "exit_pending" not in p: p["exit_pending"] = why; tr["events"].append(dict(t=iso(now), frm=ACTIVE, to=ACTIVE, why=f"{why}: waiting for a fresh option quote to close"))
+        if "exit_pending" not in p:
+            p["exit_pending"] = why; tr["events"].append(dict(t=iso(now), frm=ACTIVE, to=ACTIVE, why=f"{why}: waiting for a fresh option quote to close"))
+            if why == "chart stop": p.update(stop_seen_t=iso(now), stop_seen_stock=spot)       # exit logging: the stop was seen at this look and waits for a quote
         return tr
     p.update(exit=px, closed=iso(now), pl=round((px - p["fill"]) * 100 - 2 * FEE, 2), stock_out=spot, exit_quote_age=None if age is None else round(age)); p.pop("exit_pending", None)
+    try: exit_log(p, now, b1, v, gone)
+    except Exception as ex: p["exit_log_error"] = str(ex)[:80]
     ev(tr, ACTIVE, EXIT, now, why, exit=px, pl=p["pl"], stock=spot)
     return tr
 
@@ -557,6 +624,34 @@ def selftest():
     tws = [st["v1x"]["tracks"][R["name"]]["twins"]["2026-12-01:X"] for R in (X11, X11R, X11T)]; order = sorted(names); random.Random("2026-12-01:X:C").shuffle(order)
     assert {t["sym"] for t in tws} == {order[0]} and all(t["seed"] == "2026-12-01:X:C" == t["events"][0]["seed"] for t in tws), [(t["sym"], t["seed"]) for t in tws]
     assert sum(1 for r in rec if r["track"].endswith("-twin") and r["event"].get("seed") == "2026-12-01:X:C") == 3
+    # EXIT LOGGING (owner, 2026-12-05): fields only, the same exits as before. A chart stop that waits for a quote: the first bar through the stop, when it was
+    # seen, when the engine acted, the bid and ask of the exact contract with the quote's own time, and the change in the bid on offer since the crossing minute
+    tr = run(drop, quote=stale_then); p = tr["pos"]; hm_ = lambda s: s[11:16]
+    assert tr["state"] == EXIT and tr["events"][-1]["why"] == "chart stop" and p["exit"] == 1.5 and "exit_log_error" not in p and "quote_seen" not in p
+    assert hm_(p["stop_touch_t"]) == "08:51" and p["stop_touch_px"] == 98.5 and p["stop_touch_evidence"] == "1-minute bar" and p["stop_worst_px"] == 98.5, p
+    assert hm_(p["stop_seen_t"]) == "08:52" and p["stop_seen_stock"] == 98.6 and hm_(p["acted_t"]) == "08:54" == hm_(p["closed"]) and p["touch_to_act_s"] == 180 and p["exit_data_age"] == 60, p
+    assert (p["exit_bid"], p["exit_ask"], p["exit_quote_label"], p["exit_quote_source"], hm_(p["exit_quote_t"]), p["exit_quote_age"]) == (1.5, 1.6, "ok", None, "08:54", 0), p
+    assert (p["stop_touch_bid"], hm_(p["stop_touch_bid_t"]), p["available_price_change"], p["available_price_change_why"]) == (2.0, "08:51", -0.5, None), p   # the 08:51 look's quote is stamped in the crossing minute
+    assert not [k for k in list(p) + [k for e in tr["events"] for k in e] if "slip" in k.lower()]                    # nothing is named slippage: a paper position has no fill
+    # the labels: missing (no quote, no time, no bid and no ask), stale, indicative (the source says so), ok; a missing value stays None
+    qn = t0 + M(30); qv = lambda q: quote_view(q, qn, X11)
+    assert qv(None) == dict(bid=None, ask=None, t=None, age=None, source=None, label="missing") and qv((0.0, 0.0, None))["label"] == "missing" and qv((0.0, 0.0, qn))["bid"] is None
+    assert qv((1.0, 1.1, qn - M(6)))["label"] == "stale" and qv((1.0, 1.1, qn - M(6)))["age"] == 360 and qv((1.0, 1.1, qn - M(5)))["label"] == "ok"
+    assert qv((1.0, 1.1, qn, "alpaca, indicative feed")) == dict(bid=1.0, ask=1.1, t=iso(qn), age=0, source="alpaca, indicative feed", label="indicative") and qv((1.0, 1.1, qn - M(9), "indicative"))["label"] == "stale"
+    assert qv((0.0, 0.05, qn))["bid"] == 0.0 and qv((0.0, 0.05, qn))["label"] == "ok"                                 # a stamped zero bid is a value, not a gap
+    ind = lambda now: (lambda e, k: (2.0, 2.1, now, "alpaca indicative") if now <= t0 + M(21) else (1.5, 1.6, now, "alpaca indicative"))
+    p = run(drop, quote=ind)["pos"]; assert p["exit_quote_label"] == "indicative" and p["exit_quote_source"] == "alpaca indicative" and p["stop_touch_bid_label"] == "indicative" and p["exit"] == 1.5 and hm_(p["acted_t"]) == "08:52"
+    assert p["touch_to_act_s"] == 60 and p["stop_seen_t"] is None and p["available_price_change"] == -0.5                 # acted at the first look after the crossing minute: nothing waited
+    # an exit that is not a stop: the stop fields are None with the reason; an expired option: no quote, labelled missing, nothing invented
+    p = run(win, quote=lambda now: (lambda e, k: (3.3, 3.4, now) if now >= t0 + M(21) else (2.0, 2.1, now)))["pos"]
+    assert p["stop_touch_t"] is None and p["touch_to_act_s"] is None and p["available_price_change"] is None and p["available_price_change_why"] == "the stop was never touched" and p["exit_bid"] == 3.3 and p["exit_ask"] == 3.4
+    tr = run(fast, X11); manage(tr, e1, [(e1 - M(1), 99.5, 99.6, 99.4, 99.5, 100)], noq, X11); manage(tr, e2, mon, noq, X11); p = tr["pos"]
+    assert tr["state"] == EXIT and (p["exit_bid"], p["exit_ask"], p["exit_quote_t"], p["exit_quote_label"], p["exit_data_age"], p["available_price_change"]) == (None, None, None, "missing", None, None) and "no option quote at the exit" in p["available_price_change_why"], p
+    # no bar shows the crossing (the only bar began before the entry look): the evidence is the last price at the look, and the time is the look
+    tr = run(fast, X11); lk = dt.datetime.fromisoformat(tr["pos"]["opened"]) + M(1); manage(tr, lk, [(lk - M(3), 99.2, 99.3, 98.8, 98.9, 100)], q(lk), X11); p = tr["pos"]
+    assert tr["state"] == EXIT and p["stop_touch_evidence"] == "last price at the look" and p["stop_touch_t"] == iso(lk) and p["stop_touch_px"] == 98.9 and p["touch_to_act_s"] == 0 and p["available_price_change"] == 0.0, p
+    # a fault in the logging is noted and never stops the exit
+    tr = run(fast, X11); tr["pos"]["opened"] = "not a time"; manage(tr, lk, [(lk - M(3), 99.2, 99.3, 98.8, 98.9, 100)], q(lk), X11); assert tr["state"] == EXIT and tr["pos"]["exit"] == 2.0 and "exit_log_error" in tr["pos"]
     print("v1x ok")
 
 
