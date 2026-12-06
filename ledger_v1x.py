@@ -337,6 +337,7 @@ def live_tick(st, plans, market, now, equity, io, record, tracks):
         for tr in list(S["tracks"].values()) + list(S["open"].values()) + list(S["twins"].values()):
             tr.pop("candidates", None)
             if tr.get("contract") and not isinstance(tr["contract"].get("t"), (str, type(None))): tr["contract"] = dict(tr["contract"], t=tr["contract"]["t"].isoformat())
+    del errs[:-20]                                                            # a stock that fails every minute must not grow the state file all day
     return V
 
 
@@ -465,6 +466,10 @@ def selftest():
     manage(tr, e2, mon, noq, X11); assert tr["state"] == EXIT and tr["pos"]["exit"] == 0.0 and tr["pos"]["stock_out"] == 99.5 and tr["events"][-1]["why"].startswith("expired"), tr["events"][-1]
     tr = run(fast, X11); manage(tr, e1 - M(30), [(e1 - M(31), 100.6, 100.7, 100.5, 100.6, 100)], q(e1 - M(30)), X11); assert tr["state"] == ACTIVE          # no pass at all after 14:20 on expiry day
     manage(tr, e2, mon, noq, X11); assert tr["state"] == EXIT and tr["pos"]["exit"] == 0.6 and tr["pos"]["closed"][11:16] == "08:36", tr["events"][-1]
+    # a stock whose data fails every minute: the error list in the state file keeps the last 20 lines, not one line a minute a track
+    st = {}
+    for n in range(30): live_tick(st, {"BAD": plans["BAD"]}, "MIXED", t0 + M(6 + n), 15000, io_for(6, t0 + M(6 + n), 2.0, 2.1), rec.append, [X11, X11R])
+    assert len(st["v1x"]["errors"]) == 20 and st["v1x"]["errors"][-1][0][11:16] == "09:05", len(st["v1x"]["errors"])
     print("v1x ok")
 
 
