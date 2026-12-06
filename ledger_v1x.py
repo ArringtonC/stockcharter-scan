@@ -214,9 +214,11 @@ def manage(tr, now, b1, quote, R):
     p = tr["pos"]; sg = 1 if p["right"] == "C" else -1; spot = round(b1[-1][4], 4); q = quote(p["exp"], p["k"])
     age = (now - q[2]).total_seconds() if q and q[2] else None; live = q is not None and q[0] and age is not None and age <= R["quote_max_age"]; bid = q[0] if live else None
     if bid: p["best"] = max(p["best"] or 0, bid); p["worst"] = min(p["worst"] or 9e9, bid)
-    today = now.date().isoformat()
+    today = now.date().isoformat(); gone = today > p["exp"]
+    if gone: spot = p.get("stock_seen", spot)                                # past its expiry: worth what the stock was at the last pass up to the expiry day, not today's price
+    else: p["stock_seen"] = spot
     why = p.get("exit_pending") or ("chart stop" if sg * (spot - p["stop"]) <= 0 else "premium target" if bid and bid >= p["take"] else "premium stop" if bid and bid <= p["cut"] else
-                                     "expiry day" if today >= p["exp"] and (now.hour, now.minute) >= (14, 45) else None)
+                                     "expiry day" if gone or (today == p["exp"] and (now.hour, now.minute) >= (14, 45)) else None)
     if not why: return tr
     if today > p["exp"]: px, why, age = round(max(0.0, sg * (spot - p["k"])), 2), "expired (valued at stock price minus strike)", None
     elif bid: px = bid
@@ -456,6 +458,13 @@ def selftest():
     assert st["v1x"]["tracks"]["1.1x"]["tracks"]["X"]["state"] == WATCH
     live_tick(st, {"X": plan}, "MIXED", t0 + M(20), 15000, iof(jump, t0 + M(20)), rec.append, [X11]); tx = st["v1x"]["tracks"]["1.1x"]["tracks"]["X"]
     assert tx["state"] == ACTIVE and "refused" not in tx["times"] and not any("NONE_LISTED" in e["why"] for e in tx["events"]), [e["why"] for e in tx["events"]]
+    # an option past its expiry is closed at the first pass after it, at the stock price last seen up to the expiry day (the next day's price does not count)
+    e1 = dt.datetime(2026, 12, 4, 14, 50, tzinfo=CT); e2 = dt.datetime(2026, 12, 7, 8, 36, tzinfo=CT); mon = [(e2 - M(1), 104.0, 104.1, 103.9, 104.0, 100)]; noq = lambda e, k: None
+    tr = run(fast, X11); assert tr["state"] == ACTIVE and tr["pos"]["exp"] == "2026-12-04" and tr["pos"]["k"] == 100.0
+    manage(tr, e1, [(e1 - M(1), 99.5, 99.6, 99.4, 99.5, 100)], noq, X11); assert tr["state"] == ACTIVE and tr["pos"]["exit_pending"] == "expiry day"      # expiry afternoon with no quote: it waits
+    manage(tr, e2, mon, noq, X11); assert tr["state"] == EXIT and tr["pos"]["exit"] == 0.0 and tr["pos"]["stock_out"] == 99.5 and tr["events"][-1]["why"].startswith("expired"), tr["events"][-1]
+    tr = run(fast, X11); manage(tr, e1 - M(30), [(e1 - M(31), 100.6, 100.7, 100.5, 100.6, 100)], q(e1 - M(30)), X11); assert tr["state"] == ACTIVE          # no pass at all after 14:20 on expiry day
+    manage(tr, e2, mon, noq, X11); assert tr["state"] == EXIT and tr["pos"]["exit"] == 0.6 and tr["pos"]["closed"][11:16] == "08:36", tr["events"][-1]
     print("v1x ok")
 
 
