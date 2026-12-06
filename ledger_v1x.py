@@ -303,8 +303,8 @@ def live_tick(st, plans, market, now, equity, io, record, tracks):
         m = tr["plan"]; right = "C" if m["direction"] == "CALLS" else "P"; n = len(tr["events"]); had = tr["pos"] is not None
         fine = tr["state"] in (WAIT, READY, ACTIVE); b = get("bars", sym, fine)
         if not b: return
-        need = fine or (R["open_check"] and "open_check" not in tr["times"])
-        step(tr, now, b, market, chain(sym, right, m["trigger"]) if need and tr["state"] != ACTIVE else [], lambda e, k: get("quote", sym, e, k, right), earn, equity, R)
+        # the contract list (asked for once a day) goes into every pass before the entry: a stock can go from WATCH through its trigger inside one pass
+        step(tr, now, b, market, chain(sym, right, m["trigger"]) if tr["state"] != ACTIVE else [], lambda e, k: get("quote", sym, e, k, right), earn, equity, R)
         rec(R, sym, tr, n)
         if tr["pos"] is not None and not had:                                 # a fresh paper entry: draw its random control now, at the same minute
             pid = f"{day}:{sym}"; tw = twin(tr, pid, now, mio, equity, R)
@@ -448,6 +448,14 @@ def selftest():
     live_tick(st, {"X": plan}, "MIXED", bars2[-1][0] + M(2), 15000, io2, rec.append, [X11, X11R]); assert st["v1x"]["tracks"]["1.1x"]["tracks"]["X"]["state"] == EXIT   # no new plan for X on the day its position closed
     assert any(r["sym"] == "BAD" and r["event"]["to"] == EXPIRED and r["day"] == "2026-12-01" for r in new)   # day 1's unfinished track got its final state at the day change
     assert all(r["kind"] == "v1x" and r["rule_version"] in ("1.1x", "1.1x-research") for r in rec) and json.dumps(rec, default=str) and json.dumps(st)
+    # the job misses minutes while a far-away stock jumps through its trigger: the first pass back takes the break; no "NONE_LISTED" refusal is written
+    far = [(t0 + M(i), 95.0, 95.1, 94.9, 95.0, 100) for i in range(15)]; jump = far + [(t0 + M(15 + i), 99.9, 100.4, 99.9, 100.3, 900) for i in range(5)]
+    iof = lambda bars, now: dict(bars=lambda s, f: agg(bars, 1 if f else 5), chain=lambda *a: chain, quote=lambda s, e, k, r: (2.0, 2.1, now), pool=lambda: [], atr=lambda s: 0.5, earn=lambda s: None)
+    st = {}
+    for n in (6, 7): live_tick(st, {"X": plan}, "MIXED", t0 + M(n), 15000, iof(far[:n], t0 + M(n)), rec.append, [X11])
+    assert st["v1x"]["tracks"]["1.1x"]["tracks"]["X"]["state"] == WATCH
+    live_tick(st, {"X": plan}, "MIXED", t0 + M(20), 15000, iof(jump, t0 + M(20)), rec.append, [X11]); tx = st["v1x"]["tracks"]["1.1x"]["tracks"]["X"]
+    assert tx["state"] == ACTIVE and "refused" not in tx["times"] and not any("NONE_LISTED" in e["why"] for e in tx["events"]), [e["why"] for e in tx["events"]]
     print("v1x ok")
 
 
