@@ -22,7 +22,6 @@ WS = os.path.join(H, "docs", "v1.json")
 MAX_CHARTS, MAX_COST, MAX_LOSS, MAX_LOSS_PCT, MAX_SPREAD = 7, 400.0, 200.0, 0.02, 0.10
 DTE_MIN, DTE_MAX, CHASE_ATR, CHASE_ASK, VOL_X = 3, 9, 0.25, 0.15, 1.2
 FEE = 0.66
-BARS = {}              # this minute's 5-minute bars by stock, as the control read them
 INDEXES = {"SPY", "QQQ", "IWM", "DIA", "SPX", "NDX", "XSP", "VIX", "RSP"}
 
 
@@ -459,10 +458,6 @@ def tick(say, now=None):
     if (now.hour, now.minute) >= (15, 0):
         if st.get("recap") != day and st.get("day") == day:
             st["recap"] = day; save_state(st); say(recap(st, day))
-            try:
-                if v1x_notify():
-                    import ledger_v1x as X; say(v1x_recap(st, day, [X.X11, X.X11R, X.X11T]))
-            except Exception as ex: print("v1x recap failed", ex)
         return
     if st.get("day") != day:
         build_workspace(st, now); st["sent"] = {}; st["mk"] = {}; st["states"] = {}; save_state(st)   # MISSED is final for the day only
@@ -490,20 +485,12 @@ def tick(say, now=None):
         try: step(sym, p, mk, st, say, now, equity)
         except Exception as ex: print("v1", sym, ex)
     follow_originals(st, now)
-    try:        # the experimental paper tracks (ledger_v1x.py): their own state (st["v1x"]) and records (kind "v1x"); they never touch the control.
-        import ledger_v1x as X                                    # Their own labelled cards go out only when v1x_config.json says notify: true (default: nothing is sent)
-        new = []; X.live_tick(st, st.get("plans", {}), mk["state"], now, equity, v1x_io(now), lambda r: (record(r), new.append(r)), [X.X11, X.X11R, X.X11T])
-        if v1x_notify():
-            for c in v1x_cards(new, mk, now): say(c)
-    except Exception as ex: print("v1x failed", ex)
-    try: json.dumps(st.get("v1x"))
-    except Exception as ex: print("v1x state dropped (not JSON-safe)", ex); st.pop("v1x", None)      # the experiment must never damage the control's state file
     save_state(st); write_site(st)
 
 
 def v1x_io(now):
-    """The six data functions the experimental tracks need, on the live sources: Yahoo bars (the control's own 5-minute bars when it has
-    them), Alpaca's contract list and option quotes, the scan's stock list for the random twin."""
+    """The six data functions the experimental tracks need, on the live sources: Yahoo bars (their own request: nothing is shared with
+    Version 1's pass), Alpaca's contract list and option quotes, the scan's stock list for the random twin."""
     import scan_daily as S
     from autotrade import call
     from ticket_bot import next_earnings
@@ -514,16 +501,70 @@ def v1x_io(now):
             f"&strike_price_gte={ref * 0.9:.2f}&strike_price_lte={ref * 1.1:.2f}").get("option_contracts", [])]
     def earn(sym):
         e = next_earnings(sym, now.date(), 12); return e.isoformat() if e else None
-    return dict(bars=lambda sym, fine: session(yf(sym, "1d", "1m"), now.date()) if fine else (BARS.get(sym) or session(yf(sym), now.date())),
+    return dict(bars=lambda sym, fine: session(yf(sym, "1d", "1m") if fine else yf(sym), now.date()),
                 chain=chain, quote=option_quote, pool=lambda: [s for s in dict.fromkeys(S.UNIVERSE + S.CORE) if s not in INDEXES and not s.startswith("^")],
                 atr=lambda sym: atr([b for b in yf(sym, "10d", "15m") if b[0].date() < now.date()]), earn=earn)
+
+
+def v1x_texts(recs):
+    """Pure. The phone texts for the records ONE pass wrote: track 1.1x only (not research, not gate-tag, not the twins), a paper ENTRY
+    and a paper EXIT. A refusal never texts. -> [(kind, one plain line)]"""
+    out = []
+    for r in recs:
+        e = r.get("event") or {}; p = r.get("pos") or {}
+        if r.get("kind") != "v1x" or r.get("track") != "1.1x" or not r.get("sym") or e.get("to") not in ("NOW", "EXIT"): continue
+        up = p["right"] == "C"; name = f"{r['sym']} {p['exp'][5:].replace('-', '/')} ${p['k']:g} {'call' if up else 'put'}"
+        if e["to"] == "NOW":
+            out.append(("entry", f"LEDGER 1.1x PAPER TEST: bought 1 {name} at ${p['fill']:.2f} (${e.get('cost')}). Cut at ${p['cut']:.2f}. Sell at ${p['take']:.2f}. "
+                                 f"Out if {r['sym']} {'under' if up else 'over'} ${p['stop']:,.2f}. No order placed."))
+        else:
+            pl = e.get("pl") or 0
+            out.append(("exit", f"LEDGER 1.1x PAPER TEST: sold {name} at ${e.get('exit'):.2f} ({e['why']}). Result {'+' if pl >= 0 else '-'}${abs(pl):,.0f}. No order placed."))
+    return out
+
+
+def v1x_pass(say, now=None, budget=25.0):
+    """The experimental paper tracks' OWN minute pass (ledger_v1x.py). trade_manager calls it LAST, after Version 1, the real-trade alerts
+    and its own state file, so nothing here can delay them. tick() does not know about it. It never raises.
+    Own state (st["v1x"]) and own records (kind "v1x"); it changes no Version 1 field. It reads from the saved state what tick() left there:
+    the day, the day's plans, the market read (st["mk"]["last"]) and the recap mark. Not in the state: the account size (read the way
+    tick() reads it), and, only when tick() left no market read, one fresh read with market() that is used here and not saved.
+    budget: seconds for the whole pass. Past it the engine makes no new data request (ledger_v1x.live_tick, deadline).
+    Order at the end: records, then the state (written to a side file and moved into place), then the phone texts, then the cards."""
+    try:
+        import time, ledger_v1x as X
+        t0 = time.monotonic(); now = now or dt.datetime.now(CT); tracks = [X.X11, X.X11R, X.X11T]
+        if now.weekday() >= 5 or not (8, 35) <= (now.hour, now.minute) < (15, 10): return
+        st = load_state(); day = now.date().isoformat()
+        if st.get("day") != day: return                                       # Version 1 has not prepared today's plans: nothing to follow
+        def save():
+            with open(ST + ".v1x.tmp", "w") as f: json.dump(st, f, indent=1)
+            os.replace(ST + ".v1x.tmp", ST)
+        if (now.hour, now.minute) >= (15, 0):                                 # one closing recap, after Version 1's own
+            V = st.setdefault("v1x", {})
+            if st.get("recap") == day and V.get("recap") != day and v1x_notify(): V["recap"] = day; save(); say(v1x_recap(st, day, tracks))
+            return
+        mk = (st.get("mk") or {}).get("last") or market(now)
+        import scan_daily as S
+        new = []; X.live_tick(st, st.get("plans", {}), mk["state"], now, S.PLAN["balance"], v1x_io(now), lambda r: new.append(json.loads(json.dumps(r, default=str))), tracks, deadline=t0 + budget)
+        json.dumps(st["v1x"])                                                 # not JSON-safe: nothing is written at all, the file keeps the last good state
+        for r in new: record(r)
+        save()
+        if not v1x_notify(): return
+        try:
+            import phone
+            for kind, msg in v1x_texts(new): phone.text(kind, msg)
+        except Exception as ex: print("v1x text failed", ex)
+        for c in v1x_cards(new, mk, now):
+            try: say(c)
+            except Exception as ex: print("v1x card failed", ex)
+    except Exception as ex: print("v1x failed", ex)
 
 
 def step(sym, p, mk, st, say, now, equity, bs=None, quote_fn=None, chain=None):
     """One chart: open paper position -> HOLD/OUT; else WAIT/NOW/MISSED. A Discord card only on change."""
     day = now.date().isoformat(); pos = st.setdefault("pos", {}).get(sym)
     bs = bs if bs is not None else session(yf(sym), now.date())
-    BARS[sym] = bs                                        # the experimental tracks read these same bars (no second request)
     if not bs: return
     spot = bs[-1][4]; age = (now - bs[-1][0] - dt.timedelta(minutes=5)).total_seconds() / 60
     if pos and pos["status"] == "open":
@@ -1044,6 +1085,39 @@ if __name__ == "__main__":
         rc = v1x_recap(dict(v1x=V), "2026-12-04", [X.X11, X.X11R, X.X11T]); assert rc.startswith("**" + V1X_LABEL + " · CLOSING RECAP") and "not Version 1" in rc, rc
         assert "1.1x: GOOG REJECTED (one contract costs over $400, planned loss over $200) · AMZN no trigger · AAPL OUT −$48" in rc and "1.1x-research (no dollar limit, research only): GOOG OPEN 285P bought $6.12" in rc and "1.1x-gate-tag (market gate as a tag): no plan" in rc, rc
         assert V["tracks"]["1.1x"]["tracks"]["GOOG"]["state"] == "WAIT"                                    # the recap reads a copy: the live state is untouched
+        # the tracks' own minute pass (v1x_pass) with made-up data and a temp state file: it reads the plans and the market read that tick() saved,
+        # writes its records and its state, sends the labelled card, and texts the phone for track 1.1x only; Version 1's fields stay as they were
+        import phone, scan_daily as S_
+        STORE = tempfile.mkdtemp(); ST = os.path.join(STORE, "state.json"); DB = os.path.join(STORE, "d.jsonl"); phone.H = STORE; phone.OUT = os.path.join(STORE, "outbox.jsonl")   # no test writes the real state, records or outbox
+        txt = []; phone.text = lambda kind, msg: txt.append((kind, msg)); S_.PLAN = {**S_.PLAN, "balance": 15000.0}
+        b0 = dt.datetime(2026, 12, 7, 8, 30, tzinfo=CT); mm = lambda n: dt.timedelta(minutes=n); bid = [2.0]
+        day_bars = ([(b0 + mm(i), 97.0, 97.1, 96.9, 97.0, 100) for i in range(10)] + [(b0 + mm(10 + i), 99.6, 99.8, 99.5, 99.7, 100) for i in range(5)]
+                    + [(b0 + mm(15 + i), 99.9, 100.2, 99.9, 100.1 + 0.02 * i, 500) for i in range(5)] + [(b0 + mm(20), 100.2, 100.5, 100.1, 100.4, 300)])
+        v1x_io = lambda now: dict(bars=lambda s, f: X.agg([b for b in day_bars if b[0] < now], 1 if f else 5), chain=lambda *a: [("2026-12-11", 99.0), ("2026-12-11", 100.0), ("2026-12-11", 101.0)],
+                                  quote=lambda s, e, k, r: (bid[0], bid[0] + 0.1, now), pool=lambda: [], atr=lambda s: 0.5, earn=lambda s: None)
+        px = dict(complete=True, source=dict(type="level"), daily=dict(earnings=None), m15=dict(direction="CALLS", trigger=100.0, atr=1.0, stop=99.0, targets=[102.0, 103.0], chase=100.25))
+        v1 = dict(day="2026-12-07", plans={"X": px}, mk=dict(last=dict(state="MIXED", data_time="2026-12-07T08:50")), sent={"X:WAIT": "x"}, states={"X": dict(state="WAIT")})
+        save_state(dict(v1)); said = []; v1x_pass(said.append, b0 + mm(20)); st2 = load_state()
+        assert {k: st2[k] for k in v1} == v1 and sorted(st2) == sorted(list(v1) + ["v1x"])                                              # Version 1's fields: untouched
+        assert all(st2["v1x"]["tracks"][n]["tracks"]["X"]["state"] == "ACTIVE" for n in ("1.1x", "1.1x-research", "1.1x-gate-tag")) and not os.path.exists(ST + ".v1x.tmp")
+        assert len(said) == 1 and said[0].startswith("**" + V1X_LABEL + " · X CALLS · ENTERED") and "1.1x + 1.1x-research (no dollar limit, research only) + 1.1x-gate-tag (market gate as a tag): bought 1× X 12/11 $100 call at $2.10" in said[0], said
+        assert txt == [("entry", "LEDGER 1.1x PAPER TEST: bought 1 X 12/11 $100 call at $2.10 ($210). Cut at $1.05. Sell at $3.15. Out if X under $99.00. No order placed.")], txt   # three tracks entered: ONE text
+        assert sum(1 for r in records() if r["kind"] == "v1x" and r["event"]["to"] == "NOW") == 3 and all(r.get("logged") for r in records())
+        bid[0] = 3.3; txt.clear(); said.clear(); v1x_pass(said.append, b0 + mm(21))
+        assert txt == [("exit", "LEDGER 1.1x PAPER TEST: sold X 12/11 $100 call at $3.30 (premium target). Result +$119. No order placed.")] and len(said) == 1 and "X CALLS · OUT" in said[0], (txt, said)
+        assert v1x_texts([dict(kind="v1x", track="1.1x", sym="X", event=dict(frm="WAIT", to="WAIT", why="entry refused: market BEARISH"), pos=None)]) == []      # a refusal never texts
+        # the closing recap: once, and only after Version 1's own recap; the pass never raises (a data function that fails, a card that fails);
+        # with no saved market read it makes one read of its own and does not save it; with the switch off it still runs and sends nothing
+        said.clear(); t15 = b0.replace(hour=15, minute=0); v1x_pass(said.append, t15); assert said == []
+        s3 = load_state(); s3["recap"] = "2026-12-07"; save_state(s3); v1x_pass(said.append, t15); v1x_pass(said.append, t15 + mm(1))
+        assert len(said) == 1 and said[0].startswith("**" + V1X_LABEL + " · CLOSING RECAP · 2026-12-07") and "1.1x: X OUT +$119" in said[0], said
+        good_io, reads = v1x_io, []; before = open(ST).read(); v1x_io = lambda now: 1 / 0; v1x_pass(said.append, b0 + mm(22)); assert open(ST).read() == before
+        v1x_io = good_io; market = lambda now: reads.append(now) or dict(state="MIXED", data_time="x")
+        save_state(dict(day="2026-12-07", plans={"X": px}, mk={})); bid[0] = 2.0; txt.clear(); v1x_pass(lambda c: 1 / 0, b0 + mm(20)); s4 = load_state()
+        assert len(reads) == 1 and s4["mk"] == {} and s4["v1x"]["tracks"]["1.1x"]["tracks"]["X"]["state"] == "ACTIVE" and len(txt) == 1          # the card failed; state, records and the text are there
+        json.dump(dict(notify=False), open(V1X_CFG, "w")); save_state(dict(day="2026-12-07", plans={"X": px}, mk={})); txt.clear(); said.clear(); v1x_pass(said.append, b0 + mm(20))
+        assert load_state()["v1x"]["tracks"]["1.1x"]["tracks"]["X"]["state"] == "ACTIVE" and txt == [] and said == []
+        save_state(dict(day="2026-12-04", plans={"X": px}, mk={})); v1x_pass(said.append, b0 + mm(20)); assert "v1x" not in load_state()            # yesterday's plans: it waits for Version 1
         print("v1 ok")
     elif sys.argv[1:] == ["report"]: print(report())
     elif sys.argv[1:] == ["replay"]: print(replay())

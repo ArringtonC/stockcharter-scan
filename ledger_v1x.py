@@ -20,11 +20,15 @@ The twin is the control that tells an edge from luck. It is recorded under "<tra
 
 Pure functions (no network, no clock): the live loop or a replay passes in bars, the market state and quotes through `io`.
 Self-test: python3 ledger_v1x.py test"""
-import datetime as dt, random, sys
+import datetime as dt, random, sys, time
 
 WATCH, WAIT, READY, NOW, ACTIVE, EXIT, MISSED, REJECTED, EXPIRED = "WATCH", "WAIT", "READY", "NOW", "ACTIVE", "EXIT", "MISSED", "REJECTED", "EXPIRED"
 FINAL = (EXIT, MISSED, REJECTED, EXPIRED); FEE = 0.66
 M = lambda n: dt.timedelta(minutes=n)
+
+
+class Late(Exception):
+    """The pass is over its time budget: no new data request is made."""
 
 # The control's rules, in engine terms (ledger_v1.py v1.0). An experimental track is a copy of this dict with named changes.
 CONTROL = dict(name="1.0-control", bar=5, first_check=(8, 35), last_entry=(15, 0), vol_x=1.2, window_atr=0.25, missed_final=True, skip_first_bar=False,
@@ -254,6 +258,7 @@ def twin(parent, pid, now, io, equity, R):
             last = round(b1[-1][4], 4); tm = dict(direction=m["direction"], trigger=last, atr=round(a, 4), stop=round(last - sg * k * a, 2))
             c, _ = preselect(tm, io["chain"](sym, right, last), lambda e, kk: io["quote"](sym, e, kk, right), io["earn"](sym), now.date(), equity, dict(R, strike_at="spot"), last)
             if not fresh(c, now, R): continue
+        except Late: raise
         except Exception: continue
         tw = dict(sym=sym, rules=R["name"] + "-twin", state=ACTIVE, plan=tm, source="random control", events=[], contract=None, times={}, parent=pid,
                   pos=dict(exp=c["exp"], k=c["k"], right=right, fill=c["ask"], stop=tm["stop"], opened=iso(now), take=round(c["ask"] * R["take"], 2), cut=round(c["ask"] * R["cut"], 2),
@@ -275,16 +280,22 @@ def rollover(S, R, record, when):
     S["tracks"] = {}
 
 
-def live_tick(st, plans, market, now, equity, io, record, tracks):
-    """The live wrapper: one call a minute from the control's loop, AFTER the control has done its own work. It keeps its own state in
+def live_tick(st, plans, market, now, equity, io, record, tracks, deadline=None, clock=time.monotonic):
+    """The live wrapper: one call a minute, AFTER the control and everything else has done its own work. It keeps its own state in
     st['v1x'] (never the control's), writes each state change with record(kind='v1x'), and sends nothing.
     io = dict of data functions (the live loop and the replay supply the same six):
       bars(sym, fine) -> today's regular-session bars (5-minute when fine is False, 1-minute when True)
       chain(sym, right, ref) -> [(expiry, strike)] near price ref · quote(sym, expiry, strike, right) -> (bid, ask, time) or None
       pool() -> the stocks a twin may be drawn from · atr(sym) -> its 15-minute ATR · earn(sym) -> next earnings day or None
     Only stocks near the trigger or in a position are read at 1 minute and quoted, so a quiet day costs almost nothing.
-    One stock's failure never stops the others; failures are counted in st['v1x']['errors']."""
-    day = now.date().isoformat(); V = st.setdefault("v1x", {}); memo = {}; errs = V.setdefault("errors", [])
+    One stock's failure never stops the others; failures are counted in st['v1x']['errors'].
+    Order inside a pass: exits of the tracks' own positions, exits of the random controls, then entries, then the twin draws.
+    deadline (a clock() value; None = no limit): past it NO new data request is made. What is already read this pass is still used, so
+    tracks that look at the same stock stay together. Twin draws come last, so they are given up first (recorded as
+    "twin skipped: over the time budget"); a stock that still needs data waits for the next pass (one record says how many).
+    A request that is running when the deadline passes is not cut: the pass can run over by one request."""
+    day = now.date().isoformat(); V = st.setdefault("v1x", {}); memo = {}; errs = V.setdefault("errors", []); left = []; draws = []; done = set()
+    late = lambda: deadline is not None and clock() > deadline
     if V.get("day") != day:
         prev = V.get("day")
         for R in tracks:
@@ -293,10 +304,17 @@ def live_tick(st, plans, market, now, equity, io, record, tracks):
             S["day"] = day
         V.update(day=day, chains={}); del errs[:-20]
     def get(kind, *a):
-        if (kind,) + a not in memo: memo[(kind,) + a] = io[kind](*a)
-        return memo[(kind,) + a]
+        if (kind,) + a not in memo:
+            if late(): raise Late()
+            try: memo[(kind,) + a] = (io[kind](*a), None)
+            except Exception as ex: memo[(kind,) + a] = (None, ex)             # a failed request is not asked again by the next track in the same pass
+        r, ex = memo[(kind,) + a]
+        if ex: raise ex
+        return r
     def chain(sym, right, ref):
-        if f"{sym}:{right}" not in V["chains"]: V["chains"][f"{sym}:{right}"] = [list(x) for x in io["chain"](sym, right, ref)]
+        if f"{sym}:{right}" not in V["chains"]:
+            if late(): raise Late()
+            V["chains"][f"{sym}:{right}"] = [list(x) for x in io["chain"](sym, right, ref)]
         return [tuple(x) for x in V["chains"][f"{sym}:{right}"]]
     mio = dict(io, bars=lambda s, f: get("bars", s, f), chain=chain, quote=lambda s, e, k, r: get("quote", s, e, k, r), atr=lambda s: get("atr", s), earn=lambda s: get("earn", s))
     def rec(R, sym, tr, n, track=None):
@@ -306,32 +324,47 @@ def live_tick(st, plans, market, now, equity, io, record, tracks):
         fine = tr["state"] in (WAIT, READY, ACTIVE); b = get("bars", sym, fine)
         if not b: return
         # the contract list (asked for once a day) goes into every pass before the entry: a stock can go from WATCH through its trigger inside one pass
-        step(tr, now, b, market, chain(sym, right, m["trigger"]) if tr["state"] != ACTIVE else [], lambda e, k: get("quote", sym, e, k, right), earn, equity, R)
-        rec(R, sym, tr, n)
-        if tr["pos"] is not None and not had:                                 # a fresh paper entry: draw its random control now, at the same minute
-            pid = f"{day}:{sym}"; tw = twin(tr, pid, now, mio, equity, R)
-            if tw: tw["day"] = day; S.setdefault("twins", {})[pid] = tw; rec(R, tw["sym"], tw, 0, R["name"] + "-twin")
-            else: record(dict(kind="v1x", rule_version=R["name"], track=R["name"] + "-twin", sym=None, day=day, parent=pid, event=dict(t=iso(now), frm=None, to=None, why="no random control found (no listed stock passed the contract rules at this minute)")))
-    for R in tracks:
-        S = V["tracks"].setdefault(R["name"], {"day": day}); S.setdefault("tracks", {}); S.setdefault("open", {}); S.setdefault("twins", {})
-        for sym, tr in list(S["open"].items()):                               # positions carried from an earlier day
-            try: one(R, S, sym, tr, None)
-            except Exception as ex: errs.append([iso(now), R["name"], sym, str(ex)[:120]])
+        try: step(tr, now, b, market, chain(sym, right, m["trigger"]) if tr["state"] != ACTIVE else [], lambda e, k: get("quote", sym, e, k, right), earn, equity, R)
+        finally: rec(R, sym, tr, n)                                           # a request that fails in the middle of a step must not lose the state changes made before it
+        if tr["pos"] is not None and not had: draws.append((R, S, sym, tr))   # a fresh paper entry: its random control is drawn at the end of this pass, at the same minute
+    def guard(R, sym, fn, track=None):                                        # one stock on one track: a failure is counted, an over-budget stock waits for the next pass
+        try: fn()
+        except Late: left.append(f"{track or R['name']}:{sym}")
+        except Exception as ex: errs.append([iso(now), track or R["name"], sym, str(ex)[:120]])
+    for R in tracks: S = V["tracks"].setdefault(R["name"], {"day": day}); S.setdefault("tracks", {}); S.setdefault("open", {}); S.setdefault("twins", {})
+    for R in tracks:                                                          # 1. exits first: positions carried from an earlier day, then today's
+        S = V["tracks"][R["name"]]
+        for sym, tr in list(S["open"].items()):
+            guard(R, sym, lambda: one(R, S, sym, tr, None))
             if tr["state"] == EXIT: S["open"].pop(sym); S["tracks"][sym] = tr      # closed today: no new plan for this stock until tomorrow
-        for pid, tw in list(S["twins"].items()):                              # open random controls
-            try:
-                n = len(tw["events"]); b = get("bars", tw["sym"], True)
-                if b: manage(tw, now, b, lambda e, k: get("quote", tw["sym"], e, k, tw["pos"]["right"]), R); rec(R, tw["sym"], tw, n, R["name"] + "-twin")
-            except Exception as ex: errs.append([iso(now), R["name"] + "-twin", tw["sym"], str(ex)[:120]])
+        for sym, tr in S["tracks"].items():
+            if tr["state"] == ACTIVE: done.add((R["name"], sym)); guard(R, sym, lambda: one(R, S, sym, tr, None))
+    def twin_exit(R, tw):
+        n = len(tw["events"]); b = get("bars", tw["sym"], True)
+        if b: manage(tw, now, b, lambda e, k: get("quote", tw["sym"], e, k, tw["pos"]["right"]), R); rec(R, tw["sym"], tw, n, R["name"] + "-twin")
+    for R in tracks:                                                          # 2. open random controls
+        S = V["tracks"][R["name"]]
+        for pid, tw in list(S["twins"].items()):
+            guard(R, tw["sym"], lambda: twin_exit(R, tw), R["name"] + "-twin")
             if tw["state"] == EXIT: S["twins"].pop(pid)
+    def plan_step(R, S, sym, p):
+        tr = S["tracks"].get(sym)
+        if tr is None:
+            tr = S["tracks"][sym] = new_track(sym, p, R, now); tr["day"] = day; rec(R, sym, tr, 0)
+        if tr["state"] not in FINAL and (R["name"], sym) not in done: one(R, S, sym, tr, (p.get("daily") or {}).get("earnings"))
+    for R in tracks:                                                          # 3. the day's plans: watching and entries
+        S = V["tracks"][R["name"]]
         for sym, p in plans.items():
-            if sym in S["open"]: continue
-            tr = S["tracks"].get(sym)
-            try:
-                if tr is None:
-                    tr = S["tracks"][sym] = new_track(sym, p, R, now); tr["day"] = day; rec(R, sym, tr, 0)
-                if tr["state"] not in FINAL: one(R, S, sym, tr, (p.get("daily") or {}).get("earnings"))
-            except Exception as ex: errs.append([iso(now), R["name"], sym, str(ex)[:120]])
+            if sym not in S["open"]: guard(R, sym, lambda: plan_step(R, S, sym, p))
+    for R, S, sym, tr in draws:                                               # 4. the random controls of this pass's entries: last, so they are the first thing given up
+        pid = f"{day}:{sym}"; tw = None; why = "no random control found (no listed stock passed the contract rules at this minute)"
+        try:
+            if late(): raise Late()
+            tw = twin(tr, pid, now, mio, equity, R)
+        except Late: why = "twin skipped: over the time budget"
+        if tw: tw["day"] = day; S["twins"][pid] = tw; rec(R, tw["sym"], tw, 0, R["name"] + "-twin")
+        else: record(dict(kind="v1x", rule_version=R["name"], track=R["name"] + "-twin", sym=None, day=day, parent=pid, event=dict(t=iso(now), frm=None, to=None, why=why)))
+    if left: record(dict(kind="v1x", rule_version=tracks[0]["name"], track="pass", sym=None, day=day, event=dict(t=iso(now), frm=None, to=None, why=f"over the time budget: {len(left)} stock checks wait for the next pass", left=left[:40])))
     for R in tracks:                                                          # the state file is JSON: no datetime objects, no bulky candidate lists
         S = V["tracks"][R["name"]]
         for tr in list(S["tracks"].values()) + list(S["open"].values()) + list(S["twins"].values()):
@@ -470,6 +503,30 @@ def selftest():
     st = {}
     for n in range(30): live_tick(st, {"BAD": plans["BAD"]}, "MIXED", t0 + M(6 + n), 15000, io_for(6, t0 + M(6 + n), 2.0, 2.1), rec.append, [X11, X11R])
     assert len(st["v1x"]["errors"]) == 20 and st["v1x"]["errors"][-1][0][11:16] == "09:05", len(st["v1x"]["errors"])
+    # the time budget, with a made-up clock that moves 10 seconds at every data request: past the deadline no new request is made (the pass
+    # runs over by one request at most); the twin draw is given up first; an open position's exit is checked before anything else; a stock
+    # that still needs data waits for the next pass
+    T = [0.0]; slow = lambda f: (lambda *a: (T.__setitem__(0, T[0] + 10), f(*a))[1])
+    def sio(n, now, bid=2.0, ask=2.1):
+        fs = dict(bars=lambda s, f: agg(win[:n], 1 if f else 5), chain=lambda *a: chain, quote=lambda s, e, k, r: (bid, ask, now), atr=lambda s: 0.5, earn=lambda s: None)
+        return dict({k: slow(f) for k, f in fs.items()}, pool=lambda: ["TWN"])
+    st = {}; rec = []; tick_ = lambda n, pl, dl=None, **q: live_tick(st, pl, "MIXED", win[n - 1][0] + M(1), 15000, sio(n, win[n - 1][0] + M(1), **q), rec.append, [X11], deadline=dl, clock=lambda: T[0])
+    for n in range(6, 20): tick_(n, {"X": plan})
+    T[0] = 0; tick_(20, {"X": plan}, 25); S = st["v1x"]["tracks"]["1.1x"]                                      # the entry is made; its twin draw runs into the deadline
+    assert S["tracks"]["X"]["state"] == ACTIVE and not S["twins"] and T[0] <= 25 + 10 and rec[-1]["event"]["why"] == "twin skipped: over the time budget", (T[0], rec[-1]["event"])
+    T[0] = 0; tick_(21, {"Y": plan, "X": plan}, 15, bid=3.3, ask=3.4)                                           # X's exit comes first although Y is first in the plans
+    assert S["tracks"]["X"]["state"] == EXIT and S["tracks"]["Y"]["state"] == WATCH and T[0] <= 15 + 10 and rec[-1]["track"] == "pass" and rec[-1]["event"]["left"] == ["1.1x:Y"], (T[0], rec[-1])
+    tick_(21, {"Y": plan, "X": plan}); assert S["tracks"]["Y"]["state"] != WATCH and S["tracks"]["Y"]["events"][-1]["t"][11:16] == "08:51"   # the next pass picks Y up
+    # a request that fails in the middle of a step: the state change made before it is still recorded, and the next track does not ask again in the same pass
+    st = {}; rec = []; asks = []
+    def fio(n, now, down):
+        def qf(s, e, k, r):
+            if down: asks.append(now); raise RuntimeError("quote down")
+            return (2.0, 2.1, now)
+        return dict(bars=lambda s, f: agg((flat + near)[:n], 1 if f else 5), chain=lambda *a: chain, quote=qf, pool=lambda: [], atr=lambda s: 0.5, earn=lambda s: None)
+    live_tick(st, {"X": plan}, "MIXED", t0 + M(8), 15000, fio(8, t0 + M(8), False), rec.append, [X11, X11R]); n0 = len(rec)        # far away, the open check is made
+    live_tick(st, {"X": plan}, "MIXED", t0 + M(12), 15000, fio(12, t0 + M(12), True), rec.append, [X11, X11R])                     # near: WATCH -> WAIT, then the quote fails
+    assert [(r["track"], r["event"]["to"]) for r in rec[n0:]] == [("1.1x", WAIT), ("1.1x-research", WAIT)] and len(asks) == 1 and len(st["v1x"]["errors"]) == 2, ([r["event"] for r in rec[n0:]], len(asks))
     print("v1x ok")
 
 

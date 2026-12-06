@@ -370,6 +370,32 @@ def myact(v, c):
     PM.my_save(m); return r
 
 
+def v1_phone(text):
+    """Version 1's phone texts (2026-12-05): its paper ENTRY ticket and its OUT card. Nothing else texts (WAIT, MISSED, HOLD, the recap).
+    It reads the finished card, so Version 1's card code is not touched. Never raises."""
+    try:
+        import phone; L = [l.replace("**", "").replace("×", "x").replace(" · ", ", ") for l in text.splitlines()]
+        if text.startswith("🎯 "): phone.text("entry", "LEDGER V1 ENTRY (paper): " + ". ".join(L[1:4]) + ".")
+        elif text.startswith("**OUT "): phone.text("exit", "LEDGER V1 EXIT (paper): " + ". ".join([L[0].replace("OUT  ", "")] + [l for l in L if l.startswith(("BOUGHT:", "WHY OUT:"))]) + ".")
+    except Exception as e: print("v1 phone text failed", e)
+
+
+def v1_tick():
+    """Version 1's minute pass. Its cards go out exactly as before; v1_phone reads each one after it is sent (or after the send failed).
+    The entry ticket does not go through `say`: Version 1 sends it to #trades with the scan's sender, so that sender is wrapped too,
+    for the length of this call only."""
+    import ledger_v1 as V, scan_daily as S
+    real = S.discord
+    def also(send):
+        def f(text, *a, **k):
+            try: return send(text, *a, **k)
+            finally: v1_phone(text)
+        return f
+    S.discord = also(real)
+    try: V.tick(also(say))
+    finally: S.discord = real
+
+
 def main():
     st = json.load(open(STATE)) if os.path.exists(STATE) else {}
     msgs = api(f"/channels/{CH}/messages?limit=20" + (f"&after={st['last']}" if st.get("last") else ""))
@@ -405,7 +431,7 @@ def main():
         except Exception: pass
     if st.get("last") is None and msgs == []: st["last"] = "0"
     try:
-        import ledger_v1 as V; V.tick(say)              # Version 1: market, seven charts, states -- sends only on change
+        v1_tick()                                       # Version 1: market, seven charts, states -- sends only on change (+ a phone text for its paper entry and exit)
     except Exception as e: print("v1 tick failed", e)
     try: J.poll_reactions(api, CH, OWNER); J.weekly(say)  # journal: ✅ ❌ ⏳ choices, Saturday review
     except Exception as e: print("journal tick failed", e)
@@ -430,6 +456,8 @@ def main():
             for fid in FRIENDS: watch_charts(rows(fid), st, f"<@{fid}> ")
     except Exception as e: print("watch failed", e)
     json.dump(st, open(STATE, "w"))
+    try: import ledger_v1 as V; V.v1x_pass(say)         # the 1.1x paper tracks: LAST, after every alert and after this file's own state is saved; they can delay nothing
+    except Exception as e: print("v1x failed", e)
 
 
 if __name__ == "__main__":
@@ -463,6 +491,30 @@ if __name__ == "__main__":
         D = [mk(i, 100, 101, 99) for i in range(1, 32)] + [mk(32, 90, 91, 89)]      # 32 bars: the cross day is the last
         ev = chart_events(dict(row, target=""), D); assert len(ev) == 1 and ev[0][0].startswith("e30:"), ev
         assert chart_events(dict(row, target=""), D + [mk(33, 90, 91, 89)]) == []           # still under: no repeat
+        # Version 1's phone texts: only its entry ticket and its OUT card, built here by Version 1's own card code; the cards themselves go out unchanged
+        import tempfile, phone, ledger_v1 as V, scan_daily as S
+        _T = tempfile.mkdtemp(); phone.H = _T; phone.OUT = os.path.join(_T, "outbox.jsonl"); _txt = []; phone.text = lambda kind, msg: _txt.append((kind, msg))   # no test writes the real outbox
+        _p = dict(m15=dict(direction="CALLS", trigger=349.49, stop=348.88, targets=[350.71, 351.32], chase=349.64), daily=dict(failure=347.0, thesis="level"), source=dict(type="level"))
+        _mk = dict(state="MIXED", data_time="2026-12-07T10:00"); _pos = dict(opened="2026-12-07T09:05-06:00", exp="2026-12-11", k=350.0, fill=2.51, take_profit=3.77, premium_stop=1.26, chart_stop=348.88, pl=-48.32)
+        _in = V.ticket("AAPL", _p, dict(right="C", exp="2026-12-11", k=350.0), dict(limit=2.51, premium_stop=1.26, take_profit=3.77, cost=251)); _out = V.card("OUT", "AAPL", _p, _mk, ["THESIS_INVALID"], pos=_pos)
+        _quiet = [V.card("HOLD", "AAPL", _p, _mk, ["THESIS_VALID"], pos=_pos), V.card("MISSED", "AAPL", _p, _mk, ["CHASE_EXCEEDED"]), V.card("WAIT", "AAPL", _p, _mk, ["TRIGGER_WAITING"]), V.recap(dict(plans={"AAPL": {}}, states={}), "2026-12-07")]
+        for _c in _quiet: v1_phone(_c)
+        assert _txt == [], _txt
+        _got = []; _real = (V.tick, S.discord, say); S.discord = lambda t, ch=None: _got.append(("trades", t)); say = lambda t: _got.append(("say", t))
+        def _fake_tick(say_): say_(_quiet[0]); S.discord(_in, "trades"); say_(_out); say_(_quiet[3])
+        V.tick = _fake_tick; _d = S.discord
+        try: v1_tick()
+        finally: V.tick, say = _real[0], _real[2]
+        assert S.discord is _d and _got == [("say", _quiet[0]), ("trades", _in), ("say", _out), ("say", _quiet[3])], _got       # every card sent once, unchanged; the sender is put back
+        S.discord = _real[1]
+        assert _txt == [("entry", "LEDGER V1 ENTRY (paper): BUY: 1x AAPL 12/11 $350 Call. LIMIT: $2.51, Cost $251. CUT: $1.26, Lose $125."),
+                        ("exit", "LEDGER V1 EXIT (paper): AAPL CALLS. BOUGHT: Dec 7, 9:05 AM CT, 1x AAPL 12/11 $350 call at $2.51 (paper). WHY OUT: the stock crossed the trade stop, result $-48.")], _txt
+        _txt.clear(); phone.text = lambda *a: 1 / 0; v1_phone(_in); S.discord = lambda t, ch=None: 1 / 0                                           # a fault in the text never stops a card; a failed card still texts
+        phone.text = lambda kind, msg: _txt.append(kind); V.tick = lambda say_: S.discord(_in, "trades")
+        try: v1_tick(); raise SystemExit("the send error was swallowed")
+        except ZeroDivisionError: pass
+        finally: V.tick, S.discord = _real[0], _real[1]
+        assert _txt == ["entry"]
         bt = board_text([dict(acct="real", status="open", kind="shares", symbol="NOW", entry="138.11", contracts="1", expiry="", strike="")])
         assert bt.startswith("**📊 LIVE BOARD**") and "NOW 1 sh" in bt and "Open P&L" in bt, bt
         print("tm ok")
