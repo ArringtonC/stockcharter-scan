@@ -5,6 +5,7 @@ today = str(datetime.date.today())
 import f_signals as FS   # the Setup F signal record: its file, settings, memory and private ids point at a temp folder, never at the real ones
 _T = tempfile.mkdtemp(); FS.LOG, FS.PROOF, FS.CFG, FS.MEM = (os.path.join(_T, x) for x in ("signals.jsonl", "proof.json", "alerts_config.json", "sent.json"))
 S.ALERT_STATE = os.path.join(tempfile.mkdtemp(), "state.json")
+import phone; phone.H = _T; phone.OUT = os.path.join(_T, "outbox.jsonl")   # the text outbox and its settings: the temp folder too (no "sms" setting there = ask the provider directly)
 S.PLAN = {**S.PLAN, "balance": 8355.13}   # pins the 7% cap at $600 for these checks
 # pin the clock mid-session so the closing-run rule (always push after 3pm ET) cannot fire
 class _DT(datetime.datetime):
@@ -158,6 +159,16 @@ assert any("BUY NEWB" in t for _, t in runs[0]) and not any("ZS" in t for _, t i
 # Saturday: every open position is in the weekend report, even ones already sent
 got = []; S.dispatch(dd2, [held], [], 5, send_tg=got.append, send_dc=lambda t, r: None)
 assert "WEEKEND REPORT" in got[-1] and "ZS" in got[-1]
+# Saturday (2026-12-05): a signal reported before is an EXISTING OPPORTUNITY, never BUY / NEW TRADES, in Telegram and in #trades
+got = []; S.dispatch(dd2, [held], [], 5, send_tg=lambda t: got.append(("tg", t)), send_dc=lambda t, r: got.append((r, t)))
+wk = [(w, t) for w, t in got if "MARKET REPORT" not in t]; tr = [t for w, t in wk if w == "trades"]
+assert len(tr) == 1 and tr[0].startswith("<b>Setup F — Existing Opportunities</b>") and "<b>NEWB</b> · Qualified" in tr[0] and "Now $50.00" in tr[0] and "Paper portfolio:" in tr[0], wk
+assert not any("BUY" in t or "NEW TRADES" in t for _, t in wk) and "Setup F — Existing Opportunities" in wk[0][1] and "WEEKEND REPORT" in wk[0][1], wk
+# a long Saturday part goes to Discord in pieces, cut between positions: nothing is lost, no piece is over the limit
+_many = [dict(held, id=f"P{i}", symbol=f"S{i:03d}") for i in range(40)]; got = []
+S.dispatch(dd2, _many, [], 5, send_tg=lambda t: None, send_dc=lambda t, r: got.append((r, t)))
+_up = [t for r, t in got if r == "updates"]; assert len(_up) > 1 and all(len(t) <= 1900 for t in _up) and all(f"S{i:03d} ·" in "\n".join(_up) for i in range(40)), [len(t) for t in _up]
+assert all(t.startswith("<b>") for t in _up) and S.pieces("") == [] and S.pieces("a\n\nb", 100) == ["a\n\nb"] and [len(x) for x in S.pieces("x" * 30 + "\n" + "y" * 30, 40)] == [30, 30]
 print("dispatch twice ok")
 
 # #trades holds only buys; G watches go to the watch part; weekend closes say CLOSED THIS WEEK + date
@@ -228,6 +239,12 @@ try:
     assert len(_tg) == 2 and "Out of quota" in _tg[0] and "LEDGER &lt;test&gt;" in _tg[0] and "OSError" in _tg[1], _tg
 finally:
     S.urllib.request.urlopen, S.notify = _real_open, _real_notify; os.environ.pop("TEXTBELT_KEY"); os.environ.pop("SMS_TO")
+# the relay setting (2026-12-05): the scan asks no provider; the text waits in the outbox for the Mac; no number and no key in that file
+import json as _j; _j.dump(dict(sms=dict(via="relay")), open(FS.CFG, "w")); os.environ.update(TEXTBELT_KEY="k", SMS_TO="5550000000")
+try:
+    S.urllib.request.urlopen = lambda *a, **k: 1 / 0; assert S.sms("LEDGER relay test") is True
+    _o = open(phone.OUT).read(); assert "LEDGER relay test" in _o and '"kind": "entry"' in _o and "5550000000" not in _o and '"k"' not in _o
+finally: S.urllib.request.urlopen = _real_open; os.remove(FS.CFG); os.environ.pop("TEXTBELT_KEY"); os.environ.pop("SMS_TO")
 print("sms ok")
 # Setup F reads finished closes: a live bar can neither make a fire nor remove one (the pinned clock is noon ET on 2026-09-24)
 _c = [20 + i * 80 / 259 for i in range(260)] + [100 - 4 * k for k in range(1, 11)] + [60 + 19 * k / 40 for k in range(1, 41)]   # long rise, drop to 60, 40 days back up to 79

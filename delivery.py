@@ -27,6 +27,8 @@ def log(**r):
 def alert(text):
     """Telegram + the Discord updates channel, straight from the env (no scan_daily import)."""
     if os.environ.get("LEDGER_ALERT_DRY"): print("ALERT (dry):", text); return True
+    try: import phone; phone.text("critical", text)        # 2026-12-05: a system failure also goes to the phone as a text
+    except Exception as e: print("phone text failed:", type(e).__name__)
     ok = False
     tok, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT")
     if tok and chat:

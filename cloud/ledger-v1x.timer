@@ -1,0 +1,8 @@
+[Unit]
+Description=Run the Ledger 1.1x paper tracks every minute at second 25 (after Version 1's pass has saved the plans and the market read)
+[Timer]
+OnCalendar=*:*:25
+AccuracySec=1s
+Persistent=false
+[Install]
+WantedBy=timers.target
