@@ -1,210 +1,6 @@
 {
  "weeks": [
   {
-   "week": "2026-W38",
-   "date": "2026-09-20",
-   "balance": 8355.13,
-   "real_pl": 53.6,
-   "paper_pl": -8.8,
-   "real_net": -32,
-   "open_n": 19,
-   "real_n": 1,
-   "fired": 4,
-   "sessions": 6,
-   "pos": {
-    "2026-09-03-NFLX-sh": {
-     "sym": "NFLX",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 71.79000091552734,
-     "pl": -13.160758539340334,
-     "acct": "paper",
-     "setup": "E"
-    },
-    "2026-09-03-IBM-sh": {
-     "sym": "IBM",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 229.5500030517578,
-     "pl": -2.198456370943802,
-     "acct": "paper",
-     "setup": "E"
-    },
-    "2026-09-03-AVGO-sh": {
-     "sym": "AVGO",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 357.6099853515625,
-     "pl": 0.12598985092464599,
-     "acct": "paper",
-     "setup": "E"
-    },
-    "2026-09-03-WDAY-sh": {
-     "sym": "WDAY",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 193.8699951171875,
-     "pl": -6.30678759076575,
-     "acct": "paper",
-     "setup": "D"
-    },
-    "2026-09-03-MSFT-sh": {
-     "sym": "MSFT",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 493.7799987792969,
-     "pl": -3.2031681213642194,
-     "acct": "paper",
-     "setup": "D"
-    },
-    "2026-09-08-BE-sh": {
-     "sym": "BE",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 265.6300048828125,
-     "pl": -4.180793275083882,
-     "acct": "paper",
-     "setup": "F"
-    },
-    "2026-09-08-HOOD-sh": {
-     "sym": "HOOD",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 119.81999969482422,
-     "pl": 2.113516017406014,
-     "acct": "paper",
-     "setup": "F"
-    },
-    "2026-09-08-MU-sh": {
-     "sym": "MU",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 1015.7999877929688,
-     "pl": 1.5535948446372627,
-     "acct": "paper",
-     "setup": "F"
-    },
-    "2026-09-08-SHOP-sh": {
-     "sym": "SHOP",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 128.5,
-     "pl": -4.175988068605518,
-     "acct": "paper",
-     "setup": "F"
-    },
-    "2026-09-04-DOCU-big": {
-     "sym": "DOCU",
-     "kind": "call",
-     "strike": "37.5",
-     "dte": 117,
-     "now": 32.775,
-     "pl": 24.952344643537927,
-     "acct": "big",
-     "setup": "E"
-    },
-    "2026-09-04-DOCU-small": {
-     "sym": "DOCU",
-     "kind": "call",
-     "strike": "65",
-     "dte": 26,
-     "now": 6.385,
-     "pl": 30.840163934426236,
-     "acct": "small",
-     "setup": "E"
-    },
-    "2026-09-04-WDAY-big": {
-     "sym": "WDAY",
-     "kind": "call",
-     "strike": "170",
-     "dte": 89,
-     "now": 33.195,
-     "pl": -12.298546895640694,
-     "acct": "big",
-     "setup": "E"
-    },
-    "2026-09-04-SHOP-big": {
-     "sym": "SHOP",
-     "kind": "call",
-     "strike": "120",
-     "dte": 12,
-     "now": 9.91,
-     "pl": -64.51843895452917,
-     "acct": "big",
-     "setup": "E"
-    },
-    "2026-09-11-QCOM-sh": {
-     "sym": "QCOM",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 177.72000122070312,
-     "pl": -3.186794562998785,
-     "acct": "paper",
-     "setup": "C"
-    },
-    "2026-09-14-BABA-real": {
-     "sym": "BABA",
-     "kind": "call",
-     "strike": "109",
-     "dte": 12,
-     "now": 6.53,
-     "pl": 53.64705882352943,
-     "acct": "real",
-     "setup": "none"
-    },
-    "2026-09-16-NOW": {
-     "sym": "NOW",
-     "kind": "shares",
-     "strike": "",
-     "dte": null,
-     "now": 135.47000122070312,
-     "pl": -4.0988239978032475,
-     "acct": "paper",
-     "setup": "F"
-    },
-    "2026-09-16-NOW-call": {
-     "sym": "NOW",
-     "kind": "call",
-     "strike": "176",
-     "dte": 89,
-     "now": 4.205,
-     "pl": -29.32773109243697,
-     "acct": "small",
-     "setup": "F"
-    },
-    "2026-09-17-NOW-170c": {
-     "sym": "NOW",
-     "kind": "call",
-     "strike": "170",
-     "dte": 61,
-     "now": 3.4749999999999996,
-     "pl": -26.3771186440678,
-     "acct": "small",
-     "setup": "F"
-    },
-    "2026-09-17-QCOM-240c": {
-     "sym": "QCOM",
-     "kind": "call",
-     "strike": "240",
-     "dte": 61,
-     "now": 2.025,
-     "pl": -45.56451612903226,
-     "acct": "small",
-     "setup": "C"
-    }
-   }
-  },
-  {
    "week": "2026-W39",
    "date": "2026-09-27",
    "balance": 9675.16,
@@ -3601,6 +3397,310 @@
      "kind": "call",
      "strike": "200",
      "dte": 558,
+     "now": 144.94,
+     "pl": 109.29963898916965,
+     "acct": "bot-leaps",
+     "setup": "F"
+    },
+    "2026-10-08-AVGO-f": {
+     "sym": "AVGO",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 317.17999267578125,
+     "pl": -14.5528036972572,
+     "acct": "bot",
+     "setup": "F"
+    },
+    "2026-10-12-MU-f": {
+     "sym": "MU",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 727.0800170898438,
+     "pl": -26.70564343852382,
+     "acct": "bot",
+     "setup": "F"
+    },
+    "2026-10-15-DELL-f": {
+     "sym": "DELL",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 355.1700134277344,
+     "pl": -23.429985247874452,
+     "acct": "bot",
+     "setup": "F"
+    }
+   }
+  },
+  {
+   "week": "2026-W50",
+   "date": "2026-12-07",
+   "balance": 14529.91,
+   "real_pl": 43.6,
+   "paper_pl": -16.7,
+   "real_net": -159,
+   "open_n": 29,
+   "real_n": 4,
+   "fired": 1,
+   "sessions": 1,
+   "pos": {
+    "2026-09-03-NFLX-sh": {
+     "sym": "NFLX",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 57.97999954223633,
+     "pl": -29.865731774239357,
+     "acct": "paper",
+     "setup": "E"
+    },
+    "2026-09-03-IBM-sh": {
+     "sym": "IBM",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 270.6099853515625,
+     "pl": 15.295464765694899,
+     "acct": "paper",
+     "setup": "E"
+    },
+    "2026-09-03-AVGO-sh": {
+     "sym": "AVGO",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 317.17999267578125,
+     "pl": -11.193864745273485,
+     "acct": "paper",
+     "setup": "E"
+    },
+    "2026-09-03-WDAY-sh": {
+     "sym": "WDAY",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 173.52000427246094,
+     "pl": -16.141501898095424,
+     "acct": "paper",
+     "setup": "D"
+    },
+    "2026-09-08-BE-sh": {
+     "sym": "BE",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 215.50999450683594,
+     "pl": -22.260300661266896,
+     "acct": "paper",
+     "setup": "F"
+    },
+    "2026-09-08-HOOD-sh": {
+     "sym": "HOOD",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 69.05999755859375,
+     "pl": -41.145391547133336,
+     "acct": "paper",
+     "setup": "F"
+    },
+    "2026-09-08-MU-sh": {
+     "sym": "MU",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 727.0800170898438,
+     "pl": -27.31089745767663,
+     "acct": "paper",
+     "setup": "F"
+    },
+    "2026-09-08-SHOP-sh": {
+     "sym": "SHOP",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 141.6699981689453,
+     "pl": 5.6450396487288,
+     "acct": "paper",
+     "setup": "F"
+    },
+    "2026-09-04-DOCU-big": {
+     "sym": "DOCU",
+     "kind": "call",
+     "strike": "37.5",
+     "dte": 39,
+     "now": 50.855000000000004,
+     "pl": 93.8810522302707,
+     "acct": "big",
+     "setup": "E"
+    },
+    "2026-09-04-WDAY-big": {
+     "sym": "WDAY",
+     "kind": "call",
+     "strike": "170",
+     "dte": 11,
+     "now": 8.435,
+     "pl": -77.71466314398943,
+     "acct": "big",
+     "setup": "E"
+    },
+    "2026-09-11-QCOM-sh": {
+     "sym": "QCOM",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 161.97000122070312,
+     "pl": -11.766627869094549,
+     "acct": "paper",
+     "setup": "C"
+    },
+    "2026-09-16-NOW": {
+     "sym": "NOW",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 84.45999908447266,
+     "pl": -40.20954333535845,
+     "acct": "paper",
+     "setup": "F"
+    },
+    "2026-09-16-NOW-call": {
+     "sym": "NOW",
+     "kind": "call",
+     "strike": "176",
+     "dte": 11,
+     "now": 0.0,
+     "pl": -100.0,
+     "acct": "small",
+     "setup": "F"
+    },
+    "2026-09-23-NOW-auto": {
+     "sym": "NOW",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 84.45999908447266,
+     "pl": -39.93742064822027,
+     "acct": "paper-auto",
+     "setup": "F"
+    },
+    "2026-09-23-BE-auto": {
+     "sym": "BE",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 215.50999450683594,
+     "pl": -21.638428293638302,
+     "acct": "paper-auto",
+     "setup": "F"
+    },
+    "2026-09-24-HOOD-auto": {
+     "sym": "HOOD",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 69.05999755859375,
+     "pl": -43.55998891909631,
+     "acct": "paper-auto",
+     "setup": "F"
+    },
+    "2026-09-24-SHOP-auto": {
+     "sym": "SHOP",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 141.6699981689453,
+     "pl": -0.6242998253750631,
+     "acct": "paper-auto",
+     "setup": "F"
+    },
+    "2026-09-24-NOW-real": {
+     "sym": "NOW",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 84.45999908447266,
+     "pl": -38.845848175749296,
+     "acct": "real",
+     "setup": "F"
+    },
+    "2026-09-26-SG-real": {
+     "sym": "SG",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 13.819999694824219,
+     "pl": 99.1182274561885,
+     "acct": "real",
+     "setup": "none"
+    },
+    "2026-09-26-SG-3c-real": {
+     "sym": "SG",
+     "kind": "call",
+     "strike": "3",
+     "dte": 410,
+     "now": 11.309999999999999,
+     "pl": 142.88107202680064,
+     "acct": "real",
+     "setup": "none"
+    },
+    "2026-09-26-SNAP-5c-real": {
+     "sym": "SNAP",
+     "kind": "call",
+     "strike": "5",
+     "dte": 410,
+     "now": 1.6749999999999998,
+     "pl": -28.620131253728808,
+     "acct": "real",
+     "setup": "none"
+    },
+    "2026-09-28-NOW-leap": {
+     "sym": "NOW",
+     "kind": "call",
+     "strike": "135",
+     "dte": 739,
+     "now": 14.985,
+     "pl": -68.28571428571428,
+     "acct": "bot-leaps",
+     "setup": "F"
+    },
+    "2026-09-28-SHOP-leap": {
+     "sym": "SHOP",
+     "kind": "call",
+     "strike": "140",
+     "dte": 739,
+     "now": 51.66,
+     "pl": -3.439252336448606,
+     "acct": "bot-leaps",
+     "setup": "F"
+    },
+    "2026-09-28-HOOD-leap": {
+     "sym": "HOOD",
+     "kind": "call",
+     "strike": "120",
+     "dte": 739,
+     "now": 14.96,
+     "pl": -70.08,
+     "acct": "bot-leaps",
+     "setup": "F"
+    },
+    "2026-09-30-ZS-f": {
+     "sym": "ZS",
+     "kind": "shares",
+     "strike": "",
+     "dte": null,
+     "now": 296.94000244140625,
+     "pl": 47.885852104888826,
+     "acct": "bot",
+     "setup": "F"
+    },
+    "2026-10-01-ZS-leap": {
+     "sym": "ZS",
+     "kind": "call",
+     "strike": "200",
+     "dte": 557,
      "now": 144.94,
      "pl": 109.29963898916965,
      "acct": "bot-leaps",

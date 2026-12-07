@@ -1,17 +1,17 @@
 {
- "date": "2026-12-06",
- "stamp": "2026-12-07 00:30 UTC",
+ "date": "2026-12-07",
+ "stamp": "2026-12-07 13:00 UTC",
  "universe": 63,
  "scanned": 63,
- "vix": 21.670000076293945,
+ "vix": 22.690000534057617,
  "vix5": [
-  21.959999084472656,
   19.260000228881836,
   18.3799991607666,
   18.459999084472656,
-  21.670000076293945
+  21.670000076293945,
+  22.690000534057617
  ],
- "vix_hi10": 35.88999938964844,
+ "vix_hi10": 28.290000915527344,
  "qqq": 654.4099731445312,
  "qdd": -13.854882937207924,
  "regime": "ELEVATED",
@@ -1131,7 +1131,7 @@
    "exit": "No mechanical exit. 491 days. Sell if the thesis on the business changes.",
    "kills": "A close under $5.67, the 2026 low. Below that the recovery case is gone.",
    "odds": null,
-   "days": 411,
+   "days": 410,
    "now": 13.819999694824219,
    "target": 17.6,
    "cost": 459.99999999999994,
@@ -1175,7 +1175,7 @@
    "exit": "No mechanical exit. 491 days is the whole point \u2014 it buys time for the cross.",
    "kills": "A close under $4.71, the 2026 low. The halfway state would become all-trends-down, which hits 39%.",
    "odds": null,
-   "days": 411,
+   "days": 410,
    "now": 5.369999885559082,
    "target": 12.34,
    "cost": 468.0,
@@ -1415,74 +1415,108 @@
   "USO": -1.1413896418890013,
   "USO_px": 138.58,
   "USO_chg": -1.5999999999999943,
-  "NQ=F": 0.2895564774340942,
-  "NQ=F_px": 27015.75,
-  "NQ=F_chg": 78.0,
-  "CL=F": -0.20444978953698678,
-  "CL=F_px": 82.98,
-  "CL=F_chg": -0.1700000000000017,
+  "NQ=F": -1.0385054431049312,
+  "NQ=F_px": 26658.0,
+  "NQ=F_chg": -279.75,
+  "CL=F": -0.0721587492483522,
+  "CL=F_px": 83.09,
+  "CL=F_chg": -0.060000000000002274,
   "^TNX": -1.0638297872340274,
   "^TNX_px": 5.022,
   "^TNX_chg": -0.05399999999999938,
-  "^VIX": 17.388949079089922,
-  "^VIX_px": 21.67,
-  "^VIX_chg": 3.210000000000001,
+  "^VIX": 4.891555145362236,
+  "^VIX_px": 22.73,
+  "^VIX_chg": 1.0599999999999987,
   "exp_by": "Fri",
-  "QQQ_exp": 22.055,
-  "SPY_exp": 15.7245,
+  "QQQ_exp": 21.795,
+  "SPY_exp": 14.98,
   "fut": [
    [
     "S&P",
-    7316.75,
-    0.16084873374400122,
+    7278.75,
+    -0.35934291581108946,
     true
    ],
    [
     "Nasdaq",
-    27013.25,
-    0.2802758211060796,
+    26658.0,
+    -1.0385054431049312,
     true
    ],
    [
     "Dow",
-    50821.0,
-    0.023617862977021176,
+    50837.0,
+    0.055108346946397546,
     true
    ],
    [
     "Russell",
-    2776.699951171875,
-    0.11537592110599793,
+    2769.800048828125,
+    -0.1334036838606445,
     true
    ],
    [
     "Oil",
-    82.9800033569336,
-    -0.204447583674916,
+    83.08999633789062,
+    -0.07216498723647824,
     true
    ],
    [
     "Gold",
-    3841.60009765625,
-    1.5409840106703543,
+    3783.199951171875,
+    -0.002645776305287839,
     true
    ]
   ],
   "QQQ_pre": [
    654.41,
-   647.61
+   647.96
   ],
   "SPY_pre": [
    728.08,
-   723.3
+   725.4651
   ],
   "USO_pre": [
    138.58,
-   138.37
+   138.2582
   ],
   "^VIX_pre": [
-   18.46,
-   21.670000076293945
+   21.67,
+   22.760000228881836
+  ],
+  "gaps": [
+   [
+    "TSLA",
+    -8.8
+   ],
+   [
+    "MU",
+    -5.8
+   ],
+   [
+    "BE",
+    -5.6
+   ],
+   [
+    "NVDA",
+    -5.5
+   ],
+   [
+    "AMD",
+    -5.0
+   ],
+   [
+    "DELL",
+    -4.4
+   ],
+   [
+    "INTC",
+    -3.9
+   ],
+   [
+    "SHOP",
+    3.3
+   ]
   ],
   "heads": [],
   "tnx_since": "2007",
@@ -1573,8 +1607,8 @@
   "qqq": 654.4099731445312,
   "qqq_hi": 759.6599731445312,
   "qqq_off": -13.9,
-  "qqq_hit": true,
-  "vix": 21.670000076293945,
+  "qqq_hit": false,
+  "vix": 22.690000534057617,
   "vix_buy": false,
   "vix_max": 35.89,
   "vix3": [
@@ -2645,7 +2679,7 @@
    "now": 50.855000000000004,
    "spot": 88.27999877929688,
    "intrinsic": 50.779998779296875,
-   "dte": 40,
+   "dte": 39,
    "sessions": 63,
    "mark": "alpaca",
    "iv": 0.49062883244390015
@@ -2670,10 +2704,10 @@
    "now": 8.435,
    "spot": 173.52000427246094,
    "intrinsic": 3.5200042724609375,
-   "dte": 12,
+   "dte": 11,
    "sessions": 63,
    "mark": "alpaca",
-   "iv": 0.5148
+   "iv": 0.5386
   },
   {
    "id": "2026-09-11-QCOM-sh",
@@ -2736,15 +2770,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -64.10819804875051,
+   "pl_pct": -100.0,
    "note": "The same signal bought the way Arrington prefers: $176C Dec-18 at $5.95, the only call under $600. 100% time value, needs +29.4%. Paired with the NOW share trade opened the same day so the two structures can be compared on one signal.",
-   "now": 2.135562216099345,
+   "now": 0.0,
    "spot": 84.45999908447266,
    "intrinsic": 0.0,
-   "dte": 12,
+   "dte": 11,
    "sessions": 56,
    "mark": "iv",
-   "iv": 2.8403
+   "iv": 0.769486573779183
   },
   {
    "id": "2026-09-23-NOW-auto",
@@ -2904,10 +2938,10 @@
    "now": 11.309999999999999,
    "spot": 13.819999694824219,
    "intrinsic": 10.819999694824219,
-   "dte": 411,
+   "dte": 410,
    "sessions": 49,
    "mark": "alpaca",
-   "iv": 1.1931
+   "iv": 1.1947
   },
   {
    "id": "2026-09-26-SNAP-5c-real",
@@ -2929,10 +2963,10 @@
    "now": 1.6749999999999998,
    "spot": 5.369999885559082,
    "intrinsic": 0.36999988555908203,
-   "dte": 411,
+   "dte": 410,
    "sessions": 49,
    "mark": "alpaca",
-   "iv": 0.646
+   "iv": 0.6469
   },
   {
    "id": "2026-09-28-NOW-leap",
@@ -2954,10 +2988,10 @@
    "now": 14.985,
    "spot": 84.45999908447266,
    "intrinsic": 0.0,
-   "dte": 740,
+   "dte": 739,
    "sessions": 48,
    "mark": "alpaca",
-   "iv": 0.5415
+   "iv": 0.5419
   },
   {
    "id": "2026-09-28-SHOP-leap",
@@ -2979,10 +3013,10 @@
    "now": 51.66,
    "spot": 141.6699981689453,
    "intrinsic": 1.6699981689453125,
-   "dte": 740,
+   "dte": 739,
    "sessions": 48,
    "mark": "alpaca",
-   "iv": 0.605
+   "iv": 0.6055
   },
   {
    "id": "2026-09-28-HOOD-leap",
@@ -2999,15 +3033,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -67.95,
+   "pl_pct": -70.08,
    "note": "F LEAPS. 1x $120C 2028-12-15 (~2 years), 7% of a $100k book. Sells when the stock reaches $153.86 or 30 days before expiry.",
-   "now": 16.025,
+   "now": 14.96,
    "spot": 69.05999755859375,
    "intrinsic": 0.0,
-   "dte": 740,
+   "dte": 739,
    "sessions": 48,
    "mark": "alpaca",
-   "iv": 0.6778
+   "iv": 0.6512
   },
   {
    "id": "2026-09-30-ZS-f",
@@ -3052,10 +3086,10 @@
    "now": 144.94,
    "spot": 296.94000244140625,
    "intrinsic": 96.94000244140625,
-   "dte": 558,
+   "dte": 557,
    "sessions": 45,
    "mark": "alpaca",
-   "iv": 0.6913
+   "iv": 0.692
   },
   {
    "id": "2026-10-08-AVGO-f",
@@ -4177,28 +4211,6 @@
  "week": {
   "days": [
    {
-    "date": "2026-12-02",
-    "vix": 18.3799991607666,
-    "regime": "NORMAL",
-    "vix_fires": true,
-    "F": [],
-    "D": [
-     "TSLA",
-     "PLTR",
-     "HPQ",
-     "OKTA",
-     "MRNA",
-     "BMY",
-     "PYPL",
-     "PANW",
-     "DOCU"
-    ],
-    "C": [
-     "ZS"
-    ],
-    "S": []
-   },
-   {
     "date": "2026-12-03",
     "vix": 18.459999084472656,
     "regime": "NORMAL",
@@ -4286,30 +4298,45 @@
      "ORCL",
      "COIN"
     ]
+   },
+   {
+    "date": "2026-12-07",
+    "vix": 22.690000534057617,
+    "regime": "ELEVATED",
+    "vix_fires": false,
+    "F": [
+     "BE"
+    ],
+    "D": [
+     "TSLA",
+     "HPQ",
+     "MRNA",
+     "OKTA",
+     "BMY",
+     "DOCU"
+    ],
+    "C": [],
+    "S": [
+     "ORCL",
+     "COIN"
+    ]
    }
   ],
   "closed": [],
   "by_setup": {
-   "none": {
-    "wins": 0,
-    "losses": 0,
-    "closed_mean": null,
-    "open_n": 3,
-    "open_mean": 71.12638940975344
-   },
-   "F": {
-    "wins": 0,
-    "losses": 0,
-    "closed_mean": null,
-    "open_n": 19,
-    "open_mean": -20.06174658817348
-   },
    "D": {
     "wins": 0,
     "losses": 0,
     "closed_mean": null,
     "open_n": 1,
     "open_mean": -16.141501898095424
+   },
+   "F": {
+    "wins": 0,
+    "losses": 0,
+    "closed_mean": null,
+    "open_n": 19,
+    "open_mean": -22.062894059291875
    },
    "C": {
     "wins": 0,
@@ -4324,59 +4351,16 @@
     "closed_mean": null,
     "open_n": 5,
     "open_mean": -1.9195485335073346
+   },
+   "none": {
+    "wins": 0,
+    "losses": 0,
+    "closed_mean": null,
+    "open_n": 3,
+    "open_mean": 71.12638940975344
    }
   },
   "produced": [
-   {
-    "date": "2026-12-02",
-    "sym": "BMY",
-    "setup": "D"
-   },
-   {
-    "date": "2026-12-02",
-    "sym": "DOCU",
-    "setup": "D"
-   },
-   {
-    "date": "2026-12-02",
-    "sym": "HPQ",
-    "setup": "D"
-   },
-   {
-    "date": "2026-12-02",
-    "sym": "MRNA",
-    "setup": "D"
-   },
-   {
-    "date": "2026-12-02",
-    "sym": "OKTA",
-    "setup": "D"
-   },
-   {
-    "date": "2026-12-02",
-    "sym": "PANW",
-    "setup": "D"
-   },
-   {
-    "date": "2026-12-02",
-    "sym": "PLTR",
-    "setup": "D"
-   },
-   {
-    "date": "2026-12-02",
-    "sym": "PYPL",
-    "setup": "D"
-   },
-   {
-    "date": "2026-12-02",
-    "sym": "TSLA",
-    "setup": "D"
-   },
-   {
-    "date": "2026-12-02",
-    "sym": "ZS",
-    "setup": "C"
-   },
    {
     "date": "2026-12-03",
     "sym": "BMY",
@@ -4564,6 +4548,51 @@
    },
    {
     "date": "2026-12-06",
+    "sym": "TSLA",
+    "setup": "D"
+   },
+   {
+    "date": "2026-12-07",
+    "sym": "BE",
+    "setup": "F"
+   },
+   {
+    "date": "2026-12-07",
+    "sym": "BMY",
+    "setup": "D"
+   },
+   {
+    "date": "2026-12-07",
+    "sym": "COIN",
+    "setup": "S"
+   },
+   {
+    "date": "2026-12-07",
+    "sym": "DOCU",
+    "setup": "D"
+   },
+   {
+    "date": "2026-12-07",
+    "sym": "HPQ",
+    "setup": "D"
+   },
+   {
+    "date": "2026-12-07",
+    "sym": "MRNA",
+    "setup": "D"
+   },
+   {
+    "date": "2026-12-07",
+    "sym": "OKTA",
+    "setup": "D"
+   },
+   {
+    "date": "2026-12-07",
+    "sym": "ORCL",
+    "setup": "S"
+   },
+   {
+    "date": "2026-12-07",
     "sym": "TSLA",
     "setup": "D"
    }
@@ -231126,22 +231155,22 @@
   }
  },
  "report": {
-  "week": "2026-W49",
-  "final": true,
-  "from_": "2026-11-30",
-  "to_": "2026-12-04",
+  "week": "2026-W50",
+  "final": false,
+  "from_": "2026-12-07",
+  "to_": "2026-12-11",
   "had_before": true,
-  "before_week": "2026-W48",
-  "before_date": "2026-11-29",
+  "before_week": "2026-W49",
+  "before_date": "2026-12-06",
   "here": {
    "balance": 14529.91,
    "as_of": "2026-10-21",
    "open_n": 29,
    "real_n": 4,
    "real_pl": 43.6,
-   "paper_pl": -15.2,
-   "fired": 6,
-   "sessions": 7
+   "paper_pl": -16.7,
+   "fired": 1,
+   "sessions": 1
   },
   "changed": [
    {
@@ -231154,19 +231183,19 @@
    },
    {
     "label": "Open \u00b7 real",
-    "before": 22.2,
+    "before": 43.6,
     "after": 43.6,
     "fmt": "pct",
     "sub": "4 positions",
-    "delta": 21.4
+    "delta": 0.0
    },
    {
     "label": "Open \u00b7 paper",
-    "before": -22.6,
-    "after": -15.2,
+    "before": -15.2,
+    "after": -16.7,
     "fmt": "pct",
     "sub": "25 positions",
-    "delta": 7.4
+    "delta": -1.5
    },
    {
     "label": "Closed real money",
@@ -231183,12 +231212,12 @@
     "sym": "SG",
     "kind": "call",
     "strike": "3",
-    "dte": 411,
+    "dte": 410,
     "acct": "real",
     "setup": "none",
-    "before": 8.719999999999999,
+    "before": 11.309999999999999,
     "after": 11.309999999999999,
-    "before_pl": 87.26109178370483,
+    "before_pl": 142.88107202680064,
     "after_pl": 142.88107202680064,
     "isnew": false
    },
@@ -231199,9 +231228,9 @@
     "dte": null,
     "acct": "real",
     "setup": "none",
-    "before": 11.390000343322754,
+    "before": 13.819999694824219,
     "after": 13.819999694824219,
-    "before_pl": 64.10685449849802,
+    "before_pl": 99.1182274561885,
     "after_pl": 99.1182274561885,
     "isnew": false
    },
@@ -231209,12 +231238,12 @@
     "sym": "SNAP",
     "kind": "call",
     "strike": "5",
-    "dte": 411,
+    "dte": 410,
     "acct": "real",
     "setup": "none",
-    "before": 1.65,
+    "before": 1.6749999999999998,
     "after": 1.6749999999999998,
-    "before_pl": -29.685502429046284,
+    "before_pl": -28.620131253728808,
     "after_pl": -28.620131253728808,
     "isnew": false
    },
@@ -231225,9 +231254,9 @@
     "dte": null,
     "acct": "real",
     "setup": "F",
-    "before": 92.80000305175781,
+    "before": 84.45999908447266,
     "after": 84.45999908447266,
-    "before_pl": -32.807180470814714,
+    "before_pl": -38.845848175749296,
     "after_pl": -38.845848175749296,
     "isnew": false
    },
@@ -231235,12 +231264,12 @@
     "sym": "ZS",
     "kind": "call",
     "strike": "200",
-    "dte": 558,
+    "dte": 557,
     "acct": "bot-leaps",
     "setup": "F",
-    "before": 93.625,
+    "before": 144.94,
     "after": 144.94,
-    "before_pl": 35.19855595667869,
+    "before_pl": 109.29963898916965,
     "after_pl": 109.29963898916965,
     "isnew": false
    },
@@ -231248,12 +231277,12 @@
     "sym": "DOCU",
     "kind": "call",
     "strike": "37.5",
-    "dte": 40,
+    "dte": 39,
     "acct": "big",
     "setup": "E",
-    "before": 44.28,
+    "before": 50.855000000000004,
     "after": 50.855000000000004,
-    "before_pl": 68.81433473122378,
+    "before_pl": 93.8810522302707,
     "after_pl": 93.8810522302707,
     "isnew": false
    },
@@ -231264,9 +231293,9 @@
     "dte": null,
     "acct": "bot",
     "setup": "F",
-    "before": 239.49000549316406,
+    "before": 296.94000244140625,
     "after": 296.94000244140625,
-    "before_pl": 19.27387095630464,
+    "before_pl": 47.885852104888826,
     "after_pl": 47.885852104888826,
     "isnew": false
    },
@@ -231277,9 +231306,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "E",
-    "before": 248.0800018310547,
+    "before": 270.6099853515625,
     "after": 270.6099853515625,
-    "before_pl": 5.696392071515777,
+    "before_pl": 15.295464765694899,
     "after_pl": 15.295464765694899,
     "isnew": false
    },
@@ -231290,9 +231319,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "F",
-    "before": 141.77999877929688,
+    "before": 141.6699981689453,
     "after": 141.6699981689453,
-    "before_pl": 5.727068440937266,
+    "before_pl": 5.6450396487288,
     "after_pl": 5.6450396487288,
     "isnew": false
    },
@@ -231303,9 +231332,9 @@
     "dte": null,
     "acct": "paper-auto",
     "setup": "F",
-    "before": 141.77999877929688,
+    "before": 141.6699981689453,
     "after": 141.6699981689453,
-    "before_pl": -0.5471389034112817,
+    "before_pl": -0.6242998253750631,
     "after_pl": -0.6242998253750631,
     "isnew": false
    },
@@ -231313,12 +231342,12 @@
     "sym": "SHOP",
     "kind": "call",
     "strike": "140",
-    "dte": 740,
+    "dte": 739,
     "acct": "bot-leaps",
     "setup": "F",
-    "before": 51.815,
+    "before": 51.66,
     "after": 51.66,
-    "before_pl": -3.1495327102803783,
+    "before_pl": -3.439252336448606,
     "after_pl": -3.439252336448606,
     "isnew": false
    },
@@ -231329,9 +231358,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "E",
-    "before": 312.3399963378906,
+    "before": 317.17999267578125,
     "after": 317.17999267578125,
-    "before_pl": -12.548998673454303,
+    "before_pl": -11.193864745273485,
     "after_pl": -11.193864745273485,
     "isnew": false
    },
@@ -231342,9 +231371,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "C",
-    "before": 179.27000427246094,
+    "before": 161.97000122070312,
     "after": 161.97000122070312,
-    "before_pl": -2.342428352965653,
+    "before_pl": -11.766627869094549,
     "after_pl": -11.766627869094549,
     "isnew": false
    },
@@ -231355,9 +231384,9 @@
     "dte": null,
     "acct": "bot",
     "setup": "F",
-    "before": 312.3399963378906,
+    "before": 317.17999267578125,
     "after": 317.17999267578125,
-    "before_pl": -15.85668202104239,
+    "before_pl": -14.5528036972572,
     "after_pl": -14.5528036972572,
     "isnew": false
    },
@@ -231368,9 +231397,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "D",
-    "before": 181.92999267578125,
+    "before": 173.52000427246094,
     "after": 173.52000427246094,
-    "before_pl": -12.077134798095269,
+    "before_pl": -16.141501898095424,
     "after_pl": -16.141501898095424,
     "isnew": false
    },
@@ -231381,9 +231410,9 @@
     "dte": null,
     "acct": "paper-auto",
     "setup": "F",
-    "before": 163.02000427246094,
+    "before": 215.50999450683594,
     "after": 215.50999450683594,
-    "before_pl": -40.72430940569378,
+    "before_pl": -21.638428293638302,
     "after_pl": -21.638428293638302,
     "isnew": false
    },
@@ -231394,9 +231423,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "F",
-    "before": 163.02000427246094,
+    "before": 215.50999450683594,
     "after": 215.50999450683594,
-    "before_pl": -41.194717454562834,
+    "before_pl": -22.260300661266896,
     "after_pl": -22.260300661266896,
     "isnew": false
    },
@@ -231407,9 +231436,9 @@
     "dte": null,
     "acct": "bot",
     "setup": "F",
-    "before": 316.9599914550781,
+    "before": 355.1700134277344,
     "after": 355.1700134277344,
-    "before_pl": -31.667566787737822,
+    "before_pl": -23.429985247874452,
     "after_pl": -23.429985247874452,
     "isnew": false
    },
@@ -231420,9 +231449,9 @@
     "dte": null,
     "acct": "bot",
     "setup": "F",
-    "before": 646.9500122070312,
+    "before": 727.0800170898438,
     "after": 727.0800170898438,
-    "before_pl": -34.78326489848476,
+    "before_pl": -26.70564343852382,
     "after_pl": -26.70564343852382,
     "isnew": false
    },
@@ -231433,9 +231462,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "F",
-    "before": 646.9500122070312,
+    "before": 727.0800170898438,
     "after": 727.0800170898438,
-    "before_pl": -35.32181510736896,
+    "before_pl": -27.31089745767663,
     "after_pl": -27.31089745767663,
     "isnew": false
    },
@@ -231446,9 +231475,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "E",
-    "before": 60.93000030517578,
+    "before": 57.97999954223633,
     "after": 57.97999954223633,
-    "before_pl": -26.29732635154738,
+    "before_pl": -29.865731774239357,
     "after_pl": -29.865731774239357,
     "isnew": false
    },
@@ -231459,9 +231488,9 @@
     "dte": null,
     "acct": "paper-auto",
     "setup": "F",
-    "before": 92.80000305175781,
+    "before": 84.45999908447266,
     "after": 84.45999908447266,
-    "before_pl": -34.00654028462679,
+    "before_pl": -39.93742064822027,
     "after_pl": -39.93742064822027,
     "isnew": false
    },
@@ -231472,9 +231501,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "F",
-    "before": 92.80000305175781,
+    "before": 84.45999908447266,
     "after": 84.45999908447266,
-    "before_pl": -34.305533730880775,
+    "before_pl": -40.20954333535845,
     "after_pl": -40.20954333535845,
     "isnew": false
    },
@@ -231485,9 +231514,9 @@
     "dte": null,
     "acct": "paper",
     "setup": "F",
-    "before": 67.91999816894531,
+    "before": 69.05999755859375,
     "after": 69.05999755859375,
-    "before_pl": -42.1169267351753,
+    "before_pl": -41.145391547133336,
     "after_pl": -41.145391547133336,
     "isnew": false
    },
@@ -231498,69 +231527,69 @@
     "dte": null,
     "acct": "paper-auto",
     "setup": "F",
-    "before": 67.91999816894531,
+    "before": 69.05999755859375,
     "after": 69.05999755859375,
-    "before_pl": -44.49166543891361,
+    "before_pl": -43.55998891909631,
     "after_pl": -43.55998891909631,
     "isnew": false
    },
    {
     "sym": "NOW",
     "kind": "call",
-    "strike": "176",
-    "dte": 12,
-    "acct": "small",
+    "strike": "135",
+    "dte": 739,
+    "acct": "bot-leaps",
     "setup": "F",
-    "before": 0.011042767771972911,
-    "after": 2.135562216099345,
-    "before_pl": -99.8144072643366,
-    "after_pl": -64.10819804875051,
+    "before": 14.985,
+    "after": 14.985,
+    "before_pl": -68.28571428571428,
+    "after_pl": -68.28571428571428,
     "isnew": false
    },
    {
     "sym": "HOOD",
     "kind": "call",
     "strike": "120",
-    "dte": 740,
+    "dte": 739,
     "acct": "bot-leaps",
     "setup": "F",
-    "before": 14.495000000000001,
-    "after": 16.025,
-    "before_pl": -71.00999999999999,
-    "after_pl": -67.95,
-    "isnew": false
-   },
-   {
-    "sym": "NOW",
-    "kind": "call",
-    "strike": "135",
-    "dte": 740,
-    "acct": "bot-leaps",
-    "setup": "F",
-    "before": 19.405,
-    "after": 14.985,
-    "before_pl": -58.93121693121692,
-    "after_pl": -68.28571428571428,
+    "before": 16.025,
+    "after": 14.96,
+    "before_pl": -67.95,
+    "after_pl": -70.08,
     "isnew": false
    },
    {
     "sym": "WDAY",
     "kind": "call",
     "strike": "170",
-    "dte": 12,
+    "dte": 11,
     "acct": "big",
     "setup": "E",
-    "before": 15.36,
+    "before": 8.435,
     "after": 8.435,
-    "before_pl": -59.41875825627477,
+    "before_pl": -77.71466314398943,
     "after_pl": -77.71466314398943,
+    "isnew": false
+   },
+   {
+    "sym": "NOW",
+    "kind": "call",
+    "strike": "176",
+    "dte": 11,
+    "acct": "small",
+    "setup": "F",
+    "before": 2.135562216099345,
+    "after": 0.0,
+    "before_pl": -64.10819804875051,
+    "after_pl": -100.0,
     "isnew": false
    }
   ],
   "gone": [],
   "notes": [
    "SG is up 99.1% on a trade that broke a rule going in. A good outcome is not a good decision.",
-   "2 calls under 21 days: WDAY 12d, NOW 12d. The rule cannot undo a position you already own \u2014 it only says do not add another.",
+   "2 calls under 21 days: WDAY 11d, NOW 11d. The rule cannot undo a position you already own \u2014 it only says do not add another.",
    "3 closed real trades is a tally, not a track record. Until there are more, the deposits are what move the account."
   ],
   "goal": {
