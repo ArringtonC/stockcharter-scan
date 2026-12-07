@@ -372,6 +372,7 @@ def card(state, sym, p, mk, codes, risk=None, opt=None, label="PAPER", pos=None)
 
 # ---------- the experimental paper tracks' own messages (owner, 2026-12-04: "its own clearly labeled notifications") ----------
 V1X_CFG = os.path.join(H, "v1x_config.json"); V1X_LABEL = "🧪 1.1x PAPER TEST"
+V1X_QUOTE_SOURCE = "alpaca options/quotes/latest, feed not named in the request = the account's default (indicative on the free plan)"   # goes into the tracks' exit records
 V1X_ST = os.path.join(STORE, "v1x_state.json"); V1X_DB = os.path.join(STORE, "v1x_decisions.jsonl")     # the tracks' OWN state and records: they never write Version 1's two files
 V1X_NOTE = {"1.1x": "", "1.1x-research": " (no dollar limit, research only)", "1.1x-gate-tag": " (market gate as a tag)"}
 
@@ -503,7 +504,7 @@ def v1x_io(now):
     def earn(sym):
         e = next_earnings(sym, now.date(), 12); return e.isoformat() if e else None
     return dict(bars=lambda sym, fine: session(yf(sym, "1d", "1m") if fine else yf(sym), now.date()),
-                chain=chain, quote=option_quote, pool=lambda: [s for s in dict.fromkeys(S.UNIVERSE + S.CORE) if s not in INDEXES and not s.startswith("^")],
+                chain=chain, quote=lambda sym, exp, k, right: option_quote(sym, exp, k, right) + (V1X_QUOTE_SOURCE,), pool=lambda: [s for s in dict.fromkeys(S.UNIVERSE + S.CORE) if s not in INDEXES and not s.startswith("^")],
                 atr=lambda sym: atr([b for b in yf(sym, "10d", "15m") if b[0].date() < now.date()]), earn=earn)
 
 

@@ -58,6 +58,63 @@ band = lambda d: next(lab for hi, lab in BANDS if d <= hi)
 iso = lambda t: t.isoformat(timespec="seconds")
 
 
+# RECORDS ONLY (owner, 2026-12-05: "classify every refusal and record all blockers; no behavior change"). The class of each rule, as the
+# Decision Standard has it (research repo, thesis/proof/standard/rules.json). Nothing below decides: step() still acts on the first reason alone.
+RULES = dict(PREP_MISSING=("hard operational", "a plan must be complete"), NO_SOURCE=("hard operational", "a plan must have a source"),
+             DATA_STALE=("hard operational", "price data must be current"), NO_QUOTE=("hard operational", "the option quote must be two-sided"),
+             QUOTE_STALE=("hard operational", "the option quote must be at most quote_max_age seconds old"),
+             COST_FAIL=("configured capital limit", "one contract costs at most max_cost"), RISK_FAIL=("hard portfolio risk", "planned loss at most max_loss and max_loss_pct of the account"),
+             SPREAD_FAIL=("execution parameter", "option spread at most max_spread of the mid price"), ENTRY_WINDOW=("execution parameter", "entry window: trigger to trigger + window_atr"),
+             MARKET_GATE=("strategy rule", "market direction gate"), EARNINGS_FAIL=("strategy rule", "no earnings before the option expires"), DTE_FAIL=("strategy rule", "expiry inside the day range"),
+             NONE_LISTED=("strategy rule", "expiry inside the day range: no contract is listed there"), CONFIRMATION=("strategy rule", "a 5-minute close through the trigger, right side of VWAP, volume vol_x times the average, not the first bar"))
+
+
+def blk(rule, detail, evaluated=True): return {"rule": rule, "class": RULES[rule][0], "detail": detail if evaluated else "not evaluated: " + detail, "evaluated": evaluated}
+
+
+def block_list(market, hard, c, seen, now, data_age, R, equity):
+    """EVERY rule that says no at this look, in the order the engine itself asks them (so the first one is today's reason text). A rule that
+    could not be judged (no quote, no contract) is listed as not evaluated, with the reason; it is never guessed. Uses only what the look has."""
+    B = []; name = lambda o: f"{o['exp']} {o['k']:g}{o.get('right', '')}"; quoted = [o for o in seen if o.get("ask") and o.get("bid")]
+    def say(code, o):
+        if code == "SPREAD_FAIL": return f"{name(o)}: spread {200 * (o['ask'] - o['bid']) / (o['ask'] + o['bid']):.1f}% over {100 * R['max_spread']:g}%"
+        if code == "COST_FAIL": return f"{name(o)}: ${o['ask'] * 100:,.0f} over ${R['max_cost']:,.0f}"
+        if code == "RISK_FAIL": return f"{name(o)}: planned loss ${o['ask'] * 100 * (1 - R['cut']):,.0f} over ${min(R['max_loss'], R['max_loss_pct'] * equity):,.0f}"
+        return name(o) + {"NO_QUOTE": ": no two-sided quote", "EARNINGS_FAIL": ": earnings on or before the expiry", "DTE_FAIL": f": outside {R['dte'][0]} to {R['dte'][1]} days"}[code]
+    if hard: B.append(blk("MARKET_GATE", f"market {market} is against this side"))
+    if not seen:
+        B.append(blk("NONE_LISTED", f"no contract with {R['dte'][0]} to {R['dte'][1]} days is listed near the price")); B += [blk(r, "no contract to judge", False) for r in ("EARNINGS_FAIL", "NO_QUOTE", "QUOTE_STALE", "SPREAD_FAIL", "COST_FAIL", "RISK_FAIL")]
+    elif not c:
+        for code in ("DTE_FAIL", "EARNINGS_FAIL", "NO_QUOTE", "SPREAD_FAIL", "COST_FAIL", "RISK_FAIL"):
+            hit = [o for o in seen if code in o["codes"]]
+            if hit: B.append(blk(code, "; ".join(say(code, o) for o in hit)))
+        if not quoted: B += [blk(r, "no two-sided quote for any contract looked at", False) for r in ("QUOTE_STALE", "SPREAD_FAIL", "COST_FAIL", "RISK_FAIL")]
+    old = [o for o in ([c] if c else quoted) if o.get("t") and (now - o["t"]).total_seconds() > R["quote_max_age"]]
+    if old and (c or len(old) == len(quoted)): B.append(blk("QUOTE_STALE", "; ".join(f"{name(o)}: quote {round((now - o['t']).total_seconds())} s old, limit {R['quote_max_age']} s" for o in old)))
+    if data_age > 600: B.append(blk("DATA_STALE", f"the newest stock bar is {round(data_age)} s old, limit 600 s"))
+    return B
+
+
+def blockers(B):
+    """The three record fields for a list from block_list: all blockers, the first one that was judged, the classes of those that were judged."""
+    said = [b for b in B if b["evaluated"]]
+    return dict(blockers=B, first_blocker=said[0]["rule"] if said else None, blocker_classes=sorted({b["class"] for b in said}))
+
+
+def safe_blockers(*a, first=()):
+    """block_list for a record. A fault here is written down and never raised: recording must not change what the engine does."""
+    try: return blockers(list(first) + block_list(*a))
+    except Exception as ex: return dict(blockers_error=str(ex)[:80])
+
+
+def price_kind(src):
+    """The kind of an option price, from the name its data function gives its source (owner, 2026-12-05: indicative prices, modelled prices
+    and official exchange quotes are labelled apart). indicative · print (a trade print, as in the replay) · modelled · official (reserved: no
+    data function of the Ledger names such a source today) · unnamed (the data function named no source: nothing is guessed)."""
+    s = str(src or "").lower()
+    return "indicative" if "indicative" in s else "print" if "print" in s else "modelled" if "model" in s else "official" if ("official" in s or "opra" in s) else "unnamed"
+
+
 def agg(b1, n):
     """Bars -> n-minute bars on clock buckets (bars that are already n minutes long come back unchanged)."""
     out = {}
@@ -91,6 +148,73 @@ def confirm(bs, m, now, R):
     return "INSIDE", hit
 
 
+def confirm_parts(bs, m, now, R):
+    """RECORDS ONLY (owner, 2026-12-05: "record the individual components of entry confirmation separately: candle close, volume, VWAP and
+    first-bar restrictions"). The parts of the rule in confirm(), for every closed bar, each judged on its own with its values. confirm()
+    is not changed and still decides; a bar confirms there exactly when no part here has failed.
+      close      the bar closed through the trigger
+      vwap       the close is on the right side of the day's VWAP at that bar
+      volume     the bar's volume is at least R['vol_x'] times the average of the (up to 20) bars before it; with no bar before it the engine
+                 lets it pass: "not evaluated"
+      first_bar  the 08:30 bar cannot confirm (only where the rule set has that restriction; else "not evaluated")
+    Each part: "passed", "failed" or "not evaluated: <reason>"."""
+    sg = 1 if m["direction"] == "CALLS" else -1; vw = vwap(bs); out = []
+    for i, b in enumerate(bs):
+        if b[0] + M(R["bar"]) > now: continue
+        prev = [x[5] for x in bs[max(0, i - 20):i]]; avg = sum(prev) / len(prev) if prev else 0; yn = lambda x: "passed" if x else "failed"
+        P = dict(close=yn(sg * (b[4] - m["trigger"]) > 0), vwap=yn(sg * (b[4] - vw[i]) > 0),
+                 volume=yn(b[5] >= R["vol_x"] * avg) if avg else "not evaluated: no earlier bar to compare with (the engine lets it pass)",
+                 first_bar=yn((b[0].hour, b[0].minute) != (8, 30)) if R["skip_first_bar"] else "not evaluated: this rule set has no first-bar restriction")
+        out.append(dict(t=b[0].isoformat(timespec="minutes"), close=round(b[4], 4), trigger=m["trigger"], vwap=round(vw[i], 4), volume=b[5], reference=round(avg, 1), factor=R["vol_x"],
+                        parts=P, failed=[k for k in ("close", "vwap", "volume", "first_bar") if P[k] == "failed"]))
+    return out
+
+
+def confirm_note(tr, bs, m, now, R, code, hit):
+    """RECORDS ONLY. Called at every look where step() judges the confirmation, with confirm()'s own answer (code, hit). It keeps a tally of
+    the day in tr['confirm'] (each closed bar once) and returns what this look saw. It decides nothing; a fault is written down, never raised.
+      tr['confirm']: bars (closed bars judged) · close_failed (bars that did not close through the trigger) · nearest (the best of those:
+        its close and how far it was short) · through_n and failed_together (the bars that DID close through the trigger, and how many of
+        them failed which parts) · through (3 of them at most, with all parts and values; the best one is always among them) · best (the
+        time of the one with the fewest failed parts) · trigger, factor (the same for every bar, so written once) ·
+        confirmed (the first bar with no failed part; after it the tally of bars that closed through stops: the question is answered) ·
+        now (this look: result, still_through, window). Kept small on purpose: it sits in the state file.
+      still_through  after a bar confirmed, the newest closed bar must still close through the trigger (else the engine waits)
+      window         the control's entry window (rule sets without a window: "not evaluated")"""
+    try:
+        sg = 1 if m["direction"] == "CALLS" else -1; C = tr.setdefault("confirm", dict(trigger=m["trigger"], factor=R["vol_x"], bars=0, close_failed=0, nearest=None, through_n=0, failed_together={}, through=[], best=None, confirmed=None, last=None)); rows = confirm_parts(bs, m, now, R)
+        for x in rows:
+            if C["last"] and x["t"] <= C["last"]: continue
+            C["bars"] += 1; C["last"] = x["t"]
+            if x["parts"]["close"] == "passed":
+                if C["confirmed"]: continue
+                C["through_n"] += 1; k = " + ".join(x["failed"]) or "none"; C["failed_together"][k] = C["failed_together"].get(k, 0) + 1
+                row = {k: v for k, v in x.items() if k not in ("trigger", "factor")}; old = next((y for y in C["through"] if y["t"] == C["best"]), None)
+                if old is None or len(x["failed"]) < len(old["failed"]):       # a better bar: it is kept, in the last place when the list is full
+                    C["best"] = x["t"]; C["through"] = C["through"][:2] + [row]
+                elif len(C["through"]) < 3: C["through"].append(row)
+                if not x["failed"]: C["confirmed"] = x["t"]
+            else:
+                C["close_failed"] += 1; short = round(sg * (m["trigger"] - x["close"]), 4)
+                if C["nearest"] is None or short < C["nearest"]["short_by"]: C["nearest"] = dict(t=x["t"], close=x["close"], short_by=short)
+        none = "not evaluated: no bar has confirmed yet"
+        C["now"] = dict(t=iso(now), result=code, still_through=none if hit is None else "failed" if sg * (rows[-1]["close"] - m["trigger"]) <= 0 else "passed",
+                        window="not evaluated: this rule set has no entry window" if R["window_atr"] is None else none if hit is None else "failed" if code == "PAST" else "passed")
+        return dict(C["now"], bar=None if hit is None else next((x for x in rows if x["t"] == bs[hit][0].isoformat(timespec="minutes")), None))
+    except Exception as ex: return dict(confirm_error=str(ex)[:80])
+
+
+def confirm_day(C):
+    """RECORDS ONLY. Which part kept a day from a confirmed entry, from the day's tally: -> (parts of the best bar, the parts that failed).
+    No bar closed through the trigger -> ["close"]. Else the bar that closed through with the fewest failed parts (the first such) says which
+    of volume, vwap, first_bar failed. A bar that did confirm while the engine was not looking, with the price back through the level at every
+    later look -> ["still_through"]."""
+    if not C: n = "not evaluated: the confirmation was never judged at a look"; return dict(close=n, vwap=n, volume=n, first_bar=n, still_through=n), []
+    if not C["best"]: n = "not evaluated: no 5-minute bar closed through the trigger"; return dict(close="failed", vwap=n, volume=n, first_bar=n, still_through=n), ["close"]
+    best = next(x for x in C["through"] if x["t"] == C["best"]); st = (C.get("now") or {}).get("still_through", "not evaluated: no look")
+    return dict(best["parts"], still_through=st, bar=best["t"]), (best["failed"] or (["still_through"] if st == "failed" else []))
+
+
 def contract_codes(o, earn, today, equity, R):
     """The hard contract rules that fail for one quoted contract o = dict(exp, k, bid, ask)."""
     codes = []; dte = (dt.date.fromisoformat(o["exp"]) - today).days
@@ -116,6 +240,7 @@ def preselect(m, chain, quote, earn, today, equity, R, spot):
         itm = ks[i - 1] if right == "C" and i > 0 else ks[i + 1] if right == "P" and i + 1 < len(ks) else None
         for k in [atm] + ([itm] if itm is not None else []):
             q = quote(e, k); o = dict(exp=e, k=k, right=right, bid=q[0] if q else None, ask=q[1] if q else None, t=q[2] if q else None)
+            o["quote_source"] = q[3] if q and len(q) > 3 else None; o["quote_label"] = price_kind(o["quote_source"]) if q and (q[0] or q[1]) else "missing"
             o["codes"] = contract_codes(o, earn, today, equity, R); seen.append(o)
             if not o["codes"]: return o, seen
             if set(o["codes"]) <= {"COST_FAIL", "RISK_FAIL"}: return None, seen       # too dear: the in-the-money strike and every later expiry cost more
@@ -130,7 +255,8 @@ def new_track(sym, plan, R, now):
     ok = bool(plan.get("complete") and plan.get("source"))
     tr = dict(sym=sym, rules=R["name"], state=WATCH if ok else REJECTED, plan=plan["m15"] if ok else None, source=(plan.get("source") or {}).get("type"),
               events=[], pos=None, contract=None, times={})
-    ev(tr, None, tr["state"], now, "plan ready" if ok else "no complete plan or no source")
+    ev(tr, None, tr["state"], now, "plan ready" if ok else "no complete plan or no source",
+       **({} if ok else blockers(([] if plan.get("complete") else [blk("PREP_MISSING", "the plan is not complete")]) + ([] if plan.get("source") else [blk("NO_SOURCE", "the plan has no source")]))))
     return tr
 
 
@@ -157,23 +283,25 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
         if c0 or quoted or (now.hour, now.minute) >= (R["first_check"][0], R["first_check"][1] + 10):
             T["open_check"] = "fits" if c0 else ",".join(sorted({x for o in seen0 for x in o["codes"]}) or ["NONE_LISTED"])
             tr["events"].append(dict(t=iso(now), frm=st, to=st, why="contract check at the open: " + ("a contract fits the limits" if c0 else "no contract fits now (" + T["open_check"] + "); it is checked again near the trigger"),
-                                     cost=min((round(o["ask"] * 100) for o in quoted), default=None)))
+                                     cost=min((round(o["ask"] * 100) for o in quoted), default=None), **dict(zip(("quote_label", "quote_source"), min(((o["ask"], o["quote_label"], o["quote_source"]) for o in quoted), default=(0, "missing", None))[1:]))))
     near = dist <= R["wait_atr"] or touched is not None
     if st == WATCH and near: ev(tr, WATCH, WAIT, now, f"price is {max(dist, 0):.1f} ATR from the trigger"); st = WAIT
     if st not in (WAIT, READY): return tr
     c, seen = preselect(m, chain, quote, earn, now.date(), equity, R, last); tr["contract"] = c; tr["candidates"] = seen
     cand = c or min((o for o in seen if o.get("ask")), key=lambda o: o["ask"], default=None)      # the contract it would take, or the cheapest one it looked at
     if touched is not None and "ask_first" not in T and cand and cand.get("ask"):   # the REAL ask when the level was first reached: no price history can give this later
-        T["ask_first"] = cand["ask"]; T["ask_first_t"] = iso(now)
+        T["ask_first"] = cand["ask"]; T["ask_first_t"] = iso(now); T["ask_first_label"] = cand.get("quote_label")
     gate = blocked(market, m["direction"]); hard = gate and R.get("market_gate") != "tag"          # "tag": the market read is recorded, never a reason to refuse
     why_not = ("market " + str(market)) if hard else ("no eligible contract: " + ",".join(sorted({x for o in seen for x in o["codes"]}) or ["NONE_LISTED"])) if not c else \
               "option quote is stale" if not fresh(c, now, R) else "price data is stale" if data_age > 600 else None
     ready = why_not is None and dist <= (R["wait_atr"] if st == READY else R["ready_atr"])       # once READY it stays READY until price leaves the WAIT zone
+    said_no = lambda first=(): safe_blockers(market, hard, c, seen, now, data_age, R, equity, first=first)   # records only: every rule that says no at this look
     if st == WAIT and ready:
-        ev(tr, WAIT, READY, now, "contract eligible, quote fresh, market " + ("against it (tagged, not refused)" if gate else "allows it"), occ=occ(tr["sym"], c), ask=c["ask"]); st = READY; T.setdefault("ready", iso(now))
-    elif st == READY and not ready: ev(tr, READY, WAIT, now, why_not or "price moved away from the trigger"); st = WAIT
+        ev(tr, WAIT, READY, now, "contract eligible, quote fresh, market " + ("against it (tagged, not refused)" if gate else "allows it"), occ=occ(tr["sym"], c), ask=c["ask"], quote_label=c["quote_label"], quote_source=c["quote_source"]); st = READY; T.setdefault("ready", iso(now))
+    elif st == READY and not ready: ev(tr, READY, WAIT, now, why_not or "price moved away from the trigger", **said_no()); st = WAIT
     if (now.hour, now.minute) < R["first_check"] or (now.hour, now.minute) >= R["last_entry"]: return tr
     code, i = confirm(agg(b1, R["bar"]), m, now, R)
+    cp = confirm_note(tr, agg(b1, R["bar"]), m, now, R, code, i)                 # records only: the parts of the confirmation at this look
     if code in ("INSIDE", "PAST") and "signal" not in T: T["signal"] = iso(now)
     if code == "INSIDE":
         if st == READY:
@@ -181,13 +309,16 @@ def step(tr, now, b1, market, chain, quote, earn, equity, R):
             tr["pos"] = dict(exp=c["exp"], k=c["k"], right=c["right"], fill=c["ask"], stop=m["stop"], opened=iso(now), take=round(c["ask"] * R["take"], 2), cut=round(c["ask"] * R["cut"], 2),
                              quote_age=round((now - c["t"]).total_seconds()), data_age=round(data_age), best=c["bid"], worst=c["bid"],
                              past_atr=past, band=band(past), stock_in=last, stock_for_take=round(last + sg * c["ask"], 2), market=market, market_against=gate,
-                             tags=entry_tags(m, sg, last, b1, c, T, now))
-            ev(tr, READY, NOW, now, "entry condition met", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, band=band(past), market=market, market_against=gate); ev(tr, NOW, ACTIVE, now, "paper position open")
+                             tags=entry_tags(m, sg, last, b1, c, T, now),
+                             entry_bid=c["bid"], entry_ask=c["ask"], entry_quote_t=iso(c["t"]), entry_quote_label=c["quote_label"], entry_quote_source=c["quote_source"])
+            ev(tr, READY, NOW, now, "entry condition met", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, band=band(past), market=market, market_against=gate, confirmation=cp); ev(tr, NOW, ACTIVE, now, "paper position open")
         elif "refused" not in T:                                              # the trigger came and something was not in place: logged once, with the reason
-            T["refused"] = why_not or "not ready"; tr["events"].append(dict(t=iso(now), frm=st, to=st, why="entry refused: " + T["refused"], tags=entry_tags(m, sg, last, b1, cand, T, now)))
+            T["refused"] = why_not or "not ready"; tr["refusal"] = said_no()
+            tr["events"].append(dict(t=iso(now), frm=st, to=st, why="entry refused: " + T["refused"], tags=entry_tags(m, sg, last, b1, cand, T, now), ask_label=cand.get("quote_label") if cand else "missing", confirmation=cp, **tr["refusal"]))
     elif code == "PAST" and R["missed_final"] and not hard:
         gap = sg * (b1[0][1] - m["trigger"]) > R["window_atr"] * m["atr"]
-        ev(tr, st, MISSED, now, "opened beyond the entry window (gap)" if gap else "ran past the entry window before a bar closed inside it", stock=last)
+        ev(tr, st, MISSED, now, "opened beyond the entry window (gap)" if gap else "ran past the entry window before a bar closed inside it", stock=last,
+           confirmation=cp, **said_no([blk("ENTRY_WINDOW", f"the last 5-minute close is more than {R['window_atr']} ATR past the trigger")]))
     return tr
 
 
@@ -211,25 +342,96 @@ def entry_tags(m, sg, last, b1, c, T, now):
                 ask_mult=round(c["ask"] / T["ask_first"], 3) if c and c.get("ask") and T.get("ask_first") else None)
 
 
+def quote_view(q, now, R):
+    """EXIT LOGGING. What one look saw of an option quote, q = (bid, ask, quote time[, source]) or None. Nothing is invented: what was not
+    there is None.
+    label = the KIND of price (price_kind): indicative · print · modelled · official · unnamed, or missing (no quote, no quote time, or
+    neither bid nor ask). state = fresh · stale (older than the engine's own freshness rule, R['quote_max_age']) · missing."""
+    t = q[2] if q and len(q) > 2 else None; src = q[3] if q and len(q) > 3 else None; age = None if t is None else round((now - t).total_seconds())
+    if not q or t is None or not (q[0] or q[1]): return dict(bid=None, ask=None, t=iso(t) if t else None, age=age, source=src, label="missing", state="missing")
+    return dict(bid=q[0], ask=q[1], t=iso(t), age=age, source=src, label=price_kind(src), state="stale" if age > R["quote_max_age"] else "fresh")
+
+
+def look_log(p, sg, now, b1, v):
+    """EXIT LOGGING ONLY (owner, 2026-12-05). Called at every look at an open position, with the bars and the quote view that look already
+    has: no data request, no decision. It writes into the position:
+      stop_touch_t, stop_touch_px   the FIRST bar that began at or after the entry look whose low (calls) or high (puts) is at or through the
+                                    stop: the crossing MINUTE (the bar's start) and that low/high. Not a tick: finer data is not read.
+      stop_touch_evidence           "1-minute bar" (the width of the bars read), or "last price at the look" when no bar shows the crossing
+                                    and the engine's last price is through the stop (then the time is the look itself)
+      stop_worst_px                 the worst low (calls) / high (puts) from that bar up to this look
+      stop_touch_bid (+ _t, _label) the option bid of a look whose quote is stamped inside the crossing minute; None + stop_touch_bid_why when
+                                    no fresh quote has such a stamp. The engine looks once a minute, so often there is none.
+      quote_seen                    this look's bid, its stamp and label, kept for the next look only"""
+    t0 = dt.datetime.fromisoformat(p["opened"]); since = [b for b in b1 if b[0] >= t0]; ext = lambda b: b[3] if sg > 0 else b[2]; last = round(b1[-1][4], 4)
+    if "stop_touch_t" not in p:
+        hit = next((b for b in since if sg * (ext(b) - p["stop"]) <= 0), None); seen = [x for x in (p.get("quote_seen"), v) if x and x["state"] == "fresh"]; near = None
+        if hit is not None:
+            gaps = [(b[0] - a[0]).total_seconds() / 60 for a, b in zip(b1, b1[1:])]; w = max(1, round(min(gaps))) if gaps else 1
+            p.update(stop_touch_t=hit[0].isoformat(timespec="minutes"), stop_touch_px=round(ext(hit), 4), stop_touch_evidence=f"{w}-minute bar")
+            near = [x for x in seen if 0 <= (dt.datetime.fromisoformat(x["t"]) - hit[0]).total_seconds() < 60 * w]
+        elif sg * (last - p["stop"]) <= 0:
+            p.update(stop_touch_t=iso(now), stop_touch_px=last, stop_touch_evidence="last price at the look"); near = [x for x in seen if x is v]
+        if near: c = min(near, key=lambda x: dt.datetime.fromisoformat(x["t"])); p.update(stop_touch_bid=c["bid"], stop_touch_bid_t=c["t"], stop_touch_bid_label=c["label"])
+        elif near is not None: p.update(stop_touch_bid=None, stop_touch_bid_why="no usable option quote is stamped inside the crossing minute")
+    if "stop_touch_t" in p:
+        T = dt.datetime.fromisoformat(p["stop_touch_t"]); vals = [ext(b) for b in since if b[0] >= T.replace(second=0)] + [last] + ([p["stop_worst_px"]] if "stop_worst_px" in p else [])
+        p["stop_worst_px"] = round(min(vals) if sg > 0 else max(vals), 4)
+    p["quote_seen"] = {k: v[k] for k in ("bid", "t", "label", "state")}
+
+
+def exit_log(p, now, b1, v, gone):
+    """EXIT LOGGING ONLY. The fields of the exit record (they sit in the position, which every record carries). Observed values only.
+      exit_bid, exit_ask, exit_quote_t, exit_quote_source, exit_quote_label (the kind of price), exit_quote_state (fresh / stale / missing)
+                                    the quote of the exact contract at the look that acted; exit_price_label = the kind of the closing
+                                    price itself ("modelled" when an expired option is valued from the stock price)
+                                    (exit_quote_age, its age at that look, was already there)
+      exit_data_age                 seconds since the start of the newest stock bar at that look (None for an expired option: its value
+                                    comes from the stock price of an earlier look)
+      acted_t, touch_to_act_s       the look that acted; seconds from the START of the crossing minute to it (None: the stop was never touched)
+      available_price_change        exit_bid minus stop_touch_bid: the change in the price that was on offer. None, with
+                                    available_price_change_why, when either quote is not there. This is NOT realized slippage: a paper
+                                    position has no fill price."""
+    for k in ("stop_touch_t", "stop_touch_px", "stop_touch_evidence", "stop_worst_px", "stop_touch_bid", "stop_seen_t", "stop_seen_stock"): p.setdefault(k, None)
+    T, tb = p["stop_touch_t"], p["stop_touch_bid"]; firm = not gone and v["state"] == "fresh" and v["bid"] is not None
+    chg = round(v["bid"] - tb, 2) if firm and tb is not None else None
+    why = None if chg is not None else "no option quote at the exit: the value comes from the stock price" if not firm else "the stop was never touched" if not T else p.get("stop_touch_bid_why")
+    p.update(exit_bid=v["bid"], exit_ask=v["ask"], exit_quote_t=v["t"], exit_quote_source=v["source"], exit_quote_label=v["label"], exit_quote_state=v["state"],
+             exit_price_label="modelled" if gone else v["label"],            # the price the position was closed at: the bid of that kind, or a value worked out from the stock price
+             exit_data_age=None if gone else round((now - b1[-1][0]).total_seconds()), acted_t=iso(now),
+             touch_to_act_s=round((now - dt.datetime.fromisoformat(T)).total_seconds()) if T else None, available_price_change=chg, available_price_change_why=why)
+    p.pop("quote_seen", None)
+
+
 def manage(tr, now, b1, quote, R):
     """An open paper position: out at the chart stop, the premium target, the premium stop, or 14:45 CT on expiry day (the control's exits).
     Data freshness is part of the rule here: a premium target or stop needs a FRESH quote (an old bid proves nothing); a chart stop or the
-    expiry-day exit with no fresh quote waits for one and says so; an option past its expiry is closed at what it is worth."""
+    expiry-day exit with no fresh quote waits for one and says so; an option past its expiry is closed at what it is worth.
+    Exit logging (quote_view, look_log, exit_log) only writes fields. It decides nothing, and a fault in it is noted (exit_log_error), never raised."""
     p = tr["pos"]; sg = 1 if p["right"] == "C" else -1; spot = round(b1[-1][4], 4); q = quote(p["exp"], p["k"])
     age = (now - q[2]).total_seconds() if q and q[2] else None; live = q is not None and q[0] and age is not None and age <= R["quote_max_age"]; bid = q[0] if live else None
     if bid: p["best"] = max(p["best"] or 0, bid); p["worst"] = min(p["worst"] or 9e9, bid)
     today = now.date().isoformat(); gone = today > p["exp"]
     if gone: spot = p.get("stock_seen", spot)                                # past its expiry: worth what the stock was at the last pass up to the expiry day, not today's price
     else: p["stock_seen"] = spot
+    v = None
+    try:
+        v = quote_view(q, now, R)
+        if not gone: look_log(p, sg, now, b1, v)
+    except Exception as ex: p["exit_log_error"] = str(ex)[:80]
     why = p.get("exit_pending") or ("chart stop" if sg * (spot - p["stop"]) <= 0 else "premium target" if bid and bid >= p["take"] else "premium stop" if bid and bid <= p["cut"] else
                                      "expiry day" if gone or (today == p["exp"] and (now.hour, now.minute) >= (14, 45)) else None)
     if not why: return tr
     if today > p["exp"]: px, why, age = round(max(0.0, sg * (spot - p["k"])), 2), "expired (valued at stock price minus strike)", None
     elif bid: px = bid
     else:
-        if "exit_pending" not in p: p["exit_pending"] = why; tr["events"].append(dict(t=iso(now), frm=ACTIVE, to=ACTIVE, why=f"{why}: waiting for a fresh option quote to close"))
+        if "exit_pending" not in p:
+            p["exit_pending"] = why; tr["events"].append(dict(t=iso(now), frm=ACTIVE, to=ACTIVE, why=f"{why}: waiting for a fresh option quote to close"))
+            if why == "chart stop": p.update(stop_seen_t=iso(now), stop_seen_stock=spot)       # exit logging: the stop was seen at this look and waits for a quote
         return tr
     p.update(exit=px, closed=iso(now), pl=round((px - p["fill"]) * 100 - 2 * FEE, 2), stock_out=spot, exit_quote_age=None if age is None else round(age)); p.pop("exit_pending", None)
+    try: exit_log(p, now, b1, v, gone)
+    except Exception as ex: p["exit_log_error"] = str(ex)[:80]
     ev(tr, ACTIVE, EXIT, now, why, exit=px, pl=p["pl"], stock=spot)
     return tr
 
@@ -238,10 +440,14 @@ def close_day(tr, now):
     """End of the session for a track with no position: EXPIRED (no trigger), REJECTED (a rule refused the entry) or MISSED (an execution failure)."""
     if tr["state"] in FINAL or tr["state"] == ACTIVE: return tr
     T = tr["times"]; r = T.get("refused")
-    if r and "stale" in r: ev(tr, tr["state"], MISSED, now, "the break came but the " + r + " (data)")
-    elif r: ev(tr, tr["state"], REJECTED, now, r)
+    if r and "stale" in r: ev(tr, tr["state"], MISSED, now, "the break came but the " + r + " (data)", **(tr.get("refusal") or {}))
+    elif r: ev(tr, tr["state"], REJECTED, now, r, **(tr.get("refusal") or {}))
     elif "signal" in T: ev(tr, tr["state"], MISSED, now, "the break came but no valid entry followed (back through the level before it could be taken)")
-    else: ev(tr, tr["state"], EXPIRED, now, "no trigger today" + ("" if "touch" not in T else " (price touched the level but the break was not confirmed)"))
+    elif "touch" not in T: ev(tr, tr["state"], EXPIRED, now, "no trigger today")
+    else:
+        try: parts, failed = confirm_day(tr.get("confirm")); b = dict(blk("CONFIRMATION", "price touched the level and no 5-minute bar confirmed the break; failed: " + (", ".join(failed) or "not known")), parts=parts, failed=failed); extra = dict(blockers([b]), confirmation=dict(tr.get("confirm") or {}, day_failed=failed))
+        except Exception as ex: extra = dict(confirm_error=str(ex)[:80])
+        ev(tr, tr["state"], EXPIRED, now, "no trigger today (price touched the level but the break was not confirmed)", **extra)
     return tr
 
 
@@ -265,7 +471,8 @@ def twin(parent, pid, now, io, equity, R):
         except Exception: continue
         tw = dict(sym=sym, rules=R["name"] + "-twin", state=ACTIVE, plan=tm, source="random control", events=[], contract=None, times={}, parent=pid, seed=seed,
                   pos=dict(exp=c["exp"], k=c["k"], right=right, fill=c["ask"], stop=tm["stop"], opened=iso(now), take=round(c["ask"] * R["take"], 2), cut=round(c["ask"] * R["cut"], 2),
-                           quote_age=round((now - c["t"]).total_seconds()), best=c["bid"], worst=c["bid"], stock_in=last, stop_atrs=round(k, 2)))
+                           quote_age=round((now - c["t"]).total_seconds()), best=c["bid"], worst=c["bid"], stock_in=last, stop_atrs=round(k, 2),
+                           entry_bid=c["bid"], entry_ask=c["ask"], entry_quote_t=iso(c["t"]), entry_quote_label=c["quote_label"], entry_quote_source=c["quote_source"]))
         ev(tw, None, ACTIVE, now, f"random control for {parent['sym']} (stock {n} of the shuffled list)", fill=c["ask"], cost=round(c["ask"] * 100), stock=last, seed=seed)
         return tw
     return None
@@ -557,6 +764,93 @@ def selftest():
     tws = [st["v1x"]["tracks"][R["name"]]["twins"]["2026-12-01:X"] for R in (X11, X11R, X11T)]; order = sorted(names); random.Random("2026-12-01:X:C").shuffle(order)
     assert {t["sym"] for t in tws} == {order[0]} and all(t["seed"] == "2026-12-01:X:C" == t["events"][0]["seed"] for t in tws), [(t["sym"], t["seed"]) for t in tws]
     assert sum(1 for r in rec if r["track"].endswith("-twin") and r["event"].get("seed") == "2026-12-01:X:C") == 3
+    # EXIT LOGGING (owner, 2026-12-05): fields only, the same exits as before. A chart stop that waits for a quote: the first bar through the stop, when it was
+    # seen, when the engine acted, the bid and ask of the exact contract with the quote's own time, and the change in the bid on offer since the crossing minute
+    tr = run(drop, quote=stale_then); p = tr["pos"]; hm_ = lambda s: s[11:16]
+    assert tr["state"] == EXIT and tr["events"][-1]["why"] == "chart stop" and p["exit"] == 1.5 and "exit_log_error" not in p and "quote_seen" not in p
+    assert hm_(p["stop_touch_t"]) == "08:51" and p["stop_touch_px"] == 98.5 and p["stop_touch_evidence"] == "1-minute bar" and p["stop_worst_px"] == 98.5, p
+    assert hm_(p["stop_seen_t"]) == "08:52" and p["stop_seen_stock"] == 98.6 and hm_(p["acted_t"]) == "08:54" == hm_(p["closed"]) and p["touch_to_act_s"] == 180 and p["exit_data_age"] == 60, p
+    assert (p["exit_bid"], p["exit_ask"], p["exit_quote_label"], p["exit_quote_state"], p["exit_price_label"], p["exit_quote_source"], hm_(p["exit_quote_t"]), p["exit_quote_age"]) == (1.5, 1.6, "unnamed", "fresh", "unnamed", None, "08:54", 0), p
+    assert (p["stop_touch_bid"], hm_(p["stop_touch_bid_t"]), p["available_price_change"], p["available_price_change_why"]) == (2.0, "08:51", -0.5, None), p   # the 08:51 look's quote is stamped in the crossing minute
+    assert not [k for k in list(p) + [k for e in tr["events"] for k in e] if "slip" in k.lower()]                    # nothing is named slippage: a paper position has no fill
+    # the label is the KIND of price (indicative, print, modelled, official, unnamed; missing when there is no quote); freshness is its own field; a missing value stays None
+    qn = t0 + M(30); qv = lambda q: quote_view(q, qn, X11)
+    assert qv(None) == dict(bid=None, ask=None, t=None, age=None, source=None, label="missing", state="missing") and qv((0.0, 0.0, None))["label"] == "missing" and qv((0.0, 0.0, qn))["bid"] is None
+    assert (qv((1.0, 1.1, qn - M(6)))["state"], qv((1.0, 1.1, qn - M(6)))["age"], qv((1.0, 1.1, qn - M(5)))["state"], qv((1.0, 1.1, qn))["label"]) == ("stale", 360, "fresh", "unnamed")
+    assert qv((1.0, 1.1, qn, "alpaca, indicative feed")) == dict(bid=1.0, ask=1.1, t=iso(qn), age=0, source="alpaca, indicative feed", label="indicative", state="fresh") and qv((1.0, 1.1, qn - M(9), "indicative"))["state"] == "stale"
+    assert [price_kind(x) for x in (None, "x", "Alpaca INDICATIVE", "trade print (replay)", "Black-Scholes model", "OPRA official exchange quote")] == ["unnamed", "unnamed", "indicative", "print", "modelled", "official"]
+    assert qv((0.0, 0.05, qn))["bid"] == 0.0 and qv((0.0, 0.05, qn))["state"] == "fresh"                              # a stamped zero bid is a value, not a gap
+    ind = lambda now: (lambda e, k: (2.0, 2.1, now, "alpaca indicative") if now <= t0 + M(21) else (1.5, 1.6, now, "alpaca indicative"))
+    p = run(drop, quote=ind)["pos"]; assert p["exit_quote_label"] == "indicative" and p["exit_quote_source"] == "alpaca indicative" and p["stop_touch_bid_label"] == "indicative" and p["exit"] == 1.5 and hm_(p["acted_t"]) == "08:52"
+    assert p["touch_to_act_s"] == 60 and p["stop_seen_t"] is None and p["available_price_change"] == -0.5                 # acted at the first look after the crossing minute: nothing waited
+    # an exit that is not a stop: the stop fields are None with the reason; an expired option: no quote, labelled missing, nothing invented
+    p = run(win, quote=lambda now: (lambda e, k: (3.3, 3.4, now) if now >= t0 + M(21) else (2.0, 2.1, now)))["pos"]
+    assert p["stop_touch_t"] is None and p["touch_to_act_s"] is None and p["available_price_change"] is None and p["available_price_change_why"] == "the stop was never touched" and p["exit_bid"] == 3.3 and p["exit_ask"] == 3.4
+    tr = run(fast, X11); manage(tr, e1, [(e1 - M(1), 99.5, 99.6, 99.4, 99.5, 100)], noq, X11); manage(tr, e2, mon, noq, X11); p = tr["pos"]
+    assert tr["state"] == EXIT and (p["exit_bid"], p["exit_ask"], p["exit_quote_t"], p["exit_quote_label"], p["exit_data_age"], p["available_price_change"]) == (None, None, None, "missing", None, None) and "no option quote at the exit" in p["available_price_change_why"], p
+    assert (p["exit_price_label"], p["exit_quote_state"], p["exit"]) == ("modelled", "missing", 0.0)                                      # the closing price of an expired option is worked out from the stock price: labelled so
+    # no bar shows the crossing (the only bar began before the entry look): the evidence is the last price at the look, and the time is the look
+    tr = run(fast, X11); lk = dt.datetime.fromisoformat(tr["pos"]["opened"]) + M(1); manage(tr, lk, [(lk - M(3), 99.2, 99.3, 98.8, 98.9, 100)], q(lk), X11); p = tr["pos"]
+    assert tr["state"] == EXIT and p["stop_touch_evidence"] == "last price at the look" and p["stop_touch_t"] == iso(lk) and p["stop_touch_px"] == 98.9 and p["touch_to_act_s"] == 0 and p["available_price_change"] == 0.0, p
+    # a fault in the logging is noted and never stops the exit
+    tr = run(fast, X11); tr["pos"]["opened"] = "not a time"; manage(tr, lk, [(lk - M(3), 99.2, 99.3, 98.8, 98.9, 100)], q(lk), X11); assert tr["state"] == EXIT and tr["pos"]["exit"] == 2.0 and "exit_log_error" in tr["pos"]
+    # RECORDS ONLY: every refusal lists ALL the rules that say no, each with its class from the Decision Standard; today's one reason text stays as it is.
+    # The market gate AND a contract over both dollar limits: one reason text ("market BEARISH"), three blockers, three classes
+    tr = close_day(run(fast, X11, market="BEARISH", quote=lambda now: q(now, 5.0, 5.2)), t0 + M(390)); rf = next(e for e in tr["events"] if e["why"].startswith("entry refused"))
+    assert rf["why"] == "entry refused: market BEARISH" and [b["rule"] for b in rf["blockers"]] == ["MARKET_GATE", "COST_FAIL", "RISK_FAIL"] and all(b["evaluated"] for b in rf["blockers"]), rf["blockers"]
+    assert rf["first_blocker"] == "MARKET_GATE" and rf["blocker_classes"] == ["configured capital limit", "hard portfolio risk", "strategy rule"] and "$520 over $400" in rf["blockers"][1]["detail"] and "planned loss $260 over $200" in rf["blockers"][2]["detail"]
+    assert tr["state"] == REJECTED and tr["events"][-1]["why"] == "market BEARISH" and tr["events"][-1]["blockers"] == rf["blockers"] and rf["ask_label"] == "unnamed"      # the day's final state carries the same list
+    tr = run(fast, X11T, market="BEARISH", quote=lambda now: q(now, 5.0, 5.2)); rf = next(e for e in tr["events"] if e["why"].startswith("entry refused"))
+    assert [b["rule"] for b in rf["blockers"]] == ["COST_FAIL", "RISK_FAIL"] and rf["first_blocker"] == "COST_FAIL"                              # on the gate-tag track the gate is a tag, not a blocker
+    # a wide spread on every contract looked at: one blocker, class execution parameter, each contract in the detail
+    tr = run(flat + near + brk, X11, quote=lambda now: q(now, 1.0, 1.4)); rf = next(e for e in tr["events"] if e["why"].startswith("entry refused"))
+    assert [b["rule"] for b in rf["blockers"]] == ["SPREAD_FAIL"] and rf["blocker_classes"] == ["execution parameter"] and rf["blockers"][0]["detail"].count("spread 33.3% over 10%") == 3, rf["blockers"]     # the three contracts it looked at
+    # no quote at all: the quote rule says no; the spread and the dollar limits could NOT be judged and are listed as not evaluated (never guessed)
+    tr = run(flat + near + brk, X11, quote=lambda now: (lambda e, k: None)); rf = next(e for e in tr["events"] if e["why"].startswith("entry refused"))
+    assert [(b["rule"], b["evaluated"]) for b in rf["blockers"]] == [("NO_QUOTE", True), ("QUOTE_STALE", False), ("SPREAD_FAIL", False), ("COST_FAIL", False), ("RISK_FAIL", False)] and rf["blocker_classes"] == ["hard operational"], rf["blockers"]
+    assert all(b["detail"].startswith("not evaluated: ") for b in rf["blockers"][1:]) and rf["ask_label"] == "missing"
+    # an old quote: hard operational; earnings before the expiry: strategy rule; no contract listed; an incomplete plan; the control's window; a touch with no confirmation
+    tr = run(flat + near + brk, quote=lambda now: (lambda e, k: (2.0, 2.1, now - M(30)))); rf = next(e for e in tr["events"] if e["why"].startswith("entry refused"))
+    assert [(b["rule"], b["class"]) for b in rf["blockers"]] == [("QUOTE_STALE", "hard operational")] and "1800 s old, limit 300 s" in rf["blockers"][0]["detail"], rf["blockers"]
+    B = block_list("MIXED", False, None, [dict(exp="2026-12-04", k=100.0, right="C", bid=2.0, ask=2.1, t=t0, codes=["EARNINGS_FAIL"])], t0, 0, X11, 15000)
+    assert [(b["rule"], b["class"]) for b in B] == [("EARNINGS_FAIL", "strategy rule")] and [b["rule"] for b in block_list("MIXED", False, None, [], t0, 700, X11, 15000) if b["evaluated"]] == ["NONE_LISTED", "DATA_STALE"]
+    e0 = new_track("X", dict(complete=False), CONTROL, t0)["events"][0]; assert [b["rule"] for b in e0["blockers"]] == ["PREP_MISSING", "NO_SOURCE"] and e0["blocker_classes"] == ["hard operational"]
+    tr = run(fast); assert tr["state"] == MISSED and tr["events"][-1]["first_blocker"] == "ENTRY_WINDOW" and tr["events"][-1]["blocker_classes"] == ["execution parameter"], tr["events"][-1]
+    tr = close_day(run(flat + near + [(t0 + M(15 + i), 99.9, 100.2, 99.9, 99.95, 100) for i in range(5)], X11), t0 + M(390))
+    assert tr["state"] == EXPIRED and tr["events"][-1]["first_blocker"] == "CONFIRMATION" and "blockers" not in close_day(run(flat, X11), t0 + M(390))["events"][-1]             # no trigger at all: nothing said no
+    assert set(b[0] for b in RULES.values()) == {"hard operational", "hard portfolio risk", "configured capital limit", "strategy rule", "execution parameter"}
+    assert safe_blockers("MIXED", False, None, [dict(codes=["SPREAD_FAIL"])], t0, 0, X11, 15000).keys() == {"blockers_error"}                    # a fault in the recording is written down, never raised
+    # every option price carries the kind of its source: at the contract check, at READY, at the entry (bid, ask and quote time at the fill), on the twin
+    src = lambda now: (lambda e, k: (2.0, 2.1, now, "alpaca indicative")); tr = run(fast, X11, quote=src); p = tr["pos"]
+    assert (p["entry_bid"], p["entry_ask"], p["entry_quote_label"], p["entry_quote_source"], p["entry_quote_t"]) == (2.0, 2.1, "indicative", "alpaca indicative", p["opened"]) and tr["times"]["ask_first_label"] == "indicative", p
+    assert [(e.get("quote_label"), e.get("quote_source")) for e in tr["events"] if e["to"] == READY or "contract check" in e["why"]] == [("indicative", "alpaca indicative")] * 2
+    assert run(fast, X11)["pos"]["entry_quote_label"] == "unnamed" and run(fast, X11, quote=lambda now: (lambda e, k: (2.0, 2.1, now, "trade print (replay)")))["pos"]["entry_quote_label"] == "print"
+    # RECORDS ONLY: the parts of the confirmation, each on its own (close, VWAP side, volume, first bar), with the values. confirm() still decides:
+    # a bar confirms there exactly when no part has failed here
+    lowv = flat + near + [(t0 + M(15 + i), 99.9, 100.2, 99.9, 100.1, 100) for i in range(5)]                  # closes through the trigger, on ordinary volume
+    high = [(t0 + M(i), 103.0, 103.1, 102.9, 103.0, 100) for i in range(10)] + [(t0 + M(10 + i), 100.5, 100.6, 100.1, 100.2, 900) for i in range(5)]   # falls to just over the trigger: under the day's VWAP
+    for bars_, R_ in ((win, CONTROL), (win, X11), (fast, X11), (gapd, X11), (gapd, CONTROL), (lowv, X11), (high, X11), (late, X11), (wob, CONTROL)):
+        for n in range(5, len(bars_) + 1):
+            now_ = bars_[n - 1][0] + M(1); b5 = agg(bars_[:n], 5); rows = confirm_parts(b5, m, now_, R_); hit_ = confirm(b5, m, now_, R_)[1]
+            mine = next((x["t"] for x in rows if not x["failed"]), None); assert mine == (None if hit_ is None else b5[hit_][0].isoformat(timespec="minutes")), (n, mine, hit_)
+    x = confirm_parts(agg(lowv, 5), m, t0 + M(20), X11)[-1]
+    assert x["failed"] == ["volume"] and x["parts"] == dict(close="passed", vwap="passed", volume="failed", first_bar="passed") and (x["close"], x["trigger"], x["volume"], x["reference"], x["factor"]) == (100.1, 100.0, 500, 500.0, 1.2), x
+    x = confirm_parts(agg(high, 5), m, t0 + M(15), X11); assert [r["failed"] for r in x] == [["vwap", "first_bar"], ["vwap", "volume"], ["vwap"]] and x[2]["vwap"] > x[2]["close"] > 100 and x[0]["parts"]["volume"].startswith("not evaluated: no earlier bar"), x
+    assert confirm_parts(agg(gapd, 5), m, t0 + M(5), CONTROL)[0]["parts"]["first_bar"] == "not evaluated: this rule set has no first-bar restriction"
+    # a day that ends with a touch and no confirmation says which part failed: the close · the volume · the VWAP side · the first bar; the day's tally is on the record
+    def day_end(bars_, R_=X11): e = close_day(run(bars_, R_), t0 + M(390))["events"][-1]; return e["blockers"][0]["failed"], e["blockers"][0]["parts"], e["confirmation"]
+    f, P_, C_ = day_end(flat + near + [(t0 + M(15 + i), 99.9, 100.2, 99.9, 99.95, 100) for i in range(5)])
+    assert f == ["close"] and P_["close"] == "failed" and P_["volume"].startswith("not evaluated: no 5-minute bar closed") and C_["through"] == [] and C_["through_n"] == 0 and C_["nearest"] == dict(t=iso(t0 + M(15))[:16] + "-06:00", close=99.95, short_by=0.05) and (C_["trigger"], C_["factor"]) == (100.0, 1.2) and C_["day_failed"] == ["close"], (f, P_, C_)
+    f, P_, C_ = day_end(lowv); assert f == ["volume"] and P_["close"] == "passed" and P_["vwap"] == "passed" and len(C_["through"]) == 1 and C_["bars"] == 4 and C_["close_failed"] == 3 and C_["failed_together"] == {"volume": 1} and C_["best"][11:16] == "08:45" and C_["confirmed"] is None, (f, C_)
+    f, P_, C_ = day_end(high); assert f == ["vwap"] and P_["volume"] == "passed" and [len(r["failed"]) for r in C_["through"]] == [2, 2, 1] and C_["failed_together"] == {"vwap + first_bar": 1, "vwap + volume": 1, "vwap": 1} and C_["best"][11:16] == "08:40", (f, C_)       # three bars closed through the trigger; the best one (one failed part) says why the day did not confirm
+    f, P_, C_ = day_end(gapd); assert f == ["first_bar"] and P_["first_bar"] == "failed" and P_["close"] == "passed", (f, P_)
+    # the entry, a refusal and the control's MISSED carry the parts of the confirming bar and what the look saw; the tally is JSON
+    tr = run(fast, X11); cf = next(e for e in tr["events"] if e["to"] == NOW)["confirmation"]
+    assert cf["result"] == "INSIDE" and cf["bar"]["failed"] == [] and cf["bar"]["parts"]["volume"] == "passed" and cf["still_through"] == "passed" and cf["window"].startswith("not evaluated: this rule set has no entry window") and json.dumps(tr["confirm"]), cf
+    assert tr["confirm"]["confirmed"] == cf["bar"]["t"] and tr["confirm"]["through_n"] == 1 and len(json.dumps(run(win + [(t0 + M(21 + i), 100.4, 100.5, 100.3, 100.4, 100) for i in range(60)], X11T, market="BEARISH", quote=lambda now: q(now, 5.0, 5.2))["confirm"])) < 1500   # after a bar confirmed the tally stops growing
+    tr = run(fast); assert tr["events"][-1]["confirmation"]["window"] == "failed" and tr["events"][-1]["confirmation"]["result"] == "PAST"
+    rf = next(e for e in run(fast, X11, market="BEARISH")["events"] if e["why"].startswith("entry refused")); assert rf["confirmation"]["bar"]["failed"] == [] and rf["first_blocker"] == "MARKET_GATE"
+    assert confirm_day(None)[1] == [] and confirm_day(None)[0]["close"].startswith("not evaluated: the confirmation was never judged") and "confirm_error" in confirm_note({}, [], m, t0, X11, "WAITING", 0)
     print("v1x ok")
 
 
