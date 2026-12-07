@@ -33,27 +33,37 @@
  ],
  "runs": {
   "66": {
-   "bar": "2026-12-04",
+   "bar": "2026-12-07",
    "syms": {
     "BE": {
-     "start": null,
-     "kind": "CARRIED",
-     "card": "none"
+     "end": "2026-12-07"
     }
    }
   },
   "sp500": {
-   "bar": "2026-12-04",
+   "bar": "2026-12-07",
    "syms": {
     "BE": {
-     "start": null,
-     "kind": "CARRIED",
-     "card": "none"
+     "end": "2026-12-07"
     },
     "MPWR": {
      "start": null,
      "kind": "CARRIED",
      "card": "none"
+    },
+    "CVNA": {
+     "start": "2026-12-07",
+     "kind": "NEW",
+     "card": "none",
+     "id": "2026-12-07-sp500-CVNA",
+     "ended": null
+    },
+    "PWR": {
+     "start": "2026-12-07",
+     "kind": "NEW",
+     "card": "none",
+     "id": "2026-12-07-sp500-PWR",
+     "ended": null
     }
    }
   }
