@@ -2071,21 +2071,22 @@
  },
  {
   "date": "2026-12-07",
-  "vix": 22.690000534057617,
+  "vix": 22.649999618530273,
   "regime": "ELEVATED",
   "vix_fires": false,
   "F": [
    "BE"
   ],
   "D": [
-   "TSLA",
    "HPQ",
    "MRNA",
    "OKTA",
-   "BMY",
    "DOCU"
   ],
-  "C": [],
+  "C": [
+   "BMY",
+   "PANW"
+  ],
   "S": [
    "ORCL",
    "COIN"
