@@ -2071,7 +2071,7 @@
  },
  {
   "date": "2026-12-07",
-  "vix": 23.0,
+  "vix": 23.34000015258789,
   "regime": "ELEVATED",
   "vix_fires": false,
   "F": [
@@ -2079,14 +2079,13 @@
   ],
   "D": [
    "META",
-   "SHOP",
    "HPQ",
    "ZS",
    "MRNA",
    "SG",
-   "PANW",
    "BIIB",
-   "BMY"
+   "BMY",
+   "PANW"
   ],
   "C": [],
   "S": [
