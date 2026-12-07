@@ -2046,5 +2046,27 @@
    "ORCL",
    "COIN"
   ]
+ },
+ {
+  "date": "2026-12-06",
+  "vix": 21.670000076293945,
+  "regime": "ELEVATED",
+  "vix_fires": false,
+  "F": [
+   "BE"
+  ],
+  "D": [
+   "TSLA",
+   "HPQ",
+   "MRNA",
+   "OKTA",
+   "BMY",
+   "DOCU"
+  ],
+  "C": [],
+  "S": [
+   "ORCL",
+   "COIN"
+  ]
  }
 ]
