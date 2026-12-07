@@ -2690,3 +2690,5 @@
 {"at": "2026-12-07T10:04:29-06:00", "scan": "2026-12-07 16:00 UTC", "commit": "c77efde9a3db43769f979615e05a863b4a516d89", "kind": "S", "sym": "COIN", "event": "off", "data": {}}
 {"at": "2026-12-07T10:04:29-06:00", "scan": "2026-12-07 16:00 UTC", "commit": "c77efde9a3db43769f979615e05a863b4a516d89", "kind": "S", "sym": "NOW", "event": "on", "data": {"px": 83.26000213623047}}
 {"at": "2026-12-07T10:04:29-06:00", "scan": "2026-12-07 16:00 UTC", "event": "scan", "commit": "c77efde9a3db43769f979615e05a863b4a516d89"}
+{"at": "2026-12-07T11:34:32-06:00", "scan": "2026-12-07 17:30 UTC", "commit": "37c76faa9c0edfa7783df8e52486a43dadb981a1", "kind": "D", "sym": "SHOP", "event": "off", "data": {}}
+{"at": "2026-12-07T11:34:32-06:00", "scan": "2026-12-07 17:30 UTC", "event": "scan", "commit": "37c76faa9c0edfa7783df8e52486a43dadb981a1"}
