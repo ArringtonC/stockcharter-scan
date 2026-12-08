@@ -2728,3 +2728,6 @@
 {"at": "2026-12-08T13:03:13-06:00", "scan": "2026-12-08 19:00 UTC", "commit": "b58c93eb92516f1c2386bbca639fa82d4014262b", "kind": "C", "sym": "PANW", "event": "off", "data": {}}
 {"at": "2026-12-08T13:03:13-06:00", "scan": "2026-12-08 19:00 UTC", "commit": "b58c93eb92516f1c2386bbca639fa82d4014262b", "kind": "D", "sym": "U", "event": "off", "data": {}}
 {"at": "2026-12-08T13:03:13-06:00", "scan": "2026-12-08 19:00 UTC", "event": "scan", "commit": "b58c93eb92516f1c2386bbca639fa82d4014262b"}
+{"at": "2026-12-08T14:33:14-06:00", "scan": "2026-12-08 20:30 UTC", "commit": "e482f3d669efcca9acf18deca933e1efc3a17dc0", "kind": "D", "sym": "BMY", "event": "off", "data": {}}
+{"at": "2026-12-08T14:33:14-06:00", "scan": "2026-12-08 20:30 UTC", "commit": "e482f3d669efcca9acf18deca933e1efc3a17dc0", "kind": "D", "sym": "SHOP", "event": "on", "data": {"px": 150.49000549316406, "dd": 16.801193370896538, "up": 20.194031683405633, "rsi": 55.30198186051311}}
+{"at": "2026-12-08T14:33:14-06:00", "scan": "2026-12-08 20:30 UTC", "event": "scan", "commit": "e482f3d669efcca9acf18deca933e1efc3a17dc0"}
