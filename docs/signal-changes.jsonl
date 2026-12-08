@@ -2708,3 +2708,4 @@
 {"at": "2026-12-07T16:33:11-06:00", "scan": "2026-12-07 22:30 UTC", "commit": "c1dd49d17bf4c33bb02370545747dbe66d1f721b", "kind": "blocked", "sym": "TSLA", "event": "on", "data": {"px": 368.1199951171875, "dd": 26.20331475123582, "up": 35.507441374779944, "why": "revenue +8%"}}
 {"at": "2026-12-07T16:33:11-06:00", "scan": "2026-12-07 22:30 UTC", "commit": "c1dd49d17bf4c33bb02370545747dbe66d1f721b", "kind": "direction", "sym": "AMZN", "event": "change", "data": {"down": true}}
 {"at": "2026-12-07T16:33:11-06:00", "scan": "2026-12-07 22:30 UTC", "event": "scan", "commit": "c1dd49d17bf4c33bb02370545747dbe66d1f721b"}
+{"at": "2026-12-08T07:03:45-06:00", "scan": "2026-12-08 13:00 UTC", "event": "scan", "commit": "e973f0d9038e557b9d759d0ba14e207a82379972"}

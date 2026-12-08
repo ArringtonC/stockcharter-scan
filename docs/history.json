@@ -2094,25 +2094,22 @@
  },
  {
   "date": "2026-12-08",
-  "vix": 22.209999084472656,
+  "vix": 22.559999465942383,
   "regime": "ELEVATED",
   "vix_fires": false,
   "F": [],
   "D": [
    "META",
+   "PLTR",
    "HPQ",
    "ZS",
    "MRNA",
    "SG",
-   "U",
    "DOCU",
    "BMY",
    "BIIB"
   ],
   "C": [],
-  "S": [
-   "ORCL",
-   "NOW"
-  ]
+  "S": []
  }
 ]
