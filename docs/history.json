@@ -2091,5 +2091,28 @@
    "ORCL",
    "NOW"
   ]
+ },
+ {
+  "date": "2026-12-08",
+  "vix": 22.209999084472656,
+  "regime": "ELEVATED",
+  "vix_fires": false,
+  "F": [],
+  "D": [
+   "META",
+   "HPQ",
+   "ZS",
+   "MRNA",
+   "SG",
+   "U",
+   "DOCU",
+   "BMY",
+   "BIIB"
+  ],
+  "C": [],
+  "S": [
+   "ORCL",
+   "NOW"
+  ]
  }
 ]

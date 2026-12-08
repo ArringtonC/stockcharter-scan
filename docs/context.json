@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T17:32-05:00",
+ "generated": "2026-12-08T08:03-05:00",
  "last_session": "2026-12-07",
  "items": [
   {
@@ -80,7 +80,7 @@
    "rs": {
     "pct": null,
     "ret6m": 0.7829560585885487,
-    "universe": 498,
+    "universe": 500,
     "member": false
    }
   },
@@ -162,7 +162,7 @@
    "rs": {
     "pct": null,
     "ret6m": -0.05840707964601766,
-    "universe": 498,
+    "universe": 500,
     "member": false
    }
   },
@@ -244,7 +244,7 @@
    "rs": {
     "pct": 8,
     "ret6m": -0.28630203291384326,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -326,7 +326,7 @@
    "rs": {
     "pct": 72,
     "ret6m": 0.1589175565430787,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -415,7 +415,7 @@
    "rs": {
     "pct": 50,
     "ret6m": 0.04094282684935968,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -504,7 +504,7 @@
    "rs": {
     "pct": 11,
     "ret6m": -0.22991678826359574,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -586,7 +586,7 @@
    "rs": {
     "pct": 9,
     "ret6m": -0.268850162010684,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -668,7 +668,7 @@
    "rs": {
     "pct": 5,
     "ret6m": -0.37274731595092014,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -757,7 +757,7 @@
    "rs": {
     "pct": 87,
     "ret6m": 0.30109181505092697,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -839,7 +839,7 @@
    "rs": {
     "pct": 62,
     "ret6m": 0.11139582158902628,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -928,7 +928,7 @@
    "rs": {
     "pct": 12,
     "ret6m": -0.2137220699393637,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -978,7 +978,7 @@
    "rs": {
     "pct": null,
     "ret6m": null,
-    "universe": 498,
+    "universe": 500,
     "member": false
    }
   },
@@ -1053,7 +1053,7 @@
    "rs": {
     "pct": 76,
     "ret6m": 0.18427437864778007,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -1128,7 +1128,7 @@
    "rs": {
     "pct": 9,
     "ret6m": -0.2839693254350921,
-    "universe": 498,
+    "universe": 500,
     "member": true
    }
   },
@@ -1210,7 +1210,7 @@
    "rs": {
     "pct": null,
     "ret6m": -0.02445821271069515,
-    "universe": 498,
+    "universe": 500,
     "member": false
    }
   },
@@ -1299,7 +1299,7 @@
    "rs": {
     "pct": null,
     "ret6m": -0.10042314298881405,
-    "universe": 498,
+    "universe": 500,
     "member": false
    }
   }
