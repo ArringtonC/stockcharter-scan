@@ -2094,20 +2094,20 @@
  },
  {
   "date": "2026-12-08",
-  "vix": 21.790000915527344,
+  "vix": 21.459999084472656,
   "regime": "ELEVATED",
   "vix_fires": false,
   "F": [],
   "D": [
-   "IBM",
+   "SHOP",
    "META",
-   "PLTR",
+   "IBM",
    "HPQ",
+   "PLTR",
    "MRNA",
    "OKTA",
    "ZS",
-   "SG",
-   "BMY"
+   "SG"
   ],
   "C": [
    "CSCO"
