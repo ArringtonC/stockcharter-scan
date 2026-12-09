@@ -2115,9 +2115,9 @@
  },
  {
   "date": "2026-12-09",
-  "vix": 22.219999313354492,
+  "vix": 21.809999465942383,
   "regime": "ELEVATED",
-  "vix_fires": false,
+  "vix_fires": true,
   "F": [],
   "D": [
    "SHOP",
