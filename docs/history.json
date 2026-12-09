@@ -2115,23 +2115,21 @@
  },
  {
   "date": "2026-12-09",
-  "vix": 21.489999771118164,
+  "vix": 21.799999237060547,
   "regime": "ELEVATED",
   "vix_fires": true,
   "F": [],
   "D": [
-   "IBM",
    "SHOP",
+   "IBM",
    "PLTR",
    "ZS",
    "MRNA",
-   "SG",
    "DOCU",
-   "CSCO"
+   "SG",
+   "PANW"
   ],
-  "C": [
-   "CSCO"
-  ],
+  "C": [],
   "S": [
    "ADBE"
   ]
