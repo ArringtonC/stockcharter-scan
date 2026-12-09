@@ -2731,3 +2731,8 @@
 {"at": "2026-12-08T14:33:14-06:00", "scan": "2026-12-08 20:30 UTC", "commit": "e482f3d669efcca9acf18deca933e1efc3a17dc0", "kind": "D", "sym": "BMY", "event": "off", "data": {}}
 {"at": "2026-12-08T14:33:14-06:00", "scan": "2026-12-08 20:30 UTC", "commit": "e482f3d669efcca9acf18deca933e1efc3a17dc0", "kind": "D", "sym": "SHOP", "event": "on", "data": {"px": 150.49000549316406, "dd": 16.801193370896538, "up": 20.194031683405633, "rsi": 55.30198186051311}}
 {"at": "2026-12-08T14:33:14-06:00", "scan": "2026-12-08 20:30 UTC", "event": "scan", "commit": "e482f3d669efcca9acf18deca933e1efc3a17dc0"}
+{"at": "2026-12-08T16:33:19-06:00", "scan": "2026-12-08 22:30 UTC", "commit": "b216c7596f17d00c5af3746467bc41d28ca0b19c", "kind": "D", "sym": "HPQ", "event": "off", "data": {}}
+{"at": "2026-12-08T16:33:19-06:00", "scan": "2026-12-08 22:30 UTC", "commit": "b216c7596f17d00c5af3746467bc41d28ca0b19c", "kind": "blocked", "sym": "BE", "event": "off", "data": {}}
+{"at": "2026-12-08T16:33:19-06:00", "scan": "2026-12-08 22:30 UTC", "commit": "b216c7596f17d00c5af3746467bc41d28ca0b19c", "kind": "direction", "sym": "AMZN", "event": "change", "data": {"down": false}}
+{"at": "2026-12-08T16:33:19-06:00", "scan": "2026-12-08 22:30 UTC", "commit": "b216c7596f17d00c5af3746467bc41d28ca0b19c", "kind": "direction", "sym": "META", "event": "change", "data": {"down": false}}
+{"at": "2026-12-08T16:33:19-06:00", "scan": "2026-12-08 22:30 UTC", "event": "scan", "commit": "b216c7596f17d00c5af3746467bc41d28ca0b19c"}

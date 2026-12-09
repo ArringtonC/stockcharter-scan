@@ -2112,5 +2112,26 @@
    "CSCO"
   ],
   "S": []
+ },
+ {
+  "date": "2026-12-09",
+  "vix": 22.219999313354492,
+  "regime": "ELEVATED",
+  "vix_fires": false,
+  "F": [],
+  "D": [
+   "SHOP",
+   "META",
+   "IBM",
+   "PLTR",
+   "OKTA",
+   "MRNA",
+   "ZS",
+   "SG"
+  ],
+  "C": [
+   "CSCO"
+  ],
+  "S": []
  }
 ]

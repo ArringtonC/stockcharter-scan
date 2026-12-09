@@ -1017,3 +1017,17 @@
 {"date": "2026-12-08", "sym": "TSLA", "px": 368.12, "dd": 26.2, "trend": true, "rev": 8.3, "verdict": "fail", "forming": false, "held": false, "rule": "setup-f v1"}
 {"date": "2026-12-08", "sym": "WDAY", "px": 171.19, "dd": 24.7, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
 {"date": "2026-12-08", "sym": "SLB", "px": 47.35, "dd": 21.7, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "DELL", "px": 341.99, "dd": 42.6, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": true, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "QCOM", "px": 156.7, "dd": 39.7, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "ADBE", "px": 220.58, "dd": 39.2, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "CAVA", "px": 61.37, "dd": 37.9, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "AVGO", "px": 312.04, "dd": 37.0, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": true, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "AMD", "px": 418.96, "dd": 36.4, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "F", "px": 11.79, "dd": 33.7, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "CRM", "px": 183.38, "dd": 31.9, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "GOOGL", "px": 284.55, "dd": 30.4, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "HAL", "px": 31.54, "dd": 27.6, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "TSLA", "px": 364.7, "dd": 26.9, "trend": true, "rev": 8.3, "verdict": "fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "WDAY", "px": 176.4, "dd": 22.5, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "SNOW", "px": 298.28, "dd": 22.4, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
+{"date": "2026-12-09", "sym": "SLB", "px": 48.12, "dd": 20.4, "trend": false, "rev": null, "verdict": "trend-fail", "forming": false, "held": false, "rule": "setup-f v1"}
