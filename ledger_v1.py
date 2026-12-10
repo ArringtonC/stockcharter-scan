@@ -372,6 +372,7 @@ def card(state, sym, p, mk, codes, risk=None, opt=None, label="PAPER", pos=None)
 
 # ---------- the experimental paper tracks' own messages (owner, 2026-12-04: "its own clearly labeled notifications") ----------
 V1X_CFG = os.path.join(H, "v1x_config.json"); V1X_LABEL = "🧪 1.1x PAPER TEST"
+V1X_STOCK_SOURCE = "yahoo chart, range 1d, interval 1m, regular-session rows: the close of the newest row"   # goes into the tracks' look rows (v1x_looks.jsonl): where the stock price of a position check comes from
 V1X_QUOTE_SOURCE = "alpaca options/quotes/latest, feed not named in the request = the account's default (indicative on the free plan)"   # goes into the tracks' exit records
 V1X_ST = os.path.join(STORE, "v1x_state.json"); V1X_DB = os.path.join(STORE, "v1x_decisions.jsonl")     # the tracks' OWN state and records: they never write Version 1's two files
 V1X_NOTE = {"1.1x": "", "1.1x-research": " (no dollar limit, research only)", "1.1x-gate-tag": " (market gate as a tag)"}
@@ -560,6 +561,10 @@ def v1x_pass(say, now=None, budget=25.0, max_requests=60):
             os.makedirs(os.path.dirname(V1X_DB), exist_ok=True)
             with open(V1X_DB, "a") as f: f.write(lines)
         save()
+        try:                                                                  # LOOK LOGGING (owner, 2026-12-09), records only: what every look at an open position saw (ledger_v1x.look_rec), in its OWN file beside the records. After the records and the state; a fault is printed, never raised
+            if X.LOOKS:
+                with open(os.path.join(os.path.dirname(V1X_DB), "v1x_looks.jsonl"), "a") as f: f.write("".join(json.dumps(dict(l, stock_source=V1X_STOCK_SOURCE, logged=logged), default=str) + "\n" for l in X.LOOKS))
+        except Exception as ex: print("v1x look log failed", ex)
         if not v1x_notify(): return
         try:
             import phone
@@ -1123,6 +1128,9 @@ if __name__ == "__main__":
         assert open(V1X_ST).read() == before and own() and len(own_recs()) > n_rec and said == [] and txt == [] and sums() == h0
         v1x_pass(said.append, b0 + mm(21))
         assert txt == [("exit", "LEDGER 1.1x PAPER TEST: sold X 12/11 $100 call at $3.30 (premium target). Result +$119. No order placed.")] and len(said) == 1 and "X CALLS · OUT" in said[0], (txt, said)
+        lk = [json.loads(l) for l in open(os.path.join(STORE, "v1x_looks.jsonl"))]                             # look logging: one row for each look at an open position, in its own file; the records file holds none
+        assert lk and all(r["decision"] == "exit" and r["reason"] == "premium target" and r["stock_source"] == V1X_STOCK_SOURCE and r["logged"] and r["quote"]["bid"] == 3.3 and r["stop"] == 99.0 for r in lk) and {r["track"] for r in lk} == {"1.1x", "1.1x-research", "1.1x-gate-tag"}, lk
+        assert all(r["kind"] != "v1x_look" and "decision" not in r for r in own_recs()) and sums() == h0
         assert v1x_texts([dict(kind="v1x", track="1.1x", sym="X", event=dict(frm="WAIT", to="WAIT", why="entry refused: market BEARISH"), pos=None)]) == []      # a refusal never texts
         # the closing recap: once, and only after Version 1's own recap mark; the pass never raises (a data layer that fails, a card that fails, Version 1's state half-written);
         # with no saved market read it makes one read of its own and saves it nowhere; with the switch off it still runs and sends nothing
