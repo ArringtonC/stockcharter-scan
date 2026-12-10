@@ -403,6 +403,38 @@ def exit_log(p, now, b1, v, gone):
     p.pop("quote_seen", None)
 
 
+LOOKS = []    # LOOK LOGGING: what each look at an open position saw, in the pass that is running. live_tick empties it at its start; the live pass (ledger_v1.v1x_pass) writes it to its own file. Nothing reads it to decide
+
+
+def look_rec(tr, sg, now, b1, v, spot, bid, why, gone):
+    """LOOK LOGGING ONLY (owner, 2026-12-09: "Record the exact price, source, timestamp, trade size, quote age, bid, ask, stop, target,
+    decision and reason at every relevant position check, where those fields are available"). Called once at every look at an open
+    position, AFTER the decision is made, with what that look already has: no data request, no decision. It writes nothing into the
+    position or the track: one row goes into LOOKS. It never raises. Observed values only: what was not there is None.
+      t                 the look · sym, track, twin_of, right, exp, k, opened: which position
+      stock             the ONE stock price the decision used (the close of the newest row, 4 decimals; the last seen price when expired)
+      bar, bar_age      the newest row [start, open, high, low, close, volume] and the seconds from its start to the look
+      prev_bar          the row before it (the last finished one)
+      size              None: the rows the engine reads hold no size of the last trade (the row's volume is bar[5])
+      quote             this look's option quote: bid, ask, t, age, source, label, state (quote_view) · bid_used: the bid the engine
+                        accepted as fresh, else None
+      stop, take, cut   the stock stop, the premium target, the premium stop · targets: the plan's stock targets
+      stop_margin       sign x (stock - stop): at or under 0 the chart stop is through
+      pending           an exit that an earlier look decided and that waits for a quote
+      decision, reason  hold · exit · wait (an exit is decided, no fresh option quote to close at); the engine's own reason, None on hold"""
+    try:
+        if len(LOOKS) >= 2000: return                                        # shortcut: a caller that never empties the list (a replay that calls step directly) stops at 2,000 rows; the live pass empties it every minute
+        p = tr["pos"]; row = lambda b: [b[0].isoformat(timespec="seconds")] + [x for x in b[1:6]]
+        LOOKS.append(dict(t=iso(now), sym=tr.get("sym"), track=tr.get("rules"), twin_of=tr.get("parent"), right=p["right"], exp=p["exp"], k=p["k"], opened=p.get("opened"),
+                          stock=spot, bar=row(b1[-1]), bar_age=round((now - b1[-1][0]).total_seconds()), prev_bar=row(b1[-2]) if len(b1) > 1 else None, size=None,
+                          quote=v, bid_used=bid, stop=p["stop"], take=p.get("take"), cut=p.get("cut"), targets=(tr.get("plan") or {}).get("targets"),
+                          stop_margin=round(sg * (spot - p["stop"]), 4), pending=p.get("exit_pending"), expired=gone,
+                          decision="hold" if not why else "exit" if gone or bid else "wait", reason=why))
+    except Exception as ex:
+        try: LOOKS.append(dict(t=str(now), sym=tr.get("sym"), track=tr.get("rules"), error=str(ex)[:80]))
+        except Exception: pass
+
+
 def manage(tr, now, b1, quote, R):
     """An open paper position: out at the chart stop, the premium target, the premium stop, or 14:45 CT on expiry day (the control's exits).
     Data freshness is part of the rule here: a premium target or stop needs a FRESH quote (an old bid proves nothing); a chart stop or the
@@ -421,6 +453,7 @@ def manage(tr, now, b1, quote, R):
     except Exception as ex: p["exit_log_error"] = str(ex)[:80]
     why = p.get("exit_pending") or ("chart stop" if sg * (spot - p["stop"]) <= 0 else "premium target" if bid and bid >= p["take"] else "premium stop" if bid and bid <= p["cut"] else
                                      "expiry day" if gone or (today == p["exp"] and (now.hour, now.minute) >= (14, 45)) else None)
+    look_rec(tr, sg, now, b1, v, spot, bid, why, gone)                       # look logging: one row, after the decision; it changes nothing here
     if not why: return tr
     if today > p["exp"]: px, why, age = round(max(0.0, sg * (spot - p["k"])), 2), "expired (valued at stock price minus strike)", None
     elif bid: px = bid
@@ -510,6 +543,7 @@ def live_tick(st, plans, market, now, equity, io, record, tracks, deadline=None,
     max_requests (None = no limit): the most data requests one pass may make (the price-data account is shared with production). Over it:
     the same handling as over the deadline. st['v1x']['pass'] says how many requests the last pass made; a pass that left work says it too."""
     day = now.date().isoformat(); V = st.setdefault("v1x", {}); memo = {}; errs = V.setdefault("errors", []); left = []; draws = []; done = set(); asked = [0]
+    del LOOKS[:]                                                              # look logging: this pass's rows only
     stop = lambda: "over the time budget" if deadline is not None and clock() > deadline else f"over the request limit ({max_requests})" if max_requests is not None and asked[0] >= max_requests else None
     def ask():                                                                # called before every data request
         why = stop()
@@ -794,6 +828,15 @@ def selftest():
     assert tr["state"] == EXIT and p["stop_touch_evidence"] == "last price at the look" and p["stop_touch_t"] == iso(lk) and p["stop_touch_px"] == 98.9 and p["touch_to_act_s"] == 0 and p["available_price_change"] == 0.0, p
     # a fault in the logging is noted and never stops the exit
     tr = run(fast, X11); tr["pos"]["opened"] = "not a time"; manage(tr, lk, [(lk - M(3), 99.2, 99.3, 98.8, 98.9, 100)], q(lk), X11); assert tr["state"] == EXIT and tr["pos"]["exit"] == 2.0 and "exit_log_error" in tr["pos"]
+    # LOOK LOGGING: every look leaves one row (the price the decision used, the quote, the levels, the decision, the reason); the track is the same with and without it
+    import copy; tr = run(fast, X11); a, b = copy.deepcopy(tr), copy.deepcopy(tr); hold = [(lk - M(2), 100.1, 100.2, 100.0, 100.1, 90), (lk - M(1), 100.3, 100.4, 100.2, 100.3, 100)]; del LOOKS[:]
+    manage(a, lk, hold, q(lk), X11); real = globals()["look_rec"]; globals()["look_rec"] = lambda *x: None; manage(b, lk, hold, q(lk), X11); globals()["look_rec"] = real; r = LOOKS[-1]
+    assert a == b and a["state"] == ACTIVE and len(LOOKS) == 1 and (r["decision"], r["reason"], r["stock"], r["stop"], r["take"], r["cut"], r["bar_age"], r["size"], r["targets"]) == ("hold", None, 100.3, 99.0, 3.15, 1.05, 60, None, [102.0, 103.0]), r
+    assert (r["sym"], r["track"], r["quote"]["bid"], r["quote"]["ask"], r["quote"]["age"], r["bid_used"], r["bar"][4], r["prev_bar"][4], r["stop_margin"], r["t"]) == ("X", "1.1x", 2.0, 2.1, 30, 2.0, 100.3, 100.1, 1.3, iso(lk)), r
+    thru = hold + [(lk, 98.9, 99.0, 98.8, 98.9, 100)]; manage(a, lk + M(1), thru, noq, X11); r = LOOKS[-1]; assert a["state"] == ACTIVE and (r["decision"], r["reason"], r["bid_used"], r["quote"]["state"]) == ("wait", "chart stop", None, "missing"), r
+    manage(a, lk + M(2), thru, q(lk + M(2)), X11); r = LOOKS[-1]; assert a["state"] == EXIT and (r["decision"], r["reason"], r["pending"], r["stop_margin"]) == ("exit", "chart stop", "chart stop", -0.1) and len(LOOKS) == 3, r
+    look_rec({}, 1, lk, [], None, 1.0, None, None, False); assert "error" in LOOKS[-1] and len(LOOKS) == 4                                # a fault in it leaves an error row and never raises
+    json.dumps(LOOKS)                                                                                                                      # every row is plain JSON
     # RECORDS ONLY: every refusal lists ALL the rules that say no, each with its class from the Decision Standard; today's one reason text stays as it is.
     # The market gate AND a contract over both dollar limits: one reason text ("market BEARISH"), three blockers, three classes
     tr = close_day(run(fast, X11, market="BEARISH", quote=lambda now: q(now, 5.0, 5.2)), t0 + M(390)); rf = next(e for e in tr["events"] if e["why"].startswith("entry refused"))
