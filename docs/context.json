@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-10T15:32-05:00",
- "last_session": "2026-12-09",
+ "generated": "2026-12-10T17:32-05:00",
+ "last_session": "2026-12-10",
  "items": [
   {
    "sym": "SG",
-   "asof": "2026-12-09",
-   "close": 13.32,
+   "asof": "2026-12-10",
+   "close": 12.88,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -68,33 +68,26 @@
       "pivot": "2026-11-27",
       "conf": "2026-12-02"
      },
-     "unconfirmed": [
-      {
-       "kind": "low",
-       "p": 13.05,
-       "pivot": "2026-12-08",
-       "need": 2
-      }
-     ],
-     "res": 13.89,
+     "unconfirmed": [],
+     "res": 13.31,
      "sup": 11.4905,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads range, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($5.00\u2013$13.89). Nearest confirmed weekly resistance $13.89 is 4.3% above.",
+   "interpretation": "Daily reads range, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($5.00\u2013$13.89). Nearest confirmed weekly resistance $13.89 is 7.8% above.",
    "rs": {
     "pct": null,
-    "ret6m": 0.5488372093023257,
+    "ret6m": 0.4091903719912473,
     "universe": 500,
     "member": false
    }
   },
   {
    "sym": "SNAP",
-   "asof": "2026-12-09",
-   "close": 5.33,
+   "asof": "2026-12-10",
+   "close": 5.24,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -165,18 +158,18 @@
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads range, but monthly reads transitioning up; weekly reads range. Price is inside the confirmed weekly range ($4.53\u2013$6.85). Nearest confirmed weekly resistance $5.52 is 3.6% above.",
+   "interpretation": "Daily reads range, but monthly reads transitioning up; weekly reads range. Price is inside the confirmed weekly range ($4.53\u2013$6.85). Nearest confirmed weekly resistance $5.52 is 5.3% above.",
    "rs": {
     "pct": null,
-    "ret6m": -0.009293680297397744,
+    "ret6m": -0.016885553470919246,
     "universe": 500,
     "member": false
    }
   },
   {
    "sym": "NFLX",
-   "asof": "2026-12-09",
-   "close": 59.94,
+   "asof": "2026-12-10",
+   "close": 59.99,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -232,14 +225,7 @@
       "pivot": "2026-12-04",
       "conf": "2026-12-09"
      },
-     "unconfirmed": [
-      {
-       "kind": "high",
-       "p": 60.68,
-       "pivot": "2026-12-08",
-       "need": 2
-      }
-     ],
+     "unconfirmed": [],
      "res": 61.9,
      "sup": 57.93,
      "range_break": "Inside range",
@@ -247,18 +233,18 @@
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads transitioning up, but monthly reads bearish; weekly reads bearish. Price is inside the confirmed weekly range ($56.56\u2013$73.07). Nearest confirmed weekly resistance $73.07 is 21.9% above.",
+   "interpretation": "Daily reads transitioning up, but monthly reads bearish; weekly reads bearish. Price is inside the confirmed weekly range ($56.56\u2013$73.07). Nearest confirmed weekly resistance $73.07 is 21.8% above.",
    "rs": {
-    "pct": 8,
-    "ret6m": -0.26902439024390246,
+    "pct": 10,
+    "ret6m": -0.26184323858742453,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "AAPL",
-   "asof": "2026-12-09",
-   "close": 352.27,
+   "asof": "2026-12-10",
+   "close": 341.43,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -295,7 +281,7 @@
       "conf": "2026-11-20"
      },
      "unconfirmed": [],
-     "res": 360.83,
+     "res": 344.5699,
      "sup": 325.81,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
@@ -303,7 +289,7 @@
     },
     "Daily": {
      "label": "Transitioning down",
-     "detail": "was HH/HL, now a lower high",
+     "detail": "was HH/HL, now a lower high \u2014 price below the last confirmed low",
      "hi": {
       "p": 359.5,
       "pivot": "2026-11-27",
@@ -319,28 +305,28 @@
        "kind": "high",
        "p": 354.7,
        "pivot": "2026-12-08",
-       "need": 2
+       "need": 1
       }
      ],
-     "res": 355.38,
-     "sup": 343.72,
-     "range_break": "Inside range",
-     "swing_conf": "\u2014",
-     "outcome": "\u2014"
+     "res": 342.988,
+     "sup": 340.56,
+     "range_break": "Below lower boundary",
+     "swing_conf": "No new swing low yet",
+     "outcome": "Holding"
     }
    },
-   "interpretation": "Daily reads transitioning down, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($325.33\u2013$360.83). Nearest confirmed weekly resistance $360.83 is 2.4% above.",
+   "interpretation": "Daily reads transitioning down, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($325.33\u2013$360.83). Nearest confirmed weekly resistance $344.57 is 0.9% above.",
    "rs": {
-    "pct": 80,
-    "ret6m": 0.2081418478633652,
+    "pct": 78,
+    "ret6m": 0.1549233839596793,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "AMZN",
-   "asof": "2026-12-09",
-   "close": 257.55,
+   "asof": "2026-12-10",
+   "close": 249.89,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -415,28 +401,28 @@
        "kind": "high",
        "p": 261.56,
        "pivot": "2026-12-08",
-       "need": 2
+       "need": 1
       }
      ],
-     "res": 258.0825,
-     "sup": 257.035,
+     "res": 255.36,
+     "sup": 248.6,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads transitioning up, but monthly reads range; weekly reads bearish. Price is inside the confirmed weekly range ($229.36\u2013$275.34). Nearest confirmed weekly resistance $258.60 is 0.4% above.",
+   "interpretation": "Daily reads transitioning up, but monthly reads range; weekly reads bearish. Price is inside the confirmed weekly range ($229.36\u2013$275.34). Nearest confirmed weekly resistance $258.60 is 3.5% above.",
    "rs": {
-    "pct": 59,
-    "ret6m": 0.0821428571428573,
+    "pct": 57,
+    "ret6m": 0.034698356175727696,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "BE",
-   "asof": "2026-12-09",
-   "close": 193.59,
+   "asof": "2026-12-10",
+   "close": 180.31,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -461,7 +447,7 @@
     },
     "Weekly": {
      "label": "Bullish",
-     "detail": "HH / HL",
+     "detail": "HH / HL \u2014 BROKEN: closed below the last higher low",
      "hi": {
       "p": 302.354,
       "pivot": "2026-09-28",
@@ -480,11 +466,11 @@
        "need": 1
       }
      ],
-     "res": 253.31,
-     "sup": 185.93,
-     "range_break": "Inside range",
-     "swing_conf": "\u2014",
-     "outcome": "Failed (closed back inside)"
+     "res": 180.8999,
+     "sup": 157.3339,
+     "range_break": "Below lower boundary",
+     "swing_conf": "New swing low $136.88 not confirmed (needs 1 more bar)",
+     "outcome": "Holding"
     },
     "Daily": {
      "label": "Range",
@@ -499,33 +485,26 @@
       "pivot": "2026-11-25",
       "conf": "2026-12-01"
      },
-     "unconfirmed": [
-      {
-       "kind": "low",
-       "p": 182.0228,
-       "pivot": "2026-12-08",
-       "need": 2
-      }
-     ],
-     "res": 217.845,
-     "sup": 189,
+     "unconfirmed": [],
+     "res": 187,
+     "sup": 157.3339,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads range, but monthly reads bullish; weekly reads bullish. Price is inside the confirmed weekly range ($185.93\u2013$302.35). Nearest confirmed weekly resistance $253.31 is 30.8% above.",
+   "interpretation": "Daily reads range, but monthly reads bullish; weekly reads bullish. Price has crossed below the confirmed weekly low ($185.93); new swing low $136.88 not confirmed (needs 1 more bar). Nearest confirmed weekly resistance $180.90 is 0.3% above.",
    "rs": {
-    "pct": 14,
-    "ret6m": -0.1735046748921999,
+    "pct": 9,
+    "ret6m": -0.2755143040822886,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "NOW",
-   "asof": "2026-12-09",
-   "close": 83.98,
+   "asof": "2026-12-10",
+   "close": 79.95,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -550,10 +529,10 @@
       }
      ],
      "res": 98.92,
-     "sup": 81.29,
-     "range_break": "Inside range",
-     "swing_conf": "\u2014",
-     "outcome": "\u2014"
+     "sup": 67.4,
+     "range_break": "Below lower boundary",
+     "swing_conf": "No new swing low yet",
+     "outcome": "Holding"
     },
     "Weekly": {
      "label": "Bullish",
@@ -570,7 +549,7 @@
      },
      "unconfirmed": [],
      "res": 113.79,
-     "sup": 81.24,
+     "sup": null,
      "range_break": "Below lower boundary",
      "swing_conf": "No new swing low yet",
      "outcome": "Holding"
@@ -596,18 +575,18 @@
      "outcome": "Holding"
     }
    },
-   "interpretation": "Monthly bearish, weekly bullish, daily bearish. Price has crossed below the confirmed weekly low ($126.75); no new swing low yet. Nearest confirmed weekly resistance $113.79 is 35.5% above.",
+   "interpretation": "Monthly bearish, weekly bullish, daily bearish. Price has crossed below the confirmed weekly low ($126.75); no new swing low yet. Nearest confirmed weekly resistance $113.79 is 42.3% above.",
    "rs": {
-    "pct": 10,
-    "ret6m": -0.20818404676598146,
+    "pct": 14,
+    "ret6m": -0.22438882421420248,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "NVDA",
-   "asof": "2026-12-09",
-   "close": 132.82,
+   "asof": "2026-12-10",
+   "close": 125.57,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -670,14 +649,7 @@
       "pivot": "2026-11-20",
       "conf": "2026-11-25"
      },
-     "unconfirmed": [
-      {
-       "kind": "low",
-       "p": 126.54,
-       "pivot": "2026-12-07",
-       "need": 1
-      }
-     ],
+     "unconfirmed": [],
      "res": 159.98,
      "sup": 124.5,
      "range_break": "Inside range",
@@ -685,18 +657,18 @@
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads bearish, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($124.50\u2013$243.37). Nearest confirmed weekly resistance $184.48 is 38.9% above.",
+   "interpretation": "Daily reads bearish, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($124.50\u2013$243.37). Nearest confirmed weekly resistance $184.48 is 46.9% above.",
    "rs": {
-    "pct": 4,
-    "ret6m": -0.33729168745634164,
+    "pct": 5,
+    "ret6m": -0.3870747303167863,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "PLTR",
-   "asof": "2026-12-09",
-   "close": 188.41,
+   "asof": "2026-12-10",
+   "close": 180.87,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -740,52 +712,45 @@
       "conf": "2026-12-04"
      },
      "unconfirmed": [],
-     "res": 190,
+     "res": 188.2,
      "sup": 166.35,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
     },
     "Daily": {
-     "label": "Bearish",
-     "detail": "LH / LL \u2014 BROKEN: closed above the last lower high",
+     "label": "Transitioning up",
+     "detail": "was LH/LL, now a higher low \u2014 price above the last confirmed high",
      "hi": {
       "p": 167.13,
       "pivot": "2026-11-19",
       "conf": "2026-11-24"
      },
      "lo": {
-      "p": 142.28,
-      "pivot": "2026-11-20",
-      "conf": "2026-11-25"
+      "p": 174.28,
+      "pivot": "2026-12-07",
+      "conf": "2026-12-10"
      },
-     "unconfirmed": [
-      {
-       "kind": "low",
-       "p": 174.28,
-       "pivot": "2026-12-07",
-       "need": 1
-      }
-     ],
-     "res": 194.68,
-     "sup": 184.81,
+     "unconfirmed": [],
+     "res": 182.44,
+     "sup": 174.28,
      "range_break": "Above upper boundary",
      "swing_conf": "No new swing high yet",
      "outcome": "Holding"
     }
    },
-   "interpretation": "Daily reads bearish, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($142.28\u2013$212.94). Nearest confirmed weekly resistance $190.00 is 0.8% above.",
+   "interpretation": "Daily reads transitioning up, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($142.28\u2013$212.94). Nearest confirmed weekly resistance $188.20 is 4.1% above.",
    "rs": {
-    "pct": 96,
-    "ret6m": 0.4469702787804315,
+    "pct": 95,
+    "ret6m": 0.379844369850473,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "META",
-   "asof": "2026-12-09",
-   "close": 651.17,
+   "asof": "2026-12-10",
+   "close": 649.34,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -841,33 +806,26 @@
       "pivot": "2026-12-04",
       "conf": "2026-12-09"
      },
-     "unconfirmed": [
-      {
-       "kind": "high",
-       "p": 669.2999,
-       "pivot": "2026-12-08",
-       "need": 2
-      }
-     ],
+     "unconfirmed": [],
      "res": 686.08,
      "sup": 622.45,
      "range_break": "Above upper boundary",
-     "swing_conf": "New swing high $669.30 not confirmed (needs 2 more bars)",
+     "swing_conf": "No new swing high yet",
      "outcome": "Holding"
     }
    },
-   "interpretation": "Daily reads transitioning up, but monthly reads bullish; weekly reads range. Price has crossed above the confirmed weekly high ($648.45); no new swing high yet. Nearest confirmed weekly resistance $672.77 is 3.3% above.",
+   "interpretation": "Daily reads transitioning up, but monthly reads bullish; weekly reads range. Price has crossed above the confirmed weekly high ($648.45); no new swing high yet. Nearest confirmed weekly resistance $672.77 is 3.6% above.",
    "rs": {
-    "pct": 70,
-    "ret6m": 0.14044274755683195,
+    "pct": 76,
+    "ret6m": 0.1423394261386628,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "GOOG",
-   "asof": "2026-12-09",
-   "close": 278.59,
+   "asof": "2026-12-10",
+   "close": 268.34,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -885,7 +843,7 @@
      },
      "unconfirmed": [],
      "res": 381.81,
-     "sup": 271.535,
+     "sup": 148.2,
      "range_break": "Below lower boundary",
      "swing_conf": "No new swing low yet",
      "outcome": "Holding"
@@ -912,7 +870,7 @@
       }
      ],
      "res": 328.67,
-     "sup": 271.535,
+     "sup": 236.685,
      "range_break": "Below lower boundary",
      "swing_conf": "New swing low $260.69 not confirmed (needs 1 more bar)",
      "outcome": "Holding"
@@ -932,24 +890,24 @@
      },
      "unconfirmed": [],
      "res": 292.21,
-     "sup": 272,
+     "sup": 260.692,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads range, but monthly reads transitioning down; weekly reads range. Price has crossed below the confirmed weekly low ($332.65); new swing low $260.69 not confirmed (needs 1 more bar). Nearest confirmed weekly resistance $328.67 is 18.0% above.",
+   "interpretation": "Daily reads range, but monthly reads transitioning down; weekly reads range. Price has crossed below the confirmed weekly low ($332.65); new swing low $260.69 not confirmed (needs 1 more bar). Nearest confirmed weekly resistance $328.67 is 22.5% above.",
    "rs": {
-    "pct": 9,
-    "ret6m": -0.21150798143326166,
+    "pct": 11,
+    "ret6m": -0.24741978909580442,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "SPCX",
-   "asof": "2026-12-09",
-   "close": 137.98,
+   "asof": "2026-12-10",
+   "close": 139.22,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -961,26 +919,19 @@
      "detail": "fewer than two confirmed highs and lows"
     },
     "Daily": {
-     "label": "Bearish",
-     "detail": "LH / LL",
+     "label": "Transitioning up",
+     "detail": "was LH/LL, now a higher low",
      "hi": {
       "p": 140.76,
       "pivot": "2026-12-03",
       "conf": "2026-12-08"
      },
      "lo": {
-      "p": 112.93,
-      "pivot": "2026-11-25",
-      "conf": "2026-12-01"
+      "p": 126.88,
+      "pivot": "2026-12-07",
+      "conf": "2026-12-10"
      },
-     "unconfirmed": [
-      {
-       "kind": "low",
-       "p": 126.88,
-       "pivot": "2026-12-07",
-       "need": 1
-      }
-     ],
+     "unconfirmed": [],
      "res": 140.76,
      "sup": 135,
      "range_break": "Inside range",
@@ -988,7 +939,7 @@
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads bearish, but monthly reads insufficient data; weekly reads insufficient data. No confirmed weekly resistance above price.",
+   "interpretation": "Daily reads transitioning up, but monthly reads insufficient data; weekly reads insufficient data. No confirmed weekly resistance above price.",
    "rs": {
     "pct": null,
     "ret6m": null,
@@ -998,8 +949,8 @@
   },
   {
    "sym": "DASH",
-   "asof": "2026-12-09",
-   "close": 172.505,
+   "asof": "2026-12-10",
+   "close": 166.38,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -1037,51 +988,44 @@
      },
      "unconfirmed": [],
      "res": 181.7799,
-     "sup": 166.58,
+     "sup": 163.68,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
     },
     "Daily": {
-     "label": "Range",
-     "detail": "HH + LL",
+     "label": "Bearish",
+     "detail": "LH / LL",
      "hi": {
-      "p": 199.09,
-      "pivot": "2026-11-04",
-      "conf": "2026-11-09"
+      "p": 181.77,
+      "pivot": "2026-12-07",
+      "conf": "2026-12-10"
      },
      "lo": {
       "p": 151.588,
       "pivot": "2026-11-20",
       "conf": "2026-11-25"
      },
-     "unconfirmed": [
-      {
-       "kind": "high",
-       "p": 181.77,
-       "pivot": "2026-12-07",
-       "need": 1
-      }
-     ],
-     "res": 183.5,
-     "sup": 167.385,
+     "unconfirmed": [],
+     "res": 166.52,
+     "sup": 163.68,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads range, but monthly reads transitioning up; weekly reads bearish. Price is inside the confirmed weekly range ($151.59\u2013$199.09). Nearest confirmed weekly resistance $181.78 is 5.4% above.",
+   "interpretation": "Daily reads bearish, but monthly reads transitioning up; weekly reads bearish. Price is inside the confirmed weekly range ($151.59\u2013$199.09). Nearest confirmed weekly resistance $181.78 is 9.3% above.",
    "rs": {
-    "pct": 71,
-    "ret6m": 0.14241721854304634,
+    "pct": 65,
+    "ret6m": 0.07626625266834841,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "QCOM",
-   "asof": "2026-12-09",
-   "close": 160.97,
+   "asof": "2026-12-10",
+   "close": 151.96,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -1098,7 +1042,7 @@
       "conf": "2026-10-30"
      },
      "unconfirmed": [],
-     "res": 177,
+     "res": 152.28,
      "sup": 151.3901,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
@@ -1119,7 +1063,7 @@
      },
      "unconfirmed": [],
      "res": 162.14,
-     "sup": 158.85,
+     "sup": 150.42,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
@@ -1139,24 +1083,24 @@
      },
      "unconfirmed": [],
      "res": 166.965,
-     "sup": 156.725,
+     "sup": 149.13,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Monthly transitioning up, weekly bearish, daily transitioning up. Price is inside the confirmed weekly range ($148.25\u2013$185.59). Nearest confirmed weekly resistance $162.14 is 0.7% above.",
+   "interpretation": "Monthly transitioning up, weekly bearish, daily transitioning up. Price is inside the confirmed weekly range ($148.25\u2013$185.59). Nearest confirmed weekly resistance $162.14 is 6.7% above.",
    "rs": {
-    "pct": 16,
-    "ret6m": -0.1581066945606694,
+    "pct": 11,
+    "ret6m": -0.2512810405991328,
     "universe": 500,
     "member": true
    }
   },
   {
    "sym": "SPY",
-   "asof": "2026-12-09",
-   "close": 724.75,
+   "asof": "2026-12-10",
+   "close": 703.5,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -1201,7 +1145,7 @@
      },
      "unconfirmed": [],
      "res": 755.58,
-     "sup": 716.58,
+     "sup": 686.75,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
@@ -1227,18 +1171,18 @@
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads bearish, but monthly reads bullish; weekly reads bearish. Price is inside the confirmed weekly range ($686.75\u2013$775.64). Nearest confirmed weekly resistance $755.58 is 4.3% above.",
+   "interpretation": "Daily reads bearish, but monthly reads bullish; weekly reads bearish. Price is inside the confirmed weekly range ($686.75\u2013$775.64). Nearest confirmed weekly resistance $755.58 is 7.4% above.",
    "rs": {
     "pct": null,
-    "ret6m": -0.0009373750740939713,
+    "ret6m": -0.046437865972674075,
     "universe": 500,
     "member": false
    }
   },
   {
    "sym": "QQQ",
-   "asof": "2026-12-09",
-   "close": 653.69,
+   "asof": "2026-12-10",
+   "close": 632.6,
    "stale": false,
    "blocks": {
     "Monthly": {
@@ -1262,7 +1206,7 @@
        "need": 1
       }
      ],
-     "res": 748.65,
+     "res": 636.6,
      "sup": 555.6,
      "range_break": "Below lower boundary",
      "swing_conf": "No new swing low yet",
@@ -1282,7 +1226,7 @@
       "conf": "2026-12-04"
      },
      "unconfirmed": [],
-     "res": 734.58,
+     "res": 636.6,
      "sup": 606.2293,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
@@ -1301,25 +1245,18 @@
       "pivot": "2026-11-20",
       "conf": "2026-11-25"
      },
-     "unconfirmed": [
-      {
-       "kind": "low",
-       "p": 641.28,
-       "pivot": "2026-12-07",
-       "need": 1
-      }
-     ],
+     "unconfirmed": [],
      "res": 675.47,
-     "sup": 647.05,
+     "sup": 606.2293,
      "range_break": "Inside range",
      "swing_conf": "\u2014",
      "outcome": "\u2014"
     }
    },
-   "interpretation": "Daily reads bearish, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($606.23\u2013$762.86). Nearest confirmed weekly resistance $734.58 is 12.4% above.",
+   "interpretation": "Daily reads bearish, but monthly reads bullish; weekly reads range. Price is inside the confirmed weekly range ($606.23\u2013$762.86). Nearest confirmed weekly resistance $636.60 is 0.6% above.",
    "rs": {
     "pct": null,
-    "ret6m": -0.05766264469719906,
+    "ret6m": -0.11786033020972775,
     "universe": 500,
     "member": false
    }
