@@ -411,7 +411,10 @@ def look_rec(tr, sg, now, b1, v, spot, bid, why, gone):
     decision and reason at every relevant position check, where those fields are available"). Called once at every look at an open
     position, AFTER the decision is made, with what that look already has: no data request, no decision. It writes nothing into the
     position or the track: one row goes into LOOKS. It never raises. Observed values only: what was not there is None.
-      t                 the look · sym, track, twin_of, right, exp, k, opened: which position
+      t                 the look: the START of the pass (second 25). The bars and the quote are read up to 25 seconds after it
+      wall              the computer's clock (UTC) when this row was made, straight after the price and the quote were read: the latest
+                        moment the price can be from. Never compared in a replay
+      sym, track, twin_of, right, exp, k, opened: which position
       stock             the ONE stock price the decision used (the close of the newest row, 4 decimals; the last seen price when expired)
       bar, bar_age      the newest row [start, open, high, low, close, volume] and the seconds from its start to the look
       prev_bar          the row before it (the last finished one)
@@ -425,9 +428,9 @@ def look_rec(tr, sg, now, b1, v, spot, bid, why, gone):
     try:
         if len(LOOKS) >= 2000: return                                        # shortcut: a caller that never empties the list (a replay that calls step directly) stops at 2,000 rows; the live pass empties it every minute
         p = tr["pos"]; row = lambda b: [b[0].isoformat(timespec="seconds")] + [x for x in b[1:6]]
-        LOOKS.append(dict(t=iso(now), sym=tr.get("sym"), track=tr.get("rules"), twin_of=tr.get("parent"), right=p["right"], exp=p["exp"], k=p["k"], opened=p.get("opened"),
+        LOOKS.append(dict(t=iso(now), wall=dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds"), sym=tr.get("sym"), track=tr.get("rules"), twin_of=tr.get("parent"), right=p["right"], exp=p["exp"], k=p["k"], opened=p.get("opened"),
                           stock=spot, bar=row(b1[-1]), bar_age=round((now - b1[-1][0]).total_seconds()), prev_bar=row(b1[-2]) if len(b1) > 1 else None, size=None,
-                          quote=v, bid_used=bid, stop=p["stop"], take=p.get("take"), cut=p.get("cut"), targets=(tr.get("plan") or {}).get("targets"),
+                          quote=dict(v) if v else None, bid_used=bid, stop=p["stop"], take=p.get("take"), cut=p.get("cut"), targets=list((tr.get("plan") or {}).get("targets") or []) or None,
                           stop_margin=round(sg * (spot - p["stop"]), 4), pending=p.get("exit_pending"), expired=gone,
                           decision="hold" if not why else "exit" if gone or bid else "wait", reason=why))
     except Exception as ex:
@@ -831,7 +834,7 @@ def selftest():
     # LOOK LOGGING: every look leaves one row (the price the decision used, the quote, the levels, the decision, the reason); the track is the same with and without it
     import copy; tr = run(fast, X11); a, b = copy.deepcopy(tr), copy.deepcopy(tr); hold = [(lk - M(2), 100.1, 100.2, 100.0, 100.1, 90), (lk - M(1), 100.3, 100.4, 100.2, 100.3, 100)]; del LOOKS[:]
     manage(a, lk, hold, q(lk), X11); real = globals()["look_rec"]; globals()["look_rec"] = lambda *x: None; manage(b, lk, hold, q(lk), X11); globals()["look_rec"] = real; r = LOOKS[-1]
-    assert a == b and a["state"] == ACTIVE and len(LOOKS) == 1 and (r["decision"], r["reason"], r["stock"], r["stop"], r["take"], r["cut"], r["bar_age"], r["size"], r["targets"]) == ("hold", None, 100.3, 99.0, 3.15, 1.05, 60, None, [102.0, 103.0]), r
+    assert a == b and a["state"] == ACTIVE and len(LOOKS) == 1 and (r["decision"], r["reason"], r["stock"], r["stop"], r["take"], r["cut"], r["bar_age"], r["size"], r["targets"]) == ("hold", None, 100.3, 99.0, 3.15, 1.05, 60, None, [102.0, 103.0]) and r["wall"].endswith("+00:00") and r["quote"] is not a["pos"].get("quote_seen"), r
     assert (r["sym"], r["track"], r["quote"]["bid"], r["quote"]["ask"], r["quote"]["age"], r["bid_used"], r["bar"][4], r["prev_bar"][4], r["stop_margin"], r["t"]) == ("X", "1.1x", 2.0, 2.1, 30, 2.0, 100.3, 100.1, 1.3, iso(lk)), r
     thru = hold + [(lk, 98.9, 99.0, 98.8, 98.9, 100)]; manage(a, lk + M(1), thru, noq, X11); r = LOOKS[-1]; assert a["state"] == ACTIVE and (r["decision"], r["reason"], r["bid_used"], r["quote"]["state"]) == ("wait", "chart stop", None, "missing"), r
     manage(a, lk + M(2), thru, q(lk + M(2)), X11); r = LOOKS[-1]; assert a["state"] == EXIT and (r["decision"], r["reason"], r["pending"], r["stop_margin"]) == ("exit", "chart stop", "chart stop", -0.1) and len(LOOKS) == 3, r
