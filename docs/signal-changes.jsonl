@@ -2765,3 +2765,11 @@
 {"at": "2026-12-10T07:03:43-06:00", "scan": "2026-12-10 13:00 UTC", "event": "scan", "commit": "401e9c0a1cb9d3b2310c1cae741c5e29cf1df4b6"}
 {"at": "2026-12-10T08:33:09-06:00", "scan": "2026-12-10 14:30 UTC", "commit": "54d6f72faee2807b34bdb9373fa6f8be3de8e248", "kind": "D", "sym": "SG", "event": "off", "data": {}}
 {"at": "2026-12-10T08:33:09-06:00", "scan": "2026-12-10 14:30 UTC", "event": "scan", "commit": "54d6f72faee2807b34bdb9373fa6f8be3de8e248"}
+{"at": "2026-12-10T10:03:36-06:00", "scan": "2026-12-10 16:00 UTC", "commit": "38d3cc76a41d31f99544394bff7d5d2a97b05258", "kind": "C", "sym": "CSCO", "event": "off", "data": {}}
+{"at": "2026-12-10T10:03:36-06:00", "scan": "2026-12-10 16:00 UTC", "commit": "38d3cc76a41d31f99544394bff7d5d2a97b05258", "kind": "D", "sym": "CSCO", "event": "off", "data": {}}
+{"at": "2026-12-10T10:03:36-06:00", "scan": "2026-12-10 16:00 UTC", "commit": "38d3cc76a41d31f99544394bff7d5d2a97b05258", "kind": "D", "sym": "DOCU", "event": "off", "data": {}}
+{"at": "2026-12-10T10:03:36-06:00", "scan": "2026-12-10 16:00 UTC", "commit": "38d3cc76a41d31f99544394bff7d5d2a97b05258", "kind": "D", "sym": "MRNA", "event": "off", "data": {}}
+{"at": "2026-12-10T10:03:36-06:00", "scan": "2026-12-10 16:00 UTC", "commit": "38d3cc76a41d31f99544394bff7d5d2a97b05258", "kind": "D", "sym": "SG", "event": "on", "data": {"px": 13.039999961853027, "dd": 10.006900152995957, "up": 11.119630471678988, "rsi": 55.42585870172708}}
+{"at": "2026-12-10T10:03:36-06:00", "scan": "2026-12-10 16:00 UTC", "commit": "38d3cc76a41d31f99544394bff7d5d2a97b05258", "kind": "D", "sym": "SHOP", "event": "off", "data": {}}
+{"at": "2026-12-10T10:03:36-06:00", "scan": "2026-12-10 16:00 UTC", "commit": "38d3cc76a41d31f99544394bff7d5d2a97b05258", "kind": "S", "sym": "NOW", "event": "on", "data": {"px": 80.61499786376953}}
+{"at": "2026-12-10T10:03:36-06:00", "scan": "2026-12-10 16:00 UTC", "event": "scan", "commit": "38d3cc76a41d31f99544394bff7d5d2a97b05258"}
