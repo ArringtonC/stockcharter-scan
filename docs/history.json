@@ -2136,5 +2136,29 @@
   "S": [
    "ADBE"
   ]
+ },
+ {
+  "date": "2026-12-10",
+  "vix": 21.290000915527344,
+  "regime": "ELEVATED",
+  "vix_fires": false,
+  "F": [],
+  "D": [
+   "SHOP",
+   "IBM",
+   "PLTR",
+   "ZS",
+   "MRNA",
+   "DOCU",
+   "SG",
+   "CSCO",
+   "PANW"
+  ],
+  "C": [
+   "CSCO"
+  ],
+  "S": [
+   "ADBE"
+  ]
  }
 ]
