@@ -2157,21 +2157,21 @@
  },
  {
   "date": "2026-12-11",
-  "vix": 23.280000686645508,
+  "vix": 22.729999542236328,
   "regime": "ELEVATED",
   "vix_fires": false,
   "F": [],
   "D": [
    "IBM",
-   "ZS",
    "SHOP",
    "META",
    "SG",
-   "U",
-   "PANW"
+   "PANW",
+   "U"
   ],
   "C": [],
   "S": [
+   "CRM",
    "NOW",
    "HAL"
   ]

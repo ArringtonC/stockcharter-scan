@@ -1,17 +1,17 @@
 {
  "rule_version": "1.0",
- "updated": "2026-12-11T11:33-06:00",
+ "updated": "2026-12-11T13:03-06:00",
  "day": "2026-12-11",
  "market": {
   "state": "BULLISH",
-  "score": 4,
+  "score": 5,
   "confirmed": true,
-  "at": "2026-12-11T11:30-06:00",
-  "data_time": "2026-12-11T11:29-06:00",
+  "at": "2026-12-11T13:00-06:00",
+  "data_time": "2026-12-11T13:00-06:00",
   "parts": {
    "es": 1,
    "es_mid": 7036.88,
-   "nq": 0,
+   "nq": 1,
    "nq_mid": 25918.5,
    "spy": 1,
    "qqq": 1,
@@ -23,114 +23,6 @@
  },
  "market_history": [
   {
-   "at": "2026-12-11T09:55-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:00-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:05-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:10-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:15-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:20-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:25-06:00",
-   "state": "BULLISH",
-   "score": 4,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:30-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:35-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:40-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:45-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:50-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T10:55-06:00",
-   "state": "BULLISH",
-   "score": 4,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T11:00-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T11:05-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T11:10-06:00",
-   "state": "BULLISH",
-   "score": 3,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T11:15-06:00",
-   "state": "BULLISH",
-   "score": 4,
-   "confirmed": true
-  },
-  {
-   "at": "2026-12-11T11:20-06:00",
-   "state": "BULLISH",
-   "score": 5,
-   "confirmed": true
-  },
-  {
    "at": "2026-12-11T11:25-06:00",
    "state": "BULLISH",
    "score": 5,
@@ -140,6 +32,114 @@
    "at": "2026-12-11T11:30-06:00",
    "state": "BULLISH",
    "score": 4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T11:35-06:00",
+   "state": "BULLISH",
+   "score": 3,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T11:40-06:00",
+   "state": "BULLISH",
+   "score": 3,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T11:45-06:00",
+   "state": "BULLISH",
+   "score": 3,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T11:50-06:00",
+   "state": "BULLISH",
+   "score": 4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T11:55-06:00",
+   "state": "BULLISH",
+   "score": 5,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:00-06:00",
+   "state": "BULLISH",
+   "score": 5,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:05-06:00",
+   "state": "BULLISH",
+   "score": 5,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:10-06:00",
+   "state": "BULLISH",
+   "score": 5,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:15-06:00",
+   "state": "BULLISH",
+   "score": 4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:20-06:00",
+   "state": "BULLISH",
+   "score": 5,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:25-06:00",
+   "state": "BULLISH",
+   "score": 5,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:30-06:00",
+   "state": "BULLISH",
+   "score": 3,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:35-06:00",
+   "state": "BULLISH",
+   "score": 3,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:40-06:00",
+   "state": "BULLISH",
+   "score": 3,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:45-06:00",
+   "state": "BULLISH",
+   "score": 3,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:50-06:00",
+   "state": "BULLISH",
+   "score": 4,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T12:55-06:00",
+   "state": "BULLISH",
+   "score": 5,
+   "confirmed": true
+  },
+  {
+   "at": "2026-12-11T13:00-06:00",
+   "state": "BULLISH",
+   "score": 5,
    "confirmed": true
   }
  ],
@@ -2016,7 +2016,7 @@
     "codes": [
      "MARKET_CONFLICT"
     ],
-    "at": "2026-12-11T11:33-06:00"
+    "at": "2026-12-11T13:03-06:00"
    }
   },
   {
@@ -5764,7 +5764,7 @@
     "codes": [
      "MARKET_CONFLICT"
     ],
-    "at": "2026-12-11T11:33-06:00"
+    "at": "2026-12-11T13:03-06:00"
    }
   },
   {
@@ -7638,7 +7638,7 @@
     "codes": [
      "TRIGGER_WAITING"
     ],
-    "at": "2026-12-11T11:33-06:00"
+    "at": "2026-12-11T13:03-06:00"
    }
   }
  ]
