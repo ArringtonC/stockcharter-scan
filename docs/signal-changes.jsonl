@@ -2784,3 +2784,9 @@
 {"at": "2026-12-10T14:33:19-06:00", "scan": "2026-12-10 20:30 UTC", "commit": "5b0f994129a2977fd5bf92718a80942f568f0981", "kind": "D", "sym": "PLTR", "event": "off", "data": {}}
 {"at": "2026-12-10T14:33:19-06:00", "scan": "2026-12-10 20:30 UTC", "commit": "5b0f994129a2977fd5bf92718a80942f568f0981", "kind": "S", "sym": "CRM", "event": "off", "data": {}}
 {"at": "2026-12-10T14:33:19-06:00", "scan": "2026-12-10 20:30 UTC", "event": "scan", "commit": "5b0f994129a2977fd5bf92718a80942f568f0981"}
+{"at": "2026-12-10T16:33:16-06:00", "scan": "2026-12-10 22:30 UTC", "commit": "f15d7da002a019e18a7adb636ec87fa9b4737ab9", "kind": "blocked", "sym": "BE", "event": "off", "data": {}}
+{"at": "2026-12-10T16:33:16-06:00", "scan": "2026-12-10 22:30 UTC", "commit": "f15d7da002a019e18a7adb636ec87fa9b4737ab9", "kind": "blocked", "sym": "MSFT", "event": "on", "data": {"px": 441.6000061035156, "dd": 21.022983667706786, "up": 26.619116097338093, "tgt": 559.1500244140625, "why": "trend broken"}}
+{"at": "2026-12-10T16:33:16-06:00", "scan": "2026-12-10 22:30 UTC", "commit": "f15d7da002a019e18a7adb636ec87fa9b4737ab9", "kind": "blocked", "sym": "OXY", "event": "on", "data": {"px": 52.58000183105469, "dd": 22.045953728653245, "up": 28.280704829502334, "tgt": 67.44999694824219, "why": "trend broken"}}
+{"at": "2026-12-10T16:33:16-06:00", "scan": "2026-12-10 22:30 UTC", "commit": "f15d7da002a019e18a7adb636ec87fa9b4737ab9", "kind": "blocked", "sym": "SLB", "event": "on", "data": {"px": 46.58000183105469, "dd": 22.957322963279093, "up": 29.798189583076052, "tgt": 60.459999084472656, "why": "trend broken"}}
+{"at": "2026-12-10T16:33:16-06:00", "scan": "2026-12-10 22:30 UTC", "commit": "f15d7da002a019e18a7adb636ec87fa9b4737ab9", "kind": "direction", "sym": "AMZN", "event": "change", "data": {"down": true}}
+{"at": "2026-12-10T16:33:16-06:00", "scan": "2026-12-10 22:30 UTC", "event": "scan", "commit": "f15d7da002a019e18a7adb636ec87fa9b4737ab9"}
