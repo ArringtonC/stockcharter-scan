@@ -350,6 +350,11 @@
   "target_up": 373.36,
   "target_down": 335.05,
   "close": true,
-  "note": "Arrington 2026-11-30: 'alerts for all and right to the discord'. Chart: StockCharter thesis/waves/wavepath_any.py. Targets = the next line on the drawing."
+  "note": "Arrington 2026-11-30: 'alerts for all and right to the discord'. Chart: StockCharter thesis/waves/wavepath_any.py. Targets = the next line on the drawing.",
+  "fired": {
+   "way": "down",
+   "price": 338.65,
+   "at": "2026-12-11 17:31"
+  }
  }
 ]

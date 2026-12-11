@@ -2157,14 +2157,14 @@
  },
  {
   "date": "2026-12-11",
-  "vix": 24.030000686645508,
+  "vix": 23.25,
   "regime": "ELEVATED",
   "vix_fires": false,
   "F": [],
   "D": [
    "IBM",
-   "SHOP",
    "META",
+   "SHOP",
    "SG",
    "PANW",
    "U"
