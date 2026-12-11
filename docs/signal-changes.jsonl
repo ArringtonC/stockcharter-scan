@@ -2790,3 +2790,4 @@
 {"at": "2026-12-10T16:33:16-06:00", "scan": "2026-12-10 22:30 UTC", "commit": "f15d7da002a019e18a7adb636ec87fa9b4737ab9", "kind": "blocked", "sym": "SLB", "event": "on", "data": {"px": 46.58000183105469, "dd": 22.957322963279093, "up": 29.798189583076052, "tgt": 60.459999084472656, "why": "trend broken"}}
 {"at": "2026-12-10T16:33:16-06:00", "scan": "2026-12-10 22:30 UTC", "commit": "f15d7da002a019e18a7adb636ec87fa9b4737ab9", "kind": "direction", "sym": "AMZN", "event": "change", "data": {"down": true}}
 {"at": "2026-12-10T16:33:16-06:00", "scan": "2026-12-10 22:30 UTC", "event": "scan", "commit": "f15d7da002a019e18a7adb636ec87fa9b4737ab9"}
+{"at": "2026-12-11T07:03:48-06:00", "scan": "2026-12-11 13:00 UTC", "event": "scan", "commit": "1b2e6438ca94e51d97c7d7db6e7721887495b289"}
