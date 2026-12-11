@@ -1,21 +1,21 @@
 {
  "date": "2026-12-11",
- "stamp": "2026-12-11 14:30 UTC",
+ "stamp": "2026-12-11 16:00 UTC",
  "universe": 63,
  "scanned": 63,
- "vix": 26.1299991607666,
+ "vix": 24.25,
  "vix5": [
   23.260000228881836,
   21.829999923706055,
   20.729999542236328,
   26.229999542236328,
-  26.1299991607666
+  24.25
  ],
  "vix_hi10": 26.229999542236328,
- "qqq": 632.5999755859375,
- "qdd": -16.72590396366975,
- "regime": "HIGH",
- "advice": "Everything live. Size up longs. Setup S works here.",
+ "qqq": 640.4500122070312,
+ "qdd": -15.69254207827261,
+ "regime": "ELEVATED",
+ "advice": "Setup F yes. Do NOT short \u2014 worst zone (\u22122.89pp).",
  "peaked": true,
  "falling": false,
  "vix_fires": false,
@@ -23,60 +23,68 @@
  "F": [],
  "D": [
   {
-   "sym": "ZS",
-   "px": 260.010009765625,
-   "dd": 16.012009482747825,
-   "rsi": 55.3057481682097,
-   "up": 19.064641723341104
-  },
-  {
    "sym": "IBM",
-   "px": 280.1510009765625,
-   "dd": 15.733920418386226,
-   "rsi": 66.93578200492715,
-   "up": 18.671712860626833
+   "px": 276.82000732421875,
+   "dd": 16.73584357845279,
+   "rsi": 64.77918787410178,
+   "up": 20.099697514165715
   },
   {
-   "sym": "PANW",
-   "px": 438.1400146484375,
-   "dd": 8.95602536375807,
-   "rsi": 61.30609326554417,
-   "up": 9.837032488466235
+   "sym": "ZS",
+   "px": 264.6650085449219,
+   "dd": 14.508359705241858,
+   "rsi": 56.88447382721438,
+   "up": 16.97050103989106
+  },
+  {
+   "sym": "SHOP",
+   "px": 156.22000122070312,
+   "dd": 13.633349732650634,
+   "rsi": 58.022650836743445,
+   "up": 15.785433023566831
+  },
+  {
+   "sym": "META",
+   "px": 679.6699829101562,
+   "dd": 12.84271030153552,
+   "rsi": 61.07347522809225,
+   "up": 14.735095992506263
   },
   {
    "sym": "SG",
-   "px": 13.460000038146973,
-   "dd": 7.108348856044932,
-   "rsi": 58.36384692874461,
-   "up": 7.652301114799931
+   "px": 13.654999732971191,
+   "dd": 5.76259524731888,
+   "rsi": 59.67511924236597,
+   "up": 6.1149765981378446
+  },
+  {
+   "sym": "PANW",
+   "px": 453.8324890136719,
+   "dd": 5.695183645763735,
+   "rsi": 64.39682346834013,
+   "up": 6.039122778598038
   },
   {
    "sym": "U",
-   "px": 52.650001525878906,
-   "dd": 6.333388394551953,
-   "rsi": 58.7390725187148,
-   "up": 6.761628595288682
+   "px": 53.11000061035156,
+   "dd": 5.515030287515932,
+   "rsi": 59.71484933757367,
+   "up": 5.836939255310192
   }
  ],
  "C": [],
  "S": [
   {
-   "sym": "ADBE",
-   "px": 204.02000427246094,
-   "lo20": 206.64999389648438,
-   "below": -1.272678297460228
-  },
-  {
    "sym": "NOW",
-   "px": 79.08000183105469,
+   "px": 77.79979705810547,
    "lo20": 79.79000091552734,
-   "below": -0.8898346613936292
+   "below": -2.494302336866594
   },
   {
    "sym": "HAL",
-   "px": 28.969999313354492,
+   "px": 28.545000076293945,
    "lo20": 30.18000030517578,
-   "below": -4.009280913140934
+   "below": -5.417495733429256
   }
  ],
  "blocked": [
@@ -266,10 +274,10 @@
   {
    "sym": "XLC",
    "name": "Communications",
-   "px": 110.13999938964844,
-   "gap": -2.0407805033376247,
+   "px": 111.11000061035156,
+   "gap": -2.0148838808208724,
    "up": false,
-   "rel": 8.864649509968947,
+   "rel": 9.122149161870608,
    "rank": 1,
    "d_week": 0,
    "d_month": 8,
@@ -346,10 +354,10 @@
   {
    "sym": "XLP",
    "name": "Staples",
-   "px": 90.125,
-   "gap": 4.254666307603117,
+   "px": 90.3949966430664,
+   "gap": 4.2637485799409625,
    "up": true,
-   "rel": 5.9977248846645015,
+   "rel": 5.657277037714836,
    "rank": 2,
    "d_week": 1,
    "d_month": 3,
@@ -421,94 +429,17 @@
    "churn": "7 of 9"
   },
   {
-   "sym": "XLU",
-   "name": "Utilities",
-   "px": 43.119998931884766,
-   "gap": -0.5940611138175678,
-   "up": false,
-   "rel": 5.849154923223566,
-   "rank": 3,
-   "d_week": -1,
-   "d_month": 4,
-   "track": [
-    3,
-    2,
-    5,
-    2,
-    7,
-    7,
-    3,
-    3,
-    6,
-    9
-   ],
-   "hold": [
-    {
-     "sym": "NEE",
-     "name": "NextEra Energy Inc",
-     "pct": 12.99
-    },
-    {
-     "sym": "SO",
-     "name": "Southern Co",
-     "pct": 7.96
-    },
-    {
-     "sym": "DUK",
-     "name": "Duke Energy Corp",
-     "pct": 7.48
-    },
-    {
-     "sym": "CEG",
-     "name": "Constellation Energy Corp",
-     "pct": 5.79
-    },
-    {
-     "sym": "AEP",
-     "name": "American Electric Power Co Inc",
-     "pct": 5.07
-    },
-    {
-     "sym": "D",
-     "name": "Dominion Energy Inc",
-     "pct": 4.39
-    },
-    {
-     "sym": "SRE",
-     "name": "Sempra",
-     "pct": 3.78
-    },
-    {
-     "sym": "XEL",
-     "name": "Xcel Energy Inc",
-     "pct": 3.7
-    },
-    {
-     "sym": "ETR",
-     "name": "Entergy Corp",
-     "pct": 3.69
-    },
-    {
-     "sym": "EXC",
-     "name": "Exelon Corp",
-     "pct": 3.47
-    }
-   ],
-   "ours": [],
-   "churn": "7 of 9"
-  },
-  {
    "sym": "XLRE",
    "name": "Real Estate",
-   "px": 43.5099983215332,
-   "gap": 0.42199783604339736,
+   "px": 43.915000915527344,
+   "gap": 0.44933656983725534,
    "up": true,
-   "rel": 5.024528938555117,
-   "rank": 4,
-   "d_week": 2,
-   "d_month": -1,
+   "rel": 5.297122662585718,
+   "rank": 3,
+   "d_week": 3,
+   "d_month": 0,
    "track": [
-    4,
+    3,
     6,
     2,
     3,
@@ -575,77 +506,77 @@
    "churn": "7 of 9"
   },
   {
-   "sym": "XLI",
-   "name": "Industrials",
-   "px": 162.97999572753906,
-   "gap": -0.9844562685230374,
+   "sym": "XLU",
+   "name": "Utilities",
+   "px": 42.60499954223633,
+   "gap": -0.6288214707189321,
    "up": false,
-   "rel": 2.7732630821789006,
-   "rank": 5,
-   "d_week": -1,
+   "rel": 4.038206382288855,
+   "rank": 4,
+   "d_week": -2,
    "d_month": 3,
    "track": [
-    5,
     4,
-    9,
-    8,
-    8,
-    9,
-    9,
-    9,
-    8,
-    7
+    2,
+    5,
+    2,
+    7,
+    7,
+    3,
+    3,
+    6,
+    9
    ],
    "hold": [
     {
-     "sym": "GE",
-     "name": "GE Aerospace",
-     "pct": 6.49
+     "sym": "NEE",
+     "name": "NextEra Energy Inc",
+     "pct": 12.99
     },
     {
-     "sym": "RTX",
-     "name": "RTX Corp",
-     "pct": 5.06
+     "sym": "SO",
+     "name": "Southern Co",
+     "pct": 7.96
     },
     {
-     "sym": "CAT",
-     "name": "Caterpillar Inc",
-     "pct": 4.96
+     "sym": "DUK",
+     "name": "Duke Energy Corp",
+     "pct": 7.48
     },
     {
-     "sym": "GEV",
-     "name": "GE Vernova Inc",
-     "pct": 3.9
+     "sym": "CEG",
+     "name": "Constellation Energy Corp",
+     "pct": 5.79
     },
     {
-     "sym": "UNP",
-     "name": "Union Pacific Corp",
-     "pct": 3.35
+     "sym": "AEP",
+     "name": "American Electric Power Co Inc",
+     "pct": 5.07
     },
     {
-     "sym": "DE",
-     "name": "Deere & Co",
-     "pct": 3.12
+     "sym": "D",
+     "name": "Dominion Energy Inc",
+     "pct": 4.39
     },
     {
-     "sym": "BA",
-     "name": "Boeing Co",
-     "pct": 2.55
+     "sym": "SRE",
+     "name": "Sempra",
+     "pct": 3.78
     },
     {
-     "sym": "UBER",
-     "name": "Uber Technologies Inc",
-     "pct": 2.54
+     "sym": "XEL",
+     "name": "Xcel Energy Inc",
+     "pct": 3.7
     },
     {
-     "sym": "ETN",
-     "name": "Eaton Corp PLC",
-     "pct": 2.42
+     "sym": "ETR",
+     "name": "Entergy Corp",
+     "pct": 3.69
     },
     {
-     "sym": "ADP",
-     "name": "Automatic Data Processing Inc",
-     "pct": 2.36
+     "sym": "EXC",
+     "name": "Exelon Corp",
+     "pct": 3.47
     }
    ],
    "ours": [],
@@ -654,15 +585,15 @@
   {
    "sym": "XLY",
    "name": "Consumer Disc",
-   "px": 115.2699966430664,
-   "gap": 0.8469614666267944,
+   "px": 116.48500061035156,
+   "gap": 0.8775649658843587,
    "up": true,
-   "rel": 2.7189362292198482,
-   "rank": 6,
-   "d_week": 1,
-   "d_month": -5,
+   "rel": 3.0874672620010757,
+   "rank": 5,
+   "d_week": 2,
+   "d_month": -4,
    "track": [
-    6,
+    5,
     7,
     4,
     4,
@@ -732,12 +663,89 @@
    "churn": "7 of 9"
   },
   {
+   "sym": "XLI",
+   "name": "Industrials",
+   "px": 164.41000366210938,
+   "gap": -0.9596701801505847,
+   "up": false,
+   "rel": 2.973984276247288,
+   "rank": 6,
+   "d_week": -2,
+   "d_month": 2,
+   "track": [
+    6,
+    4,
+    9,
+    8,
+    8,
+    9,
+    9,
+    9,
+    8,
+    7
+   ],
+   "hold": [
+    {
+     "sym": "GE",
+     "name": "GE Aerospace",
+     "pct": 6.49
+    },
+    {
+     "sym": "RTX",
+     "name": "RTX Corp",
+     "pct": 5.06
+    },
+    {
+     "sym": "CAT",
+     "name": "Caterpillar Inc",
+     "pct": 4.96
+    },
+    {
+     "sym": "GEV",
+     "name": "GE Vernova Inc",
+     "pct": 3.9
+    },
+    {
+     "sym": "UNP",
+     "name": "Union Pacific Corp",
+     "pct": 3.35
+    },
+    {
+     "sym": "DE",
+     "name": "Deere & Co",
+     "pct": 3.12
+    },
+    {
+     "sym": "BA",
+     "name": "Boeing Co",
+     "pct": 2.55
+    },
+    {
+     "sym": "UBER",
+     "name": "Uber Technologies Inc",
+     "pct": 2.54
+    },
+    {
+     "sym": "ETN",
+     "name": "Eaton Corp PLC",
+     "pct": 2.42
+    },
+    {
+     "sym": "ADP",
+     "name": "Automatic Data Processing Inc",
+     "pct": 2.36
+    }
+   ],
+   "ours": [],
+   "churn": "7 of 9"
+  },
+  {
    "sym": "XLV",
    "name": "Health Care",
-   "px": 179.7100067138672,
-   "gap": 8.016437477801631,
+   "px": 180.9499969482422,
+   "gap": 8.037597938624241,
    "up": true,
-   "rel": 2.556423266277885,
+   "rel": 2.576988889528631,
    "rank": 7,
    "d_week": 1,
    "d_month": -5,
@@ -819,10 +827,10 @@
   {
    "sym": "XLB",
    "name": "Materials",
-   "px": 50.08000183105469,
-   "gap": 1.4117489163606,
+   "px": 50.34000015258789,
+   "gap": 1.4267278187691357,
    "up": true,
-   "rel": 1.9015260735844586,
+   "rel": 1.7562164035657912,
    "rank": 8,
    "d_week": 1,
    "d_month": -2,
@@ -894,17 +902,94 @@
    "churn": "7 of 9"
   },
   {
-   "sym": "XLE",
-   "name": "Energy",
-   "px": 59.470001220703125,
-   "gap": 5.934078503541551,
+   "sym": "XLF",
+   "name": "Financials",
+   "px": 54.845001220703125,
+   "gap": 2.356867240311522,
    "up": true,
-   "rel": 1.2922725702830928,
+   "rel": 0.3551742718111317,
    "rank": 9,
-   "d_week": -4,
-   "d_month": 1,
+   "d_week": 1,
+   "d_month": -5,
    "track": [
     9,
+    10,
+    7,
+    5,
+    4,
+    4,
+    7,
+    6,
+    10,
+    10
+   ],
+   "hold": [
+    {
+     "sym": "BRK-B",
+     "name": "Berkshire Hathaway Inc Class B",
+     "pct": 13.35
+    },
+    {
+     "sym": "JPM",
+     "name": "JPMorgan Chase & Co",
+     "pct": 10.7
+    },
+    {
+     "sym": "V",
+     "name": "Visa Inc Class A",
+     "pct": 9.12
+    },
+    {
+     "sym": "MA",
+     "name": "Mastercard Inc Class A",
+     "pct": 6.7
+    },
+    {
+     "sym": "BAC",
+     "name": "Bank of America Corp",
+     "pct": 3.95
+    },
+    {
+     "sym": "WFC",
+     "name": "Wells Fargo & Co",
+     "pct": 3.07
+    },
+    {
+     "sym": "GS",
+     "name": "The Goldman Sachs Group Inc",
+     "pct": 3.02
+    },
+    {
+     "sym": "MS",
+     "name": "Morgan Stanley",
+     "pct": 2.57
+    },
+    {
+     "sym": "C",
+     "name": "Citigroup Inc",
+     "pct": 2.45
+    },
+    {
+     "sym": "BLK",
+     "name": "BlackRock Inc",
+     "pct": 2.09
+    }
+   ],
+   "ours": [],
+   "churn": "7 of 9"
+  },
+  {
+   "sym": "XLE",
+   "name": "Energy",
+   "px": 58.970001220703125,
+   "gap": 5.910030936617705,
+   "up": true,
+   "rel": -0.13243181634456924,
+   "rank": 10,
+   "d_week": -5,
+   "d_month": 0,
+   "track": [
+    10,
     5,
     10,
     10,
@@ -976,89 +1061,12 @@
    "churn": "7 of 9"
   },
   {
-   "sym": "XLF",
-   "name": "Financials",
-   "px": 54.470001220703125,
-   "gap": 2.3370867120846794,
-   "up": true,
-   "rel": 0.3512574736897589,
-   "rank": 10,
-   "d_week": 0,
-   "d_month": -6,
-   "track": [
-    10,
-    10,
-    7,
-    5,
-    4,
-    4,
-    7,
-    6,
-    10,
-    10
-   ],
-   "hold": [
-    {
-     "sym": "BRK-B",
-     "name": "Berkshire Hathaway Inc Class B",
-     "pct": 13.35
-    },
-    {
-     "sym": "JPM",
-     "name": "JPMorgan Chase & Co",
-     "pct": 10.7
-    },
-    {
-     "sym": "V",
-     "name": "Visa Inc Class A",
-     "pct": 9.12
-    },
-    {
-     "sym": "MA",
-     "name": "Mastercard Inc Class A",
-     "pct": 6.7
-    },
-    {
-     "sym": "BAC",
-     "name": "Bank of America Corp",
-     "pct": 3.95
-    },
-    {
-     "sym": "WFC",
-     "name": "Wells Fargo & Co",
-     "pct": 3.07
-    },
-    {
-     "sym": "GS",
-     "name": "The Goldman Sachs Group Inc",
-     "pct": 3.02
-    },
-    {
-     "sym": "MS",
-     "name": "Morgan Stanley",
-     "pct": 2.57
-    },
-    {
-     "sym": "C",
-     "name": "Citigroup Inc",
-     "pct": 2.45
-    },
-    {
-     "sym": "BLK",
-     "name": "BlackRock Inc",
-     "pct": 2.09
-    }
-   ],
-   "ours": [],
-   "churn": "7 of 9"
-  },
-  {
    "sym": "XLK",
    "name": "Technology",
-   "px": 154.27000427246094,
-   "gap": -0.0026873324620257932,
-   "up": false,
-   "rel": -4.075535199539948,
+   "px": 155.72999572753906,
+   "gap": 0.022341203568809753,
+   "up": true,
+   "rel": -3.8738795759736377,
    "rank": 11,
    "d_week": 0,
    "d_month": 0,
@@ -1151,14 +1159,14 @@
    "kills": "A close under $5.67, the 2026 low. Below that the recovery case is gone.",
    "odds": null,
    "days": 406,
-   "now": 13.460000038146973,
+   "now": 13.654999732971191,
    "target": 17.6,
    "cost": 459.99999999999994,
    "be": 7.6,
    "loss": -459.99999999999994,
    "profit": 1000.0000000000002,
    "ret": 217.39130434782618,
-   "move": 30.757800520949917,
+   "move": 28.890518814901633,
    "strike": 3,
    "expiry": "2028-01-21",
    "n": 1,
@@ -1173,14 +1181,14 @@
    "kills": "Nothing. No stop, by design \u2014 six tests say stops make this worse.",
    "odds": 83,
    "days": null,
-   "now": 79.08000183105469,
+   "now": 77.79979705810547,
    "target": 194.73,
    "cost": 557.16,
    "be": 139.29,
    "loss": null,
    "profit": 221.76,
    "ret": 39.80185225069999,
-   "move": 146.2443038582854,
+   "move": 150.29628271981758,
    "strike": null,
    "expiry": null,
    "n": 4,
@@ -1195,14 +1203,14 @@
    "kills": "A close under $4.71, the 2026 low. The halfway state would become all-trends-down, which hits 39%.",
    "odds": null,
    "days": 406,
-   "now": 5.260000228881836,
+   "now": 5.408999919891357,
    "target": 12.34,
    "cost": 468.0,
    "be": 7.34,
    "loss": -468.0,
    "profit": 1000.0,
    "ret": 213.67521367521368,
-   "move": 134.60075024793716,
+   "move": 128.13829141723957,
    "strike": 5,
    "expiry": "2028-01-21",
    "n": 2,
@@ -1259,9 +1267,9 @@
  "weekly": [
   {
    "sym": "IBM",
-   "px": 279.75,
-   "gap": 2.4165351297220097,
-   "dd": 15.854536729181223,
+   "px": 276.7699890136719,
+   "gap": 2.3162538836751425,
+   "dd": 16.75088848966991,
    "hi": 332.4599914550781,
    "up": true,
    "state": "crossed",
@@ -1269,9 +1277,9 @@
   },
   {
    "sym": "CSCO",
-   "px": 115.48500061035156,
-   "gap": 1.5788969340653942,
-   "dd": 11.417500241106904,
+   "px": 117.3301010131836,
+   "gap": 1.7385335742286498,
+   "dd": 10.002220290245889,
    "hi": 130.3699951171875,
    "up": true,
    "state": "crossed",
@@ -1279,9 +1287,9 @@
   },
   {
    "sym": "META",
-   "px": 672.4099731445312,
-   "gap": 0.7779396055903487,
-   "dd": 13.773695618331395,
+   "px": 680.47998046875,
+   "gap": 0.9078256665102057,
+   "dd": 12.738840491709391,
    "hi": 779.8200073242188,
    "up": true,
    "state": "crossed",
@@ -1289,9 +1297,9 @@
   },
   {
    "sym": "AMD",
-   "px": 406.25,
-   "gap": -0.6194777471122366,
-   "dd": 38.30863330636808,
+   "px": 414.25,
+   "gap": -0.3809805492712442,
+   "dd": 37.0937879314781,
    "hi": 658.52001953125,
    "up": false,
    "state": "near",
@@ -1299,9 +1307,9 @@
   },
   {
    "sym": "TSLA",
-   "px": 345.5,
-   "gap": -1.257320803437279,
-   "dd": 30.737924884163448,
+   "px": 345.5899963378906,
+   "gap": -1.2539386749091745,
+   "dd": 30.719883399025594,
    "hi": 498.8299865722656,
    "up": true,
    "state": "near",
@@ -1309,9 +1317,9 @@
   },
   {
    "sym": "OXY",
-   "px": 50.3650016784668,
-   "gap": -1.7000797361286908,
-   "dd": 25.329868113834873,
+   "px": 50.029998779296875,
+   "gap": -1.7900094688168309,
+   "dd": 25.82653663025747,
    "hi": 67.44999694824219,
    "up": false,
    "state": "near",
@@ -1319,9 +1327,9 @@
   },
   {
    "sym": "DVN",
-   "px": 41.47999954223633,
-   "gap": -1.9852906690931922,
-   "dd": 21.305254671393968,
+   "px": 41.43000030517578,
+   "gap": -2.001843030383064,
+   "dd": 21.400111886208972,
    "hi": 52.709999084472656,
    "up": false,
    "state": "near",
@@ -1329,9 +1337,9 @@
   },
   {
    "sym": "SLB",
-   "px": 45.029998779296875,
-   "gap": -2.753619294552362,
-   "dd": 25.521006514766086,
+   "px": 44.959999084472656,
+   "gap": -2.776169635314216,
+   "dd": 25.636785039218946,
    "hi": 60.459999084472656,
    "up": false,
    "state": "near",
@@ -1339,9 +1347,9 @@
   },
   {
    "sym": "MU",
-   "px": 725.7000122070312,
-   "gap": -4.046575974025604,
-   "dd": 42.17529783210906,
+   "px": 752.7349243164062,
+   "gap": -3.4799437097916863,
+   "dd": 40.02112156841384,
    "hi": 1255.0,
    "up": false,
    "state": "near",
@@ -1349,50 +1357,60 @@
   },
   {
    "sym": "QCOM",
-   "px": 153.4398956298828,
-   "gap": -4.056224655851323,
-   "dd": 40.96649442019833,
+   "px": 154.11000061035156,
+   "gap": -3.987581704186953,
+   "dd": 40.70868242194871,
    "hi": 259.9200134277344,
    "up": false,
    "state": "near",
    "band": true
   },
   {
-   "sym": "HAL",
-   "px": 29.06999969482422,
-   "gap": -5.200220089843185,
-   "dd": 33.31039322536372,
-   "hi": 43.59000015258789,
-   "up": false,
-   "state": "near",
-   "band": true
-  },
-  {
-   "sym": "DELL",
-   "px": 304.0,
-   "gap": -5.493583214864672,
-   "dd": 48.95131987459869,
-   "hi": 595.510009765625,
-   "up": false,
-   "state": "near",
-   "band": false
-  },
-  {
    "sym": "AVGO",
-   "px": 331.3999938964844,
-   "gap": -5.602773872782605,
-   "dd": 33.0505062835385,
+   "px": 344.69000244140625,
+   "gap": -4.93447644785253,
+   "dd": 30.36565607244318,
    "hi": 495.0,
    "up": false,
    "state": "near",
    "band": true
   },
   {
+   "sym": "DELL",
+   "px": 306.4549865722656,
+   "gap": -5.355604812398658,
+   "dd": 48.53907045275743,
+   "hi": 595.510009765625,
+   "up": false,
+   "state": "near",
+   "band": false
+  },
+  {
+   "sym": "HAL",
+   "px": 28.56999969482422,
+   "gap": -5.496517351818702,
+   "dd": 34.45744529751269,
+   "hi": 43.59000015258789,
+   "up": false,
+   "state": "near",
+   "band": true
+  },
+  {
    "sym": "CRM",
-   "px": 166.56500244140625,
-   "gap": -5.826625447324747,
-   "dd": 38.105231500864804,
+   "px": 167.85000610351562,
+   "gap": -5.69221620718493,
+   "dd": 37.62773020694936,
    "hi": 269.1099853515625,
+   "up": false,
+   "state": "near",
+   "band": true
+  },
+  {
+   "sym": "F",
+   "px": 11.755000114440918,
+   "gap": -5.884312573374332,
+   "dd": 33.88639111094043,
+   "hi": 17.780000686645508,
    "up": false,
    "state": "near",
    "band": true
@@ -1418,98 +1436,106 @@
  },
  "market": {
   "events": [],
-  "QQQ": 0.35883654758139816,
-  "QQQ_px": 634.87,
-  "QQQ_chg": 2.269999999999982,
-  "SPY": 0.07815608480645775,
-  "SPY_px": 704.27,
-  "SPY_chg": 0.5499999999999545,
-  "USO": -5.311812179016884,
-  "USO_px": 129.06,
-  "USO_chg": -7.240000000000009,
-  "NQ=F": 0.1931577935806228,
-  "NQ=F_px": 26065.25,
-  "NQ=F_chg": 50.25,
-  "CL=F": -5.774630692223159,
-  "CL=F_px": 77.18,
-  "CL=F_chg": -4.72999999999999,
-  "^TNX": -0.9738283627510613,
-  "^TNX_px": 4.881,
-  "^TNX_chg": -0.04800000000000004,
-  "^VIX": -0.3812428516965394,
-  "^VIX_px": 26.13,
-  "^VIX_chg": -0.10000000000000142,
+  "QQQ": 1.3041416376857518,
+  "QQQ_px": 640.85,
+  "QQQ_chg": 8.25,
+  "SPY": 0.6936744847192644,
+  "SPY_px": 708.38,
+  "SPY_chg": 4.8799999999999955,
+  "USO": -5.391329861365824,
+  "USO_px": 128.98,
+  "USO_chg": -7.350000000000023,
+  "NQ=F": 0.8658466269459986,
+  "NQ=F_px": 26240.25,
+  "NQ=F_chg": 225.25,
+  "CL=F": -6.385056769625185,
+  "CL=F_px": 76.68,
+  "CL=F_chg": -5.22999999999999,
+  "^TNX": -1.2578616352201366,
+  "^TNX_px": 4.867,
+  "^TNX_chg": -0.06200000000000028,
+  "^VIX": -8.044224170796799,
+  "^VIX_px": 24.12,
+  "^VIX_chg": -2.1099999999999994,
   "exp_by": "Fri",
-  "QQQ_exp": 8.31,
-  "SPY_exp": 6.885,
+  "QQQ_exp": 5.225,
+  "SPY_exp": 4.470000000000001,
   "fut": [
    [
     "S&P",
-    7050.25,
-    0.14204041049679095,
+    7083.25,
+    0.6107737651361855,
     true
    ],
    [
     "Nasdaq",
-    26062.25,
-    0.4954933243360493,
+    26247.75,
+    1.2107774618017153,
     true
    ],
    [
     "Dow",
-    49136.0,
-    0.04683077800176072,
+    49355.0,
+    0.4927412294097211,
     true
    ],
    [
     "Russell",
-    2652.699951171875,
-    0.1434576227196338,
+    2666.0,
+    0.645554693898398,
     true
    ],
    [
     "Oil",
-    77.18000030517578,
-    -5.149320757006182,
+    76.69999694824219,
+    -5.739222859416715,
     true
    ],
    [
     "Gold",
-    3751.0,
-    1.2306390364885234,
+    3716.5,
+    0.2995654436442674,
     true
    ]
   ],
   "QQQ_pre": [
-   635.465,
-   635.4650268554688
+   640.68,
+   640.6799926757812
   ],
   "SPY_pre": [
-   704.53,
-   704.530029296875
+   708.17,
+   708.1699829101562
   ],
   "USO_pre": [
-   129.22,
-   129.22000122070312
+   128.93,
+   128.92999267578125
+  ],
+  "^VIX_pre": [
+   26.23,
+   24.110000610351562
   ],
   "heads": [],
   "tnx_since": "2023",
   "movers": [
    [
-    "BE",
-    -0.36048688663153916
+    "META",
+    4.67088964183604
    ],
    [
-    "BAC",
-    -0.15445652095229523
+    "AMZN",
+    2.2649980695241156
+   ],
+   [
+    "BE",
+    -1.9965564269705638
    ]
   ]
  },
  "playbook": {
   "rule_a": {
-   "spx": 7053.89013671875,
-   "sma200": 7373.989562988281,
-   "gap": -4.340925947009511,
+   "spx": 7093.259765625,
+   "sma200": 7374.186411132812,
+   "gap": -3.8095951179603627,
    "above": false,
    "streak": 6,
    "invested": true,
@@ -1587,11 +1613,11 @@
    "OpenAI": null
   },
   "ipo_fired": "2026-06-11",
-  "qqq": 632.5999755859375,
+  "qqq": 640.4500122070312,
   "qqq_hi": 759.6599731445312,
-  "qqq_off": -16.7,
+  "qqq_off": -15.7,
   "qqq_hit": false,
-  "vix": 26.1299991607666,
+  "vix": 24.25,
   "vix_buy": false,
   "vix_max": 28.29,
   "vix3": [
@@ -1952,8 +1978,8 @@
     -16.5
    ],
    [
-    "2026-12-10",
-    -16.5
+    "2026-12-11",
+    -15.5
    ]
   ],
   "gap_alerts": [],
@@ -2461,12 +2487,12 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -27.434375615741146,
+   "pl_pct": -26.54530243846487,
    "note": "paper",
-   "now": 59.9900016784668,
-   "to_target": 111.21853051303066,
+   "now": 60.724998474121094,
+   "to_target": 108.66200606657807,
    "progress": 0,
-   "sessions": 68,
+   "sessions": 69,
    "armed": false
   },
   {
@@ -2484,11 +2510,11 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 19.360487826067274,
+   "pl_pct": 17.941292371104222,
    "note": "paper",
-   "now": 280.1510009765625,
-   "to_target": 18.67171591073975,
-   "progress": 0.4648695752078006,
+   "now": 276.82000732421875,
+   "to_target": 20.099700600980853,
+   "progress": 0.4307929138027494,
    "sessions": 69,
    "armed": false
   },
@@ -2507,12 +2533,12 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -9.65953531691417,
+   "pl_pct": -3.203045911999358,
    "note": "paper",
-   "now": 322.6600036621094,
-   "to_target": 53.41225884270604,
+   "now": 345.7200012207031,
+   "to_target": 43.17945107376027,
    "progress": 0,
-   "sessions": 68,
+   "sessions": 69,
    "armed": false
   },
   {
@@ -2530,12 +2556,12 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -19.60660830102666,
+   "pl_pct": -19.838587320129754,
    "note": "paper",
-   "now": 166.35000610351562,
-   "to_target": 50.19536569450098,
+   "now": 165.8699951171875,
+   "to_target": 50.630015888937876,
    "progress": 0,
-   "sessions": 68,
+   "sessions": 69,
    "armed": false
   },
   {
@@ -2553,10 +2579,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -35.19226474925714,
+   "pl_pct": -36.25640043508146,
    "note": "fires Setup C AND F. NOT in the tested universe, +386% on the year \u2014 untested situation",
-   "now": 179.66000366210938,
-   "to_target": 95.52487634401933,
+   "now": 176.7100067138672,
+   "to_target": 98.78896873610583,
    "progress": 0,
    "sessions": 67,
    "armed": false
@@ -2576,10 +2602,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -42.47485938298961,
+   "pl_pct": -41.980567725366726,
    "note": "matches the backtest profile: real pullback, +62% revenue",
-   "now": 67.5,
-   "to_target": 127.94074074074078,
+   "now": 68.08000183105469,
+   "to_target": 125.99881883348716,
    "progress": 0,
    "sessions": 67,
    "armed": false
@@ -2599,12 +2625,12 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -29.04144727058465,
+   "pl_pct": -24.674083029427972,
    "note": "+200% revenue. EARNINGS 2026-09-30, 22 days out",
-   "now": 709.77001953125,
-   "to_target": 76.81783753402738,
+   "now": 753.4550170898438,
+   "to_target": 66.56601542681754,
    "progress": 0,
-   "sessions": 66,
+   "sessions": 67,
    "armed": false
   },
   {
@@ -2622,11 +2648,11 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 10.078303872605577,
+   "pl_pct": 16.495153781284966,
    "note": "+46% revenue. Option already held in both option books",
-   "now": 147.61500549316406,
-   "to_target": 23.422411828204748,
-   "progress": 0.28103567255487766,
+   "now": 156.22000122070312,
+   "to_target": 16.623990895126937,
+   "progress": 0.4599709133022069,
    "sessions": 67,
    "armed": false
   },
@@ -2645,9 +2671,9 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 71.3495996950057,
+   "pl_pct": 73.04613038505528,
    "note": "",
-   "now": 44.94499999999999,
+   "now": 45.39,
    "spot": 82.77999877929688,
    "intrinsic": 45.279998779296875,
    "dte": 35,
@@ -2670,15 +2696,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -92.15323645970938,
+   "pl_pct": -92.33817701453104,
    "note": "",
-   "now": 2.9699999999999998,
-   "spot": 166.35000610351562,
+   "now": 2.9,
+   "spot": 165.8699951171875,
    "intrinsic": 0.0,
    "dte": 7,
-   "sessions": 67,
+   "sessions": 68,
    "mark": "alpaca",
-   "iv": 0.486
+   "iv": 0.4991
   },
   {
    "id": "2026-09-11-QCOM-sh",
@@ -2695,12 +2721,12 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -17.219585600115927,
+   "pl_pct": -16.03747623096775,
    "note": "Setup C fired (cross+regime+breakout). Breadth 73% fails the <65% filter. VIX 15.7 CALM. Revenue only +4%, fails F. Chart signal only.",
-   "now": 151.9600067138672,
-   "to_target": 71.04500428814531,
+   "now": 154.1300048828125,
+   "to_target": 68.63685964171695,
    "progress": 0,
-   "sessions": 63,
+   "sessions": 64,
    "armed": false
   },
   {
@@ -2718,10 +2744,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -44.01812131455848,
+   "pl_pct": -44.924396815725984,
    "note": "Setup F complete: 27.5% below high, revenue +29.4%, and the 50 EMA crossed the 200 TODAY (125.13 vs 124.96) after weeks in the halfway state. That cross is the 88%-win entry from halfway.md. The cross is thin \u2014 0.17 points.",
-   "now": 79.08000183105469,
-   "to_target": 146.2443038582854,
+   "now": 77.79979705810547,
+   "to_target": 150.29628271981758,
    "progress": 0,
    "sessions": 61,
    "armed": false
@@ -2741,15 +2767,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -100.0,
+   "pl_pct": -95.89319940694136,
    "note": "The same signal bought the way Arrington prefers: $176C Dec-18 at $5.95, the only call under $600. 100% time value, needs +29.4%. Paired with the NOW share trade opened the same day so the two structures can be compared on one signal.",
-   "now": 0.0,
-   "spot": 79.08000183105469,
+   "now": 0.24435463528698897,
+   "spot": 77.79979705810547,
    "intrinsic": 0.0,
    "dte": 7,
    "sessions": 61,
    "mark": "iv",
-   "iv": 0.7661897462487111
+   "iv": 2.7363
   },
   {
    "id": "2026-09-23-NOW-auto",
@@ -2766,10 +2792,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -43.76333250529464,
+   "pl_pct": -44.67373271362148,
    "note": "Paper bot. Setup F fired; 4 shares at market, GTC sell at the target.",
-   "now": 79.08000183105469,
-   "to_target": 146.2443038582854,
+   "now": 77.79979705810547,
+   "to_target": 150.29628271981758,
    "progress": 0,
    "sessions": 56,
    "armed": false
@@ -2789,10 +2815,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -34.6738405708278,
+   "pl_pct": -35.74648872305025,
    "note": "Paper bot. Setup F fired; 2 shares at market, GTC sell at the target.",
-   "now": 179.66000366210938,
-   "to_target": 95.52487634401933,
+   "now": 176.7100067138672,
+   "to_target": 98.78896873610583,
    "progress": 0,
    "sessions": 56,
    "armed": false
@@ -2812,10 +2838,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -44.83491337038248,
+   "pl_pct": -44.36090075919034,
    "note": "Paper bot. Setup F fired; 4 shares at market, GTC sell at the target.",
-   "now": 67.5,
-   "to_target": 127.94074074074078,
+   "now": 68.08000183105469,
+   "to_target": 125.99881883348716,
    "progress": 0,
    "sessions": 55,
    "armed": false
@@ -2835,11 +2861,11 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 3.5458792741049905,
+   "pl_pct": 9.581931271536991,
    "note": "Paper bot. Setup F fired; 4 shares at market, GTC sell at the target.",
-   "now": 147.61500549316406,
-   "to_target": 23.422411828204748,
-   "progress": 0.12755502127590362,
+   "now": 156.22000122070312,
+   "to_target": 16.623990895126937,
+   "progress": 0.3446883982009368,
    "sessions": 55,
    "armed": false
   },
@@ -2858,10 +2884,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -42.741291846314766,
+   "pl_pct": -43.66823759459455,
    "note": "REAL. 1 share of NOW on the Setup F fire, target the prior high $194.73, no stop. Fill $138.11 per Schwab. PLAN 10-08: stop = NOW closes under $126.75 (20-day low, at the 200-day) -> sell (-8%). Close over $149.60 = breakout; at the $192.97 target the stop moves up to it.",
-   "now": 79.08000183105469,
-   "to_target": 146.2443038582854,
+   "now": 77.79979705810547,
+   "to_target": 150.29628271981758,
    "progress": 0,
    "sessions": 55,
    "armed": false
@@ -2881,9 +2907,9 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 93.93136095073874,
+   "pl_pct": 96.74091192362609,
    "note": "REAL. Held in Schwab; opened before it was logged here (date unknown). Entry = Schwab cost basis. No setup recorded. PLAN 10-08: protect the gain -- SG closes under $7.96 (30-day EMA) -> sell half (locks ~+15%); under $6.61 (20-day low) -> sell the rest. New 1-year high $10.63 -> sell a quarter (SG is ~25% of the account, over the 7% rule).",
-   "now": 13.460000038146973,
+   "now": 13.654999732971191,
    "to_target": null,
    "progress": 0,
    "sessions": 54,
@@ -2904,15 +2930,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 127.41914701713695,
+   "pl_pct": 133.21736889576084,
    "note": "REAL. Held in Schwab; opened before it was logged here (date unknown). Entry = Schwab cost basis. No setup recorded. PLAN 10-08: same SG levels; long-dated and in the money, so hold unless SG closes under $6.61.",
-   "now": 10.59,
-   "spot": 13.460000038146973,
-   "intrinsic": 10.460000038146973,
+   "now": 10.86,
+   "spot": 13.654999732971191,
+   "intrinsic": 10.654999732971191,
    "dte": 406,
    "sessions": 54,
    "mark": "alpaca",
-   "iv": 0.6401348404753437
+   "iv": 0.8266
   },
   {
    "id": "2026-09-26-SNAP-5c-real",
@@ -2929,15 +2955,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -30.537799369300267,
+   "pl_pct": -26.27631466803034,
    "note": "REAL. Held in Schwab; opened before it was logged here (date unknown). Entry = Schwab cost basis. No setup recorded. PLAN 10-08: SNAP closes under $5.18 (20-day low) -> sell one of the two; under $4.28 (60-day low) -> sell the other. Over $6.07 = breakout, hold.",
-   "now": 1.63,
-   "spot": 5.260000228881836,
-   "intrinsic": 0.26000022888183594,
+   "now": 1.73,
+   "spot": 5.408999919891357,
+   "intrinsic": 0.4089999198913574,
    "dte": 406,
    "sessions": 54,
    "mark": "alpaca",
-   "iv": 0.6662
+   "iv": 0.6645
   },
   {
    "id": "2026-09-28-NOW-leap",
@@ -2954,15 +2980,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -72.26455026455027,
+   "pl_pct": -73.3862433862434,
    "note": "F LEAPS. 1x $135C 2028-12-15 (~2 years), 7% of a $100k book. Sells when the stock reaches $192.97 or 30 days before expiry.",
-   "now": 13.105,
-   "spot": 79.08000183105469,
+   "now": 12.575,
+   "spot": 77.79979705810547,
    "intrinsic": 0.0,
    "dte": 735,
    "sessions": 53,
    "mark": "alpaca",
-   "iv": 0.5543
+   "iv": 0.5545
   },
   {
    "id": "2026-09-28-SHOP-leap",
@@ -2979,15 +3005,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 4.9813084112149575,
+   "pl_pct": 14.383177570093464,
    "note": "F LEAPS. 1x $140C 2028-12-15 (~2 years), 7% of a $100k book. Sells when the stock reaches $182.19 or 30 days before expiry.",
-   "now": 56.165,
-   "spot": 147.61500549316406,
-   "intrinsic": 7.6150054931640625,
+   "now": 61.195,
+   "spot": 156.22000122070312,
+   "intrinsic": 16.220001220703125,
    "dte": 735,
    "sessions": 53,
    "mark": "alpaca",
-   "iv": 0.6112
+   "iv": 0.5934
   },
   {
    "id": "2026-09-28-HOOD-leap",
@@ -3004,15 +3030,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -72.24999999999999,
+   "pl_pct": -71.85000000000001,
    "note": "F LEAPS. 1x $120C 2028-12-15 (~2 years), 7% of a $100k book. Sells when the stock reaches $153.86 or 30 days before expiry.",
-   "now": 13.875,
-   "spot": 67.5,
+   "now": 14.075,
+   "spot": 68.08000183105469,
    "intrinsic": 0.0,
    "dte": 735,
    "sessions": 53,
    "mark": "alpaca",
-   "iv": 0.6442
+   "iv": 0.6423
   },
   {
    "id": "2026-09-30-ZS-f",
@@ -3029,11 +3055,11 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 29.49350553594552,
+   "pl_pct": 31.81184747493495,
    "note": "Pure Setup F. 34 shares, 7% of equity. Target $336.99; no stop; floor at the target once reached; out at 252 sessions.",
-   "now": 260.010009765625,
-   "to_target": 29.60654872624533,
-   "progress": 0.4348018338151615,
+   "now": 264.6650085449219,
+   "to_target": 27.326994169991426,
+   "progress": 0.4689795047351092,
    "sessions": 51,
    "armed": false
   },
@@ -3052,15 +3078,15 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": 65.06859205776175,
+   "pl_pct": 70.24548736462096,
    "note": "F LEAPS. 1x $200C 2028-06-16 (~2 years), 7% of a $100k book. Sells when the stock reaches $336.99 or 30 days before expiry.",
-   "now": 114.31,
-   "spot": 260.010009765625,
-   "intrinsic": 60.010009765625,
+   "now": 117.89500000000001,
+   "spot": 264.6650085449219,
+   "intrinsic": 64.66500854492188,
    "dte": 553,
    "sessions": 50,
    "mark": "alpaca",
-   "iv": 0.6879
+   "iv": 0.6867
   },
   {
    "id": "2026-10-08-AVGO-f",
@@ -3077,12 +3103,12 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -13.076507634130019,
+   "pl_pct": -6.864223809077819,
    "note": "Pure Setup F. 18 shares, 7% of equity. Target $495.00; no stop; held 252 sessions, no exit at the target (paper test since 10-06).",
-   "now": 322.6600036621094,
-   "to_target": 53.41225884270604,
+   "now": 345.7200012207031,
+   "to_target": 43.17945107376027,
    "progress": 0,
-   "sessions": 44,
+   "sessions": 45,
    "armed": false
   },
   {
@@ -3100,12 +3126,12 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -28.450602869833673,
+   "pl_pct": -24.046873277233495,
    "note": "Pure Setup F. 7 shares, 7% of equity. Target $1255.00; no stop; held 252 sessions, no exit at the target (paper test since 10-06).",
-   "now": 709.77001953125,
-   "to_target": 76.81783753402738,
+   "now": 753.4550170898438,
+   "to_target": 66.56601542681754,
    "progress": 0,
-   "sessions": 42,
+   "sessions": 43,
    "armed": false
   },
   {
@@ -3123,10 +3149,10 @@
    "status": "open",
    "closed": "",
    "exit": "",
-   "pl_pct": -34.96388629347109,
+   "pl_pct": -34.09399879869234,
    "note": "Pure Setup F. 14 shares, 7% of equity. Target $595.51; no stop; held 252 sessions, no exit at the target (paper test since 10-06).",
-   "now": 301.6700134277344,
-   "to_target": 97.40443978289395,
+   "now": 305.7049865722656,
+   "to_target": 94.7989159997648,
    "progress": 0,
    "sessions": 40,
    "armed": false
@@ -4269,20 +4295,21 @@
    },
    {
     "date": "2026-12-11",
-    "vix": 26.1299991607666,
-    "regime": "HIGH",
+    "vix": 24.25,
+    "regime": "ELEVATED",
     "vix_fires": false,
     "F": [],
     "D": [
-     "ZS",
      "IBM",
-     "PANW",
+     "ZS",
+     "SHOP",
+     "META",
      "SG",
+     "PANW",
      "U"
     ],
     "C": [],
     "S": [
-     "ADBE",
      "NOW",
      "HAL"
     ]
@@ -4290,40 +4317,40 @@
   ],
   "closed": [],
   "by_setup": {
+   "E": {
+    "wins": 0,
+    "losses": 0,
+    "closed_mean": null,
+    "open_n": 5,
+    "open_mean": -6.219820521767153
+   },
    "C": {
     "wins": 0,
     "losses": 0,
     "closed_mean": null,
     "open_n": 1,
-    "open_mean": -17.219585600115927
+    "open_mean": -16.03747623096775
    },
    "F": {
     "wins": 0,
     "losses": 0,
     "closed_mean": null,
     "open_n": 19,
-    "open_mean": -27.609369943187463
+    "open_mean": -25.257986790093465
    },
    "D": {
     "wins": 0,
     "losses": 0,
     "closed_mean": null,
     "open_n": 1,
-    "open_mean": -19.60660830102666
+    "open_mean": -19.838587320129754
    },
    "none": {
     "wins": 0,
     "losses": 0,
     "closed_mean": null,
     "open_n": 3,
-    "open_mean": 63.60423619952514
-   },
-   "E": {
-    "wins": 0,
-    "losses": 0,
-    "closed_mean": null,
-    "open_n": 5,
-    "open_mean": -7.707411974258345
+    "open_mean": 67.89398871711886
    }
   },
   "produced": [
@@ -4514,17 +4541,17 @@
    },
    {
     "date": "2026-12-11",
-    "sym": "ADBE",
-    "setup": "S"
-   },
-   {
-    "date": "2026-12-11",
     "sym": "HAL",
     "setup": "S"
    },
    {
     "date": "2026-12-11",
     "sym": "IBM",
+    "setup": "D"
+   },
+   {
+    "date": "2026-12-11",
+    "sym": "META",
     "setup": "D"
    },
    {
@@ -4540,6 +4567,11 @@
    {
     "date": "2026-12-11",
     "sym": "SG",
+    "setup": "D"
+   },
+   {
+    "date": "2026-12-11",
+    "sym": "SHOP",
     "setup": "D"
    },
    {
@@ -5169,7 +5201,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     247.96,
@@ -5672,7 +5705,8 @@
     348.84,
     350.63,
     353.56,
-    348.2
+    348.2,
+    341.13
    ],
    "h": [
     250.8,
@@ -6175,7 +6209,8 @@
     352.16,
     354.7,
     353.85,
-    351.78
+    351.78,
+    342.35
    ],
    "l": [
     246.26,
@@ -6678,7 +6713,8 @@
     345.33,
     348.16,
     348.14,
-    340.87
+    340.87,
+    338.22
    ],
    "c": [
     246.49,
@@ -7181,7 +7217,8 @@
     349.46,
     354.05,
     352.27,
-    341.43
+    341.43,
+    339.58
    ],
    "v": [
     45205800,
@@ -7684,7 +7721,8 @@
     30014900,
     38081400,
     31704400,
-    40205300
+    40205300,
+    8450572
    ],
    "e10": [
     246.49,
@@ -8187,7 +8225,8 @@
     350.09,
     350.81,
     351.08,
-    349.32
+    349.32,
+    347.55
    ],
    "e30": [
     246.49,
@@ -8690,7 +8729,8 @@
     348.21,
     348.59,
     348.82,
-    348.35
+    348.35,
+    347.78
    ],
    "pat": [
     {
@@ -8733,8 +8773,8 @@
       [
        "2026-01-20",
        243.4199981689453,
-       "2026-12-10",
-       253.21685600280762,
+       "2026-12-11",
+       253.26039759318033,
        0
       ]
      ],
@@ -8754,7 +8794,7 @@
       [
        "2026-07-15",
        361.04998779296875,
-       "2026-12-10",
+       "2026-12-11",
        361.04998779296875,
        1
       ],
@@ -8793,13 +8833,13 @@
       [
        "2026-10-09",
        340.5,
-       "2026-12-10",
+       "2026-12-11",
        340.5,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": true,
       "text": "BREAKOUT $340.50 \u00b7 your Oct 16 335C: take profit vs stop (today's low / 30-day EMA)"
      }
@@ -8811,13 +8851,13 @@
       [
        "2026-10-09",
        330.4,
-       "2026-12-10",
+       "2026-12-11",
        330.4,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": false,
       "text": "BREAKDOWN $330.40 \u00b7 your Oct 16 335C: take profit vs stop (today's low / 30-day EMA)"
      }
@@ -8829,13 +8869,13 @@
       [
        "2026-11-30",
        360.83,
-       "2026-12-10",
+       "2026-12-11",
        360.83,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": true,
       "text": "BREAKOUT $360.83 \u00b7 two-path kill lines: a close over the 360.83 top ends path 1 (down); a close under 340.56 ends path 2 (up). a drawing, not a signal"
      }
@@ -8847,13 +8887,13 @@
       [
        "2026-11-30",
        340.56,
-       "2026-12-10",
+       "2026-12-11",
        340.56,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": false,
       "text": "BREAKDOWN $340.56 \u00b7 two-path kill lines: a close over the 360.83 top ends path 1 (down); a close under 340.56 ends path 2 (up). a drawing, not a signal"
      }
@@ -9270,7 +9310,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      337.99,
@@ -9682,7 +9723,8 @@
      342.51,
      343.09,
      341.73,
-     341.5
+     341.5,
+     338.97
     ],
     "h": [
      338.49,
@@ -10094,7 +10136,8 @@
      343.71,
      344.1,
      342.48,
-     341.67
+     342.35,
+     339.96
     ],
     "l": [
      333.0,
@@ -10506,7 +10549,8 @@
      342.22,
      341.45,
      340.91,
-     340.25
+     338.22,
+     338.76
     ],
     "c": [
      333.49,
@@ -10918,7 +10962,8 @@
      343.12,
      341.75,
      341.39,
-     340.3
+     339.01,
+     339.5
     ],
     "v": [
      15722541,
@@ -11330,7 +11375,8 @@
      2646522,
      2776605,
      6154666,
-     1168950
+     6788625,
+     1733246
     ],
     "e10": [
      333.49,
@@ -11742,7 +11788,8 @@
      346.71,
      345.81,
      345.01,
-     344.15
+     343.92,
+     343.11
     ],
     "e30": [
      333.49,
@@ -12154,4071 +12201,11 @@
      348.62,
      348.18,
      347.74,
-     347.26
+     347.18,
+     346.68
     ],
     "pat": []
    }
-  },
-  "ADBE": {
-   "d": [
-    "2024-12-11",
-    "2024-12-12",
-    "2024-12-13",
-    "2024-12-16",
-    "2024-12-17",
-    "2024-12-18",
-    "2024-12-19",
-    "2024-12-20",
-    "2024-12-23",
-    "2024-12-24",
-    "2024-12-26",
-    "2024-12-27",
-    "2024-12-30",
-    "2024-12-31",
-    "2025-01-02",
-    "2025-01-03",
-    "2025-01-06",
-    "2025-01-07",
-    "2025-01-08",
-    "2025-01-10",
-    "2025-01-13",
-    "2025-01-14",
-    "2025-01-15",
-    "2025-01-16",
-    "2025-01-17",
-    "2025-01-21",
-    "2025-01-22",
-    "2025-01-23",
-    "2025-01-24",
-    "2025-01-27",
-    "2025-01-28",
-    "2025-01-29",
-    "2025-01-30",
-    "2025-01-31",
-    "2025-02-03",
-    "2025-02-04",
-    "2025-02-05",
-    "2025-02-06",
-    "2025-02-07",
-    "2025-02-10",
-    "2025-02-11",
-    "2025-02-12",
-    "2025-02-13",
-    "2025-02-14",
-    "2025-02-18",
-    "2025-02-19",
-    "2025-02-20",
-    "2025-02-21",
-    "2025-02-24",
-    "2025-02-25",
-    "2025-02-26",
-    "2025-02-27",
-    "2025-02-28",
-    "2025-03-03",
-    "2025-03-04",
-    "2025-03-05",
-    "2025-03-06",
-    "2025-03-07",
-    "2025-03-10",
-    "2025-03-11",
-    "2025-03-12",
-    "2025-03-13",
-    "2025-03-14",
-    "2025-03-17",
-    "2025-03-18",
-    "2025-03-19",
-    "2025-03-20",
-    "2025-03-21",
-    "2025-03-24",
-    "2025-03-25",
-    "2025-03-26",
-    "2025-03-27",
-    "2025-03-28",
-    "2025-03-31",
-    "2025-04-01",
-    "2025-04-02",
-    "2025-04-03",
-    "2025-04-04",
-    "2025-04-07",
-    "2025-04-08",
-    "2025-04-09",
-    "2025-04-10",
-    "2025-04-11",
-    "2025-04-14",
-    "2025-04-15",
-    "2025-04-16",
-    "2025-04-17",
-    "2025-04-21",
-    "2025-04-22",
-    "2025-04-23",
-    "2025-04-24",
-    "2025-04-25",
-    "2025-04-28",
-    "2025-04-29",
-    "2025-04-30",
-    "2025-05-01",
-    "2025-05-02",
-    "2025-05-05",
-    "2025-05-06",
-    "2025-05-07",
-    "2025-05-08",
-    "2025-05-09",
-    "2025-05-12",
-    "2025-05-13",
-    "2025-05-14",
-    "2025-05-15",
-    "2025-05-16",
-    "2025-05-19",
-    "2025-05-20",
-    "2025-05-21",
-    "2025-05-22",
-    "2025-05-23",
-    "2025-05-27",
-    "2025-05-28",
-    "2025-05-29",
-    "2025-05-30",
-    "2025-06-02",
-    "2025-06-03",
-    "2025-06-04",
-    "2025-06-05",
-    "2025-06-06",
-    "2025-06-09",
-    "2025-06-10",
-    "2025-06-11",
-    "2025-06-12",
-    "2025-06-13",
-    "2025-06-16",
-    "2025-06-17",
-    "2025-06-18",
-    "2025-06-20",
-    "2025-06-23",
-    "2025-06-24",
-    "2025-06-25",
-    "2025-06-26",
-    "2025-06-27",
-    "2025-06-30",
-    "2025-07-01",
-    "2025-07-02",
-    "2025-07-03",
-    "2025-07-07",
-    "2025-07-08",
-    "2025-07-09",
-    "2025-07-10",
-    "2025-07-11",
-    "2025-07-14",
-    "2025-07-15",
-    "2025-07-16",
-    "2025-07-17",
-    "2025-07-18",
-    "2025-07-21",
-    "2025-07-22",
-    "2025-07-23",
-    "2025-07-24",
-    "2025-07-25",
-    "2025-07-28",
-    "2025-07-29",
-    "2025-07-30",
-    "2025-07-31",
-    "2025-08-01",
-    "2025-08-04",
-    "2025-08-05",
-    "2025-08-06",
-    "2025-08-07",
-    "2025-08-08",
-    "2025-08-11",
-    "2025-08-12",
-    "2025-08-13",
-    "2025-08-14",
-    "2025-08-15",
-    "2025-08-18",
-    "2025-08-19",
-    "2025-08-20",
-    "2025-08-21",
-    "2025-08-22",
-    "2025-08-25",
-    "2025-08-26",
-    "2025-08-27",
-    "2025-08-28",
-    "2025-08-29",
-    "2025-09-02",
-    "2025-09-03",
-    "2025-09-04",
-    "2025-09-05",
-    "2025-09-08",
-    "2025-09-09",
-    "2025-09-10",
-    "2025-09-11",
-    "2025-09-12",
-    "2025-09-15",
-    "2025-09-16",
-    "2025-09-17",
-    "2025-09-18",
-    "2025-09-19",
-    "2025-09-22",
-    "2025-09-23",
-    "2025-09-24",
-    "2025-09-25",
-    "2025-09-26",
-    "2025-09-29",
-    "2025-09-30",
-    "2025-10-01",
-    "2025-10-02",
-    "2025-10-03",
-    "2025-10-06",
-    "2025-10-07",
-    "2025-10-08",
-    "2025-10-09",
-    "2025-10-10",
-    "2025-10-13",
-    "2025-10-14",
-    "2025-10-15",
-    "2025-10-16",
-    "2025-10-17",
-    "2025-10-20",
-    "2025-10-21",
-    "2025-10-22",
-    "2025-10-23",
-    "2025-10-24",
-    "2025-10-27",
-    "2025-10-28",
-    "2025-10-29",
-    "2025-10-30",
-    "2025-10-31",
-    "2025-11-03",
-    "2025-11-04",
-    "2025-11-05",
-    "2025-11-06",
-    "2025-11-07",
-    "2025-11-10",
-    "2025-11-11",
-    "2025-11-12",
-    "2025-11-13",
-    "2025-11-14",
-    "2025-11-17",
-    "2025-11-18",
-    "2025-11-19",
-    "2025-11-20",
-    "2025-11-21",
-    "2025-11-24",
-    "2025-11-25",
-    "2025-11-26",
-    "2025-11-28",
-    "2025-12-01",
-    "2025-12-02",
-    "2025-12-03",
-    "2025-12-04",
-    "2025-12-05",
-    "2025-12-08",
-    "2025-12-09",
-    "2025-12-10",
-    "2025-12-11",
-    "2025-12-12",
-    "2025-12-15",
-    "2025-12-16",
-    "2025-12-17",
-    "2025-12-18",
-    "2025-12-19",
-    "2025-12-22",
-    "2025-12-23",
-    "2025-12-24",
-    "2025-12-26",
-    "2025-12-29",
-    "2025-12-30",
-    "2025-12-31",
-    "2026-01-02",
-    "2026-01-05",
-    "2026-01-06",
-    "2026-01-07",
-    "2026-01-08",
-    "2026-01-09",
-    "2026-01-12",
-    "2026-01-13",
-    "2026-01-14",
-    "2026-01-15",
-    "2026-01-16",
-    "2026-01-20",
-    "2026-01-21",
-    "2026-01-22",
-    "2026-01-23",
-    "2026-01-26",
-    "2026-01-27",
-    "2026-01-28",
-    "2026-01-29",
-    "2026-01-30",
-    "2026-02-02",
-    "2026-02-03",
-    "2026-02-04",
-    "2026-02-05",
-    "2026-02-06",
-    "2026-02-09",
-    "2026-02-10",
-    "2026-02-11",
-    "2026-02-12",
-    "2026-02-13",
-    "2026-02-17",
-    "2026-02-18",
-    "2026-02-19",
-    "2026-02-20",
-    "2026-02-23",
-    "2026-02-24",
-    "2026-02-25",
-    "2026-02-26",
-    "2026-02-27",
-    "2026-03-02",
-    "2026-03-03",
-    "2026-03-04",
-    "2026-03-05",
-    "2026-03-06",
-    "2026-03-09",
-    "2026-03-10",
-    "2026-03-11",
-    "2026-03-12",
-    "2026-03-13",
-    "2026-03-16",
-    "2026-03-17",
-    "2026-03-18",
-    "2026-03-19",
-    "2026-03-20",
-    "2026-03-23",
-    "2026-03-24",
-    "2026-03-25",
-    "2026-03-26",
-    "2026-03-27",
-    "2026-03-30",
-    "2026-03-31",
-    "2026-04-01",
-    "2026-04-02",
-    "2026-04-06",
-    "2026-04-07",
-    "2026-04-08",
-    "2026-04-09",
-    "2026-04-10",
-    "2026-04-13",
-    "2026-04-14",
-    "2026-04-15",
-    "2026-04-16",
-    "2026-04-17",
-    "2026-04-20",
-    "2026-04-21",
-    "2026-04-22",
-    "2026-04-23",
-    "2026-04-24",
-    "2026-04-27",
-    "2026-04-28",
-    "2026-04-29",
-    "2026-04-30",
-    "2026-05-01",
-    "2026-05-04",
-    "2026-05-05",
-    "2026-05-06",
-    "2026-05-07",
-    "2026-05-08",
-    "2026-05-11",
-    "2026-05-12",
-    "2026-05-13",
-    "2026-05-14",
-    "2026-05-15",
-    "2026-05-18",
-    "2026-05-19",
-    "2026-05-20",
-    "2026-05-21",
-    "2026-05-22",
-    "2026-05-26",
-    "2026-05-27",
-    "2026-05-28",
-    "2026-05-29",
-    "2026-06-01",
-    "2026-06-02",
-    "2026-06-03",
-    "2026-06-04",
-    "2026-06-05",
-    "2026-06-08",
-    "2026-06-09",
-    "2026-06-10",
-    "2026-06-11",
-    "2026-06-12",
-    "2026-06-15",
-    "2026-06-16",
-    "2026-06-17",
-    "2026-06-18",
-    "2026-06-22",
-    "2026-06-23",
-    "2026-06-24",
-    "2026-06-25",
-    "2026-06-26",
-    "2026-06-29",
-    "2026-06-30",
-    "2026-07-01",
-    "2026-07-02",
-    "2026-07-06",
-    "2026-07-07",
-    "2026-07-08",
-    "2026-07-09",
-    "2026-07-10",
-    "2026-07-13",
-    "2026-07-14",
-    "2026-07-15",
-    "2026-07-16",
-    "2026-07-17",
-    "2026-07-20",
-    "2026-07-21",
-    "2026-07-22",
-    "2026-07-23",
-    "2026-07-24",
-    "2026-07-27",
-    "2026-07-28",
-    "2026-07-29",
-    "2026-07-30",
-    "2026-07-31",
-    "2026-08-03",
-    "2026-08-04",
-    "2026-08-05",
-    "2026-08-06",
-    "2026-08-07",
-    "2026-08-10",
-    "2026-08-11",
-    "2026-08-12",
-    "2026-08-13",
-    "2026-08-14",
-    "2026-08-17",
-    "2026-08-18",
-    "2026-08-19",
-    "2026-08-20",
-    "2026-08-21",
-    "2026-08-24",
-    "2026-08-25",
-    "2026-08-26",
-    "2026-08-27",
-    "2026-08-28",
-    "2026-08-31",
-    "2026-09-01",
-    "2026-09-02",
-    "2026-09-03",
-    "2026-09-04",
-    "2026-09-08",
-    "2026-09-09",
-    "2026-09-10",
-    "2026-09-11",
-    "2026-09-14",
-    "2026-09-15",
-    "2026-09-16",
-    "2026-09-17",
-    "2026-09-18",
-    "2026-09-21",
-    "2026-09-22",
-    "2026-09-23",
-    "2026-09-24",
-    "2026-09-25",
-    "2026-09-28",
-    "2026-09-29",
-    "2026-09-30",
-    "2026-10-01",
-    "2026-10-02",
-    "2026-10-05",
-    "2026-10-06",
-    "2026-10-07",
-    "2026-10-08",
-    "2026-10-09",
-    "2026-10-12",
-    "2026-10-13",
-    "2026-10-14",
-    "2026-10-15",
-    "2026-10-16",
-    "2026-10-19",
-    "2026-10-20",
-    "2026-10-21",
-    "2026-10-22",
-    "2026-10-23",
-    "2026-10-26",
-    "2026-10-27",
-    "2026-10-28",
-    "2026-10-29",
-    "2026-10-30",
-    "2026-11-02",
-    "2026-11-03",
-    "2026-11-04",
-    "2026-11-05",
-    "2026-11-06",
-    "2026-11-09",
-    "2026-11-10",
-    "2026-11-11",
-    "2026-11-12",
-    "2026-11-13",
-    "2026-11-16",
-    "2026-11-17",
-    "2026-11-18",
-    "2026-11-19",
-    "2026-11-20",
-    "2026-11-23",
-    "2026-11-24",
-    "2026-11-25",
-    "2026-11-27",
-    "2026-11-30",
-    "2026-12-01",
-    "2026-12-02",
-    "2026-12-03",
-    "2026-12-04",
-    "2026-12-07",
-    "2026-12-08",
-    "2026-12-09",
-    "2026-12-10"
-   ],
-   "o": [
-    547.05,
-    487.5,
-    473.98,
-    467.19,
-    460.59,
-    453.24,
-    443.41,
-    433.02,
-    447.0,
-    446.5,
-    445.85,
-    446.88,
-    442.94,
-    446.35,
-    447.76,
-    429.45,
-    431.88,
-    431.37,
-    417.34,
-    410.0,
-    404.27,
-    407.25,
-    421.7,
-    418.21,
-    434.35,
-    433.26,
-    438.0,
-    435.88,
-    437.28,
-    430.23,
-    436.27,
-    439.92,
-    439.67,
-    446.98,
-    437.8,
-    435.43,
-    440.75,
-    437.63,
-    436.24,
-    439.25,
-    449.0,
-    458.0,
-    465.21,
-    463.35,
-    462.65,
-    463.61,
-    457.44,
-    453.28,
-    445.11,
-    443.47,
-    443.8,
-    441.79,
-    438.16,
-    440.65,
-    439.25,
-    443.65,
-    444.73,
-    442.0,
-    443.11,
-    432.88,
-    436.69,
-    405.27,
-    379.75,
-    394.12,
-    395.36,
-    394.1,
-    386.9,
-    384.13,
-    392.47,
-    393.57,
-    403.0,
-    397.44,
-    393.89,
-    380.0,
-    381.13,
-    378.28,
-    371.88,
-    359.0,
-    335.54,
-    350.1,
-    338.74,
-    360.97,
-    351.44,
-    359.51,
-    351.05,
-    345.0,
-    349.75,
-    344.57,
-    349.14,
-    358.12,
-    353.59,
-    361.7,
-    368.05,
-    367.21,
-    366.87,
-    378.3,
-    380.09,
-    379.29,
-    376.57,
-    384.7,
-    388.3,
-    386.18,
-    394.33,
-    395.9,
-    396.85,
-    399.35,
-    414.62,
-    413.53,
-    417.87,
-    414.86,
-    412.51,
-    409.11,
-    412.76,
-    413.81,
-    414.0,
-    414.14,
-    408.88,
-    403.46,
-    411.54,
-    415.0,
-    417.54,
-    417.3,
-    416.61,
-    415.2,
-    411.43,
-    392.5,
-    392.99,
-    397.28,
-    383.99,
-    380.48,
-    377.59,
-    384.96,
-    383.6,
-    387.2,
-    385.44,
-    387.3,
-    385.1,
-    384.64,
-    378.0,
-    378.9,
-    378.5,
-    383.5,
-    371.99,
-    368.0,
-    363.19,
-    367.0,
-    364.59,
-    360.6,
-    367.07,
-    366.49,
-    368.0,
-    373.49,
-    371.9,
-    372.31,
-    371.03,
-    370.45,
-    370.68,
-    362.26,
-    355.95,
-    351.16,
-    339.31,
-    341.65,
-    344.04,
-    338.68,
-    334.53,
-    333.52,
-    339.54,
-    349.5,
-    348.33,
-    355.68,
-    359.22,
-    361.68,
-    349.91,
-    355.8,
-    362.56,
-    363.03,
-    355.98,
-    357.63,
-    354.0,
-    350.24,
-    345.72,
-    342.24,
-    345.81,
-    348.86,
-    362.75,
-    356.29,
-    354.69,
-    361.1,
-    350.5,
-    350.16,
-    353.18,
-    366.86,
-    368.94,
-    364.16,
-    364.18,
-    355.6,
-    351.91,
-    353.71,
-    362.04,
-    360.54,
-    347.16,
-    343.76,
-    352.0,
-    346.93,
-    352.59,
-    350.0,
-    349.77,
-    347.91,
-    339.25,
-    335.22,
-    335.42,
-    333.86,
-    327.75,
-    334.64,
-    343.59,
-    355.48,
-    352.51,
-    357.21,
-    355.57,
-    360.0,
-    355.52,
-    338.2,
-    338.7,
-    340.31,
-    335.02,
-    332.61,
-    333.0,
-    325.83,
-    328.0,
-    329.5,
-    333.61,
-    335.01,
-    332.91,
-    331.11,
-    323.78,
-    323.18,
-    318.87,
-    313.57,
-    325.0,
-    317.77,
-    319.2,
-    317.8,
-    316.39,
-    321.62,
-    321.98,
-    328.57,
-    330.6,
-    347.45,
-    341.4,
-    342.13,
-    341.65,
-    351.54,
-    352.6,
-    350.0,
-    347.89,
-    355.87,
-    355.53,
-    355.59,
-    357.47,
-    352.21,
-    352.5,
-    353.37,
-    352.03,
-    351.01,
-    350.68,
-    330.11,
-    330.0,
-    336.24,
-    337.38,
-    335.88,
-    327.77,
-    322.49,
-    308.57,
-    304.97,
-    304.56,
-    294.32,
-    290.77,
-    296.0,
-    301.46,
-    301.4,
-    303.81,
-    299.66,
-    291.68,
-    291.6,
-    297.01,
-    282.74,
-    267.23,
-    277.49,
-    271.68,
-    267.05,
-    266.69,
-    263.08,
-    258.36,
-    262.17,
-    265.24,
-    260.45,
-    263.38,
-    255.0,
-    254.14,
-    245.57,
-    253.33,
-    261.59,
-    254.02,
-    257.6,
-    260.05,
-    271.51,
-    275.4,
-    280.28,
-    281.32,
-    281.82,
-    277.93,
-    273.35,
-    249.0,
-    248.25,
-    252.99,
-    252.46,
-    246.96,
-    242.8,
-    248.95,
-    245.91,
-    241.2,
-    234.92,
-    239.79,
-    236.78,
-    241.67,
-    241.96,
-    242.46,
-    242.84,
-    244.17,
-    244.3,
-    235.6,
-    229.9,
-    227.14,
-    241.99,
-    241.17,
-    253.05,
-    254.08,
-    249.49,
-    247.0,
-    254.8,
-    244.88,
-    239.77,
-    240.77,
-    242.13,
-    240.97,
-    240.1,
-    252.0,
-    249.99,
-    254.0,
-    252.02,
-    254.77,
-    252.9,
-    250.53,
-    247.0,
-    238.54,
-    236.24,
-    241.76,
-    247.31,
-    263.33,
-    250.28,
-    246.45,
-    245.89,
-    242.57,
-    237.76,
-    239.57,
-    245.23,
-    270.0,
-    267.98,
-    259.39,
-    263.02,
-    259.28,
-    249.06,
-    242.98,
-    233.02,
-    229.92,
-    202.4,
-    206.88,
-    205.38,
-    204.02,
-    193.6,
-    193.39,
-    197.96,
-    195.89,
-    193.0,
-    195.48,
-    206.67,
-    204.1,
-    209.43,
-    215.55,
-    216.1,
-    221.16,
-    221.39,
-    214.12,
-    226.5,
-    226.75,
-    221.16,
-    223.16,
-    228.71,
-    235.26,
-    235.67,
-    222.85,
-    229.66,
-    222.18,
-    216.5,
-    230.39,
-    242.85,
-    249.99,
-    251.5,
-    244.73,
-    258.25,
-    248.67,
-    260.07,
-    252.23,
-    262.82,
-    263.06,
-    270.48,
-    258.45,
-    261.61,
-    273.22,
-    259.9,
-    259.83,
-    262.19,
-    272.73,
-    272.37,
-    275.0,
-    270.76,
-    265.19,
-    279.16,
-    288.22,
-    287.65,
-    288.26,
-    283.5,
-    285.48,
-    274.47,
-    262.81,
-    258.13,
-    251.81,
-    242.17,
-    261.51,
-    261.7,
-    253.34,
-    250.35,
-    251.58,
-    248.92,
-    254.52,
-    239.48,
-    241.67,
-    238.85,
-    229.72,
-    230.99,
-    233.7,
-    245.93,
-    243.05,
-    238.68,
-    240.87,
-    236.44,
-    232.82,
-    240.0,
-    234.63,
-    236.28,
-    235.9,
-    243.74,
-    254.34,
-    241.84,
-    249.83,
-    255.61,
-    258.04,
-    269.11,
-    262.88,
-    255.1,
-    245.2,
-    245.1,
-    253.4,
-    249.96,
-    248.8,
-    248.3,
-    250.59,
-    239.0,
-    237.4,
-    237.82,
-    235.56,
-    238.82,
-    240.35,
-    246.1,
-    243.0,
-    234.02,
-    225.9,
-    221.27,
-    220.11,
-    222.87,
-    230.5,
-    232.85,
-    232.33,
-    224.53,
-    223.33,
-    215.75,
-    218.33,
-    221.15,
-    214.54,
-    217.85,
-    197.71
-   ],
-   "h": [
-    552.3,
-    494.0,
-    474.91,
-    473.62,
-    465.86,
-    455.25,
-    449.0,
-    451.42,
-    451.43,
-    448.87,
-    452.34,
-    449.91,
-    447.6,
-    448.5,
-    450.12,
-    433.3,
-    436.41,
-    435.18,
-    422.66,
-    413.1,
-    409.96,
-    412.75,
-    423.97,
-    428.89,
-    435.99,
-    439.98,
-    439.73,
-    437.73,
-    441.88,
-    445.45,
-    445.81,
-    444.36,
-    448.42,
-    447.01,
-    442.74,
-    443.58,
-    444.95,
-    439.96,
-    441.0,
-    453.37,
-    461.55,
-    463.0,
-    465.7,
-    464.99,
-    464.33,
-    463.61,
-    461.0,
-    453.75,
-    446.28,
-    447.49,
-    447.65,
-    444.57,
-    440.37,
-    448.09,
-    448.82,
-    453.26,
-    452.19,
-    452.51,
-    444.54,
-    441.33,
-    443.9,
-    405.77,
-    396.36,
-    399.94,
-    395.95,
-    395.26,
-    397.82,
-    389.85,
-    396.86,
-    404.32,
-    404.5,
-    401.48,
-    396.92,
-    384.8,
-    384.0,
-    388.0,
-    376.01,
-    361.73,
-    358.36,
-    350.74,
-    365.72,
-    362.5,
-    353.1,
-    362.05,
-    356.49,
-    350.38,
-    351.88,
-    346.68,
-    352.08,
-    363.0,
-    361.12,
-    369.31,
-    370.99,
-    373.88,
-    376.0,
-    380.44,
-    383.56,
-    384.54,
-    386.52,
-    387.83,
-    388.73,
-    388.77,
-    397.82,
-    399.67,
-    400.12,
-    404.85,
-    421.77,
-    421.27,
-    419.13,
-    422.95,
-    417.9,
-    411.45,
-    414.95,
-    416.37,
-    415.42,
-    417.86,
-    410.0,
-    412.64,
-    415.94,
-    421.48,
-    419.65,
-    419.0,
-    419.82,
-    416.04,
-    416.39,
-    399.85,
-    405.0,
-    399.67,
-    385.27,
-    382.29,
-    380.21,
-    385.0,
-    388.05,
-    389.99,
-    390.31,
-    390.98,
-    392.58,
-    386.88,
-    383.2,
-    382.22,
-    386.6,
-    384.75,
-    373.5,
-    371.15,
-    367.68,
-    368.32,
-    365.55,
-    366.96,
-    367.79,
-    368.28,
-    374.5,
-    373.99,
-    376.0,
-    372.41,
-    372.59,
-    376.16,
-    370.72,
-    362.5,
-    356.29,
-    351.21,
-    342.74,
-    345.66,
-    347.38,
-    341.57,
-    343.4,
-    338.76,
-    351.76,
-    351.56,
-    357.29,
-    358.39,
-    364.24,
-    363.0,
-    353.82,
-    362.65,
-    364.65,
-    363.23,
-    360.37,
-    358.26,
-    357.25,
-    352.71,
-    348.51,
-    344.41,
-    354.67,
-    358.82,
-    362.75,
-    359.19,
-    355.25,
-    366.5,
-    358.0,
-    356.94,
-    365.0,
-    370.86,
-    370.31,
-    365.38,
-    368.73,
-    355.6,
-    357.0,
-    360.72,
-    363.17,
-    362.0,
-    349.83,
-    351.73,
-    352.59,
-    357.34,
-    353.33,
-    354.05,
-    350.6,
-    348.72,
-    340.28,
-    338.82,
-    335.6,
-    336.65,
-    335.1,
-    344.2,
-    358.37,
-    360.19,
-    354.35,
-    358.1,
-    358.56,
-    363.7,
-    355.52,
-    344.7,
-    341.26,
-    342.46,
-    340.55,
-    336.84,
-    333.2,
-    331.01,
-    329.96,
-    334.0,
-    338.4,
-    340.0,
-    333.75,
-    332.38,
-    326.64,
-    323.36,
-    323.18,
-    327.75,
-    325.77,
-    321.52,
-    321.67,
-    322.31,
-    326.14,
-    325.96,
-    326.99,
-    330.89,
-    348.59,
-    348.48,
-    347.78,
-    347.92,
-    357.0,
-    362.71,
-    355.0,
-    355.86,
-    357.8,
-    358.34,
-    357.55,
-    359.57,
-    359.67,
-    354.75,
-    356.23,
-    356.68,
-    355.27,
-    352.88,
-    351.12,
-    334.47,
-    336.4,
-    342.78,
-    343.95,
-    335.88,
-    330.67,
-    323.0,
-    309.73,
-    305.82,
-    304.88,
-    295.0,
-    294.51,
-    301.82,
-    303.84,
-    306.3,
-    304.22,
-    303.85,
-    293.64,
-    295.34,
-    299.38,
-    284.34,
-    282.9,
-    281.95,
-    275.0,
-    269.2,
-    270.79,
-    264.2,
-    262.67,
-    265.29,
-    269.13,
-    263.5,
-    265.55,
-    262.08,
-    254.5,
-    258.25,
-    257.99,
-    263.67,
-    262.75,
-    264.22,
-    272.83,
-    276.67,
-    285.36,
-    283.85,
-    285.2,
-    282.4,
-    280.38,
-    276.28,
-    256.7,
-    256.37,
-    258.91,
-    254.49,
-    250.4,
-    249.09,
-    251.02,
-    246.2,
-    243.58,
-    243.95,
-    239.79,
-    243.28,
-    244.03,
-    243.48,
-    245.01,
-    246.7,
-    244.77,
-    247.44,
-    236.3,
-    231.04,
-    240.19,
-    244.01,
-    245.93,
-    254.51,
-    254.08,
-    251.63,
-    254.75,
-    258.75,
-    246.54,
-    245.66,
-    245.88,
-    245.26,
-    243.62,
-    246.68,
-    253.56,
-    255.88,
-    256.62,
-    254.4,
-    259.44,
-    253.37,
-    255.41,
-    247.58,
-    239.08,
-    238.24,
-    248.57,
-    256.19,
-    265.09,
-    253.69,
-    247.95,
-    249.77,
-    243.57,
-    244.24,
-    244.76,
-    260.63,
-    275.44,
-    272.03,
-    260.0,
-    265.94,
-    262.53,
-    250.74,
-    245.25,
-    238.51,
-    232.5,
-    205.65,
-    211.99,
-    210.8,
-    206.5,
-    196.78,
-    199.25,
-    200.55,
-    202.41,
-    199.3,
-    203.48,
-    209.54,
-    205.6,
-    213.66,
-    222.15,
-    219.76,
-    230.74,
-    222.5,
-    222.71,
-    228.4,
-    232.08,
-    224.2,
-    231.53,
-    235.48,
-    240.15,
-    236.66,
-    231.5,
-    229.66,
-    222.75,
-    226.93,
-    242.05,
-    254.06,
-    266.28,
-    255.3,
-    250.71,
-    262.15,
-    258.54,
-    261.01,
-    260.64,
-    270.16,
-    273.13,
-    272.23,
-    263.26,
-    271.88,
-    273.4,
-    261.65,
-    267.39,
-    275.8,
-    274.25,
-    277.1,
-    279.0,
-    275.91,
-    274.6,
-    291.18,
-    294.09,
-    294.13,
-    294.53,
-    287.49,
-    292.88,
-    275.91,
-    262.81,
-    259.43,
-    255.0,
-    255.3,
-    266.1,
-    264.46,
-    254.98,
-    252.84,
-    252.67,
-    251.48,
-    254.67,
-    241.74,
-    244.21,
-    241.16,
-    231.49,
-    233.33,
-    240.84,
-    248.3,
-    243.92,
-    241.0,
-    240.87,
-    237.3,
-    241.19,
-    245.16,
-    242.46,
-    241.47,
-    241.25,
-    254.32,
-    256.51,
-    247.63,
-    256.78,
-    257.63,
-    272.1,
-    271.5,
-    263.35,
-    256.84,
-    250.54,
-    248.75,
-    257.14,
-    255.43,
-    248.8,
-    256.8,
-    252.1,
-    243.38,
-    240.5,
-    237.82,
-    240.36,
-    240.63,
-    243.78,
-    251.34,
-    243.63,
-    234.96,
-    229.65,
-    229.61,
-    224.58,
-    233.69,
-    236.8,
-    237.0,
-    232.8,
-    225.47,
-    225.29,
-    219.03,
-    225.8,
-    227.29,
-    221.59,
-    218.55,
-    206.66
-   ],
-   "l": [
-    541.74,
-    470.9,
-    456.8,
-    461.2,
-    452.48,
-    441.1,
-    437.11,
-    432.47,
-    443.42,
-    442.57,
-    444.68,
-    441.11,
-    438.57,
-    442.81,
-    440.56,
-    425.32,
-    427.79,
-    420.51,
-    415.51,
-    405.32,
-    403.75,
-    405.07,
-    415.66,
-    418.0,
-    425.7,
-    431.5,
-    433.43,
-    432.49,
-    434.73,
-    430.12,
-    431.64,
-    438.83,
-    439.23,
-    435.83,
-    430.88,
-    434.26,
-    436.27,
-    434.35,
-    432.41,
-    439.0,
-    448.29,
-    451.3,
-    457.03,
-    458.0,
-    453.07,
-    455.32,
-    451.57,
-    440.69,
-    440.91,
-    439.17,
-    438.4,
-    436.82,
-    432.1,
-    438.21,
-    434.7,
-    443.11,
-    441.19,
-    440.99,
-    433.23,
-    431.0,
-    435.5,
-    374.5,
-    377.8,
-    387.13,
-    384.57,
-    387.0,
-    385.8,
-    382.45,
-    391.38,
-    392.99,
-    397.01,
-    392.51,
-    384.76,
-    374.67,
-    375.53,
-    376.54,
-    366.29,
-    348.8,
-    332.01,
-    333.83,
-    333.43,
-    341.52,
-    342.35,
-    348.5,
-    349.19,
-    341.31,
-    345.09,
-    338.64,
-    344.37,
-    349.8,
-    353.25,
-    359.99,
-    364.58,
-    366.88,
-    363.56,
-    374.07,
-    379.19,
-    378.4,
-    375.05,
-    380.95,
-    383.4,
-    382.33,
-    392.76,
-    394.71,
-    396.42,
-    399.35,
-    412.06,
-    413.2,
-    414.29,
-    412.59,
-    412.51,
-    407.15,
-    411.6,
-    411.42,
-    410.47,
-    411.53,
-    396.73,
-    402.48,
-    410.08,
-    413.98,
-    415.28,
-    415.15,
-    414.42,
-    410.42,
-    410.77,
-    383.75,
-    391.11,
-    381.8,
-    377.54,
-    373.76,
-    374.24,
-    378.51,
-    382.0,
-    382.87,
-    384.41,
-    384.63,
-    381.52,
-    372.73,
-    377.8,
-    375.52,
-    377.18,
-    370.91,
-    365.51,
-    362.7,
-    360.18,
-    363.88,
-    358.71,
-    359.28,
-    364.0,
-    363.13,
-    368.0,
-    369.26,
-    370.61,
-    369.51,
-    368.72,
-    369.71,
-    363.48,
-    354.27,
-    347.46,
-    338.04,
-    337.35,
-    339.19,
-    332.65,
-    336.37,
-    332.47,
-    330.04,
-    337.55,
-    346.1,
-    348.0,
-    353.0,
-    358.12,
-    353.2,
-    347.0,
-    354.0,
-    361.4,
-    353.7,
-    355.16,
-    349.11,
-    352.46,
-    341.28,
-    343.36,
-    331.5,
-    345.1,
-    343.59,
-    353.03,
-    348.12,
-    347.16,
-    341.61,
-    345.05,
-    348.32,
-    353.18,
-    365.85,
-    362.54,
-    359.36,
-    361.3,
-    347.8,
-    351.5,
-    352.78,
-    358.8,
-    349.9,
-    340.05,
-    342.42,
-    346.31,
-    342.04,
-    344.24,
-    347.52,
-    344.3,
-    336.94,
-    335.61,
-    332.72,
-    329.21,
-    327.5,
-    327.7,
-    334.25,
-    343.32,
-    352.87,
-    348.71,
-    353.29,
-    352.41,
-    357.8,
-    337.05,
-    333.1,
-    336.8,
-    332.88,
-    332.81,
-    331.24,
-    324.55,
-    323.03,
-    325.0,
-    329.13,
-    333.18,
-    332.8,
-    328.59,
-    324.43,
-    320.8,
-    315.18,
-    312.09,
-    311.59,
-    318.34,
-    315.57,
-    316.1,
-    317.52,
-    316.11,
-    318.08,
-    320.63,
-    324.12,
-    329.71,
-    338.06,
-    338.48,
-    340.57,
-    333.79,
-    349.09,
-    343.88,
-    345.43,
-    347.8,
-    351.36,
-    351.59,
-    354.7,
-    350.58,
-    351.11,
-    352.28,
-    351.16,
-    350.01,
-    349.69,
-    331.64,
-    327.44,
-    329.5,
-    334.62,
-    334.68,
-    328.0,
-    323.5,
-    307.91,
-    302.47,
-    301.4,
-    295.42,
-    288.33,
-    288.33,
-    295.2,
-    299.2,
-    301.4,
-    292.93,
-    297.69,
-    284.6,
-    290.51,
-    290.93,
-    271.02,
-    264.04,
-    268.43,
-    265.31,
-    262.95,
-    263.98,
-    255.71,
-    251.1,
-    257.5,
-    255.84,
-    257.14,
-    257.41,
-    254.36,
-    244.8,
-    244.28,
-    250.7,
-    256.6,
-    253.06,
-    257.06,
-    260.05,
-    270.34,
-    275.4,
-    276.05,
-    277.9,
-    268.37,
-    269.25,
-    269.2,
-    247.16,
-    244.55,
-    252.14,
-    245.18,
-    244.27,
-    241.0,
-    246.22,
-    237.38,
-    233.79,
-    234.28,
-    233.16,
-    236.73,
-    239.51,
-    235.0,
-    237.72,
-    240.23,
-    238.72,
-    237.99,
-    227.7,
-    224.13,
-    226.5,
-    233.0,
-    239.2,
-    245.78,
-    243.5,
-    245.34,
-    245.1,
-    251.9,
-    233.52,
-    238.42,
-    239.11,
-    241.16,
-    238.67,
-    236.28,
-    244.1,
-    247.34,
-    248.49,
-    248.28,
-    252.88,
-    246.1,
-    244.69,
-    240.4,
-    232.84,
-    231.74,
-    240.26,
-    245.24,
-    251.81,
-    246.21,
-    242.11,
-    242.71,
-    238.57,
-    237.28,
-    236.66,
-    244.66,
-    262.3,
-    260.05,
-    252.34,
-    258.33,
-    249.05,
-    244.25,
-    233.33,
-    231.74,
-    218.09,
-    196.9,
-    205.72,
-    203.84,
-    195.02,
-    190.12,
-    191.2,
-    195.35,
-    195.1,
-    191.8,
-    195.29,
-    204.34,
-    201.31,
-    207.06,
-    213.74,
-    212.9,
-    220.29,
-    216.93,
-    213.09,
-    222.82,
-    225.0,
-    218.0,
-    222.91,
-    222.04,
-    232.36,
-    227.5,
-    222.3,
-    218.0,
-    210.88,
-    216.15,
-    229.79,
-    241.69,
-    248.54,
-    242.42,
-    241.23,
-    251.17,
-    245.46,
-    255.56,
-    250.84,
-    261.29,
-    262.14,
-    262.68,
-    255.1,
-    255.85,
-    261.67,
-    251.2,
-    258.19,
-    261.67,
-    269.66,
-    269.92,
-    273.25,
-    269.28,
-    265.04,
-    278.37,
-    286.52,
-    286.26,
-    285.48,
-    279.43,
-    283.84,
-    263.93,
-    254.25,
-    254.4,
-    247.19,
-    241.51,
-    256.66,
-    257.25,
-    249.27,
-    245.4,
-    247.21,
-    244.23,
-    237.69,
-    237.51,
-    236.84,
-    234.96,
-    224.67,
-    228.68,
-    231.95,
-    237.79,
-    236.88,
-    235.51,
-    236.77,
-    227.0,
-    231.07,
-    240.0,
-    232.85,
-    235.19,
-    235.9,
-    243.44,
-    243.94,
-    241.51,
-    248.5,
-    252.52,
-    256.7,
-    262.78,
-    254.06,
-    247.79,
-    244.25,
-    241.5,
-    248.8,
-    248.62,
-    241.01,
-    246.09,
-    243.28,
-    236.84,
-    236.08,
-    231.82,
-    234.84,
-    233.51,
-    237.94,
-    242.84,
-    233.79,
-    225.06,
-    219.8,
-    216.95,
-    218.0,
-    222.44,
-    227.71,
-    232.66,
-    226.35,
-    221.4,
-    220.31,
-    213.38,
-    217.01,
-    214.49,
-    214.0,
-    206.65,
-    197.42
-   ],
-   "c": [
-    549.93,
-    474.63,
-    465.69,
-    461.53,
-    455.23,
-    441.31,
-    437.39,
-    447.17,
-    446.74,
-    447.94,
-    450.16,
-    446.48,
-    445.8,
-    444.68,
-    441.0,
-    430.57,
-    431.18,
-    422.63,
-    419.58,
-    405.92,
-    408.5,
-    412.71,
-    417.28,
-    426.93,
-    429.99,
-    436.36,
-    437.32,
-    437.28,
-    435.38,
-    438.6,
-    442.84,
-    441.68,
-    446.0,
-    437.45,
-    438.6,
-    440.23,
-    437.63,
-    435.4,
-    433.07,
-    451.1,
-    458.82,
-    462.76,
-    459.22,
-    460.16,
-    464.11,
-    456.99,
-    454.69,
-    444.32,
-    444.42,
-    443.41,
-    441.5,
-    437.19,
-    438.56,
-    440.72,
-    446.03,
-    451.24,
-    444.78,
-    449.4,
-    435.08,
-    433.66,
-    438.6,
-    377.84,
-    394.74,
-    399.34,
-    391.37,
-    387.89,
-    389.61,
-    387.26,
-    394.47,
-    403.64,
-    397.81,
-    396.15,
-    385.71,
-    383.53,
-    383.2,
-    385.78,
-    367.25,
-    349.07,
-    340.7,
-    340.0,
-    364.64,
-    350.05,
-    352.47,
-    350.91,
-    350.38,
-    344.19,
-    348.8,
-    343.22,
-    349.91,
-    351.96,
-    360.91,
-    367.72,
-    368.62,
-    370.98,
-    374.98,
-    374.63,
-    380.87,
-    381.06,
-    382.98,
-    384.97,
-    383.99,
-    383.28,
-    395.94,
-    397.4,
-    399.47,
-    404.69,
-    417.13,
-    420.68,
-    417.61,
-    414.03,
-    414.33,
-    407.69,
-    413.1,
-    412.23,
-    413.36,
-    415.09,
-    403.4,
-    412.49,
-    413.91,
-    415.2,
-    416.92,
-    416.26,
-    416.06,
-    412.84,
-    413.68,
-    391.68,
-    401.73,
-    382.68,
-    378.04,
-    376.92,
-    380.12,
-    382.34,
-    387.55,
-    384.95,
-    385.83,
-    386.88,
-    392.1,
-    378.47,
-    379.31,
-    376.93,
-    382.24,
-    373.38,
-    371.43,
-    363.35,
-    366.99,
-    364.18,
-    361.77,
-    366.45,
-    365.79,
-    367.68,
-    372.87,
-    372.46,
-    371.69,
-    370.74,
-    369.47,
-    370.7,
-    364.0,
-    357.69,
-    347.8,
-    338.85,
-    338.74,
-    345.62,
-    338.27,
-    341.05,
-    333.65,
-    338.43,
-    351.07,
-    348.58,
-    354.85,
-    357.24,
-    361.03,
-    353.43,
-    353.43,
-    362.09,
-    363.21,
-    354.91,
-    356.35,
-    353.96,
-    356.7,
-    345.63,
-    348.5,
-    344.31,
-    348.97,
-    358.66,
-    354.06,
-    350.16,
-    350.55,
-    349.36,
-    347.1,
-    352.73,
-    362.07,
-    367.46,
-    365.9,
-    364.08,
-    361.78,
-    353.27,
-    354.16,
-    360.37,
-    359.42,
-    352.75,
-    343.72,
-    351.48,
-    346.74,
-    350.14,
-    348.31,
-    348.77,
-    347.47,
-    337.51,
-    339.32,
-    335.94,
-    330.63,
-    329.23,
-    333.26,
-    343.4,
-    357.55,
-    354.09,
-    354.12,
-    353.52,
-    357.8,
-    359.91,
-    337.86,
-    339.24,
-    340.31,
-    337.47,
-    335.35,
-    335.53,
-    327.35,
-    326.95,
-    328.85,
-    333.22,
-    337.05,
-    333.6,
-    331.11,
-    325.07,
-    324.47,
-    318.11,
-    312.4,
-    324.19,
-    318.73,
-    319.55,
-    317.52,
-    320.13,
-    322.85,
-    322.81,
-    326.78,
-    328.73,
-    346.26,
-    339.12,
-    344.32,
-    343.13,
-    350.43,
-    356.43,
-    351.15,
-    347.89,
-    354.66,
-    355.81,
-    355.86,
-    357.53,
-    352.42,
-    352.98,
-    353.8,
-    353.16,
-    352.51,
-    349.99,
-    333.3,
-    331.56,
-    335.99,
-    338.1,
-    339.04,
-    333.95,
-    327.65,
-    309.93,
-    304.44,
-    304.09,
-    296.12,
-    290.37,
-    294.23,
-    299.73,
-    301.07,
-    304.72,
-    297.42,
-    299.58,
-    291.65,
-    293.25,
-    293.38,
-    271.93,
-    279.71,
-    269.39,
-    268.38,
-    266.9,
-    264.67,
-    257.16,
-    262.5,
-    263.97,
-    260.45,
-    263.17,
-    259.21,
-    258.61,
-    246.68,
-    255.17,
-    257.81,
-    259.04,
-    262.41,
-    260.88,
-    270.99,
-    273.12,
-    281.74,
-    283.62,
-    282.44,
-    275.13,
-    273.71,
-    269.78,
-    249.32,
-    251.86,
-    254.2,
-    246.0,
-    245.99,
-    248.15,
-    247.64,
-    238.87,
-    237.25,
-    240.88,
-    234.84,
-    241.13,
-    243.08,
-    241.37,
-    242.92,
-    244.36,
-    240.14,
-    239.31,
-    229.94,
-    225.35,
-    240.11,
-    235.72,
-    244.66,
-    248.16,
-    244.45,
-    248.63,
-    247.18,
-    255.94,
-    238.98,
-    245.44,
-    239.31,
-    243.2,
-    243.57,
-    246.1,
-    250.71,
-    253.96,
-    255.62,
-    250.17,
-    256.51,
-    253.04,
-    246.15,
-    240.83,
-    236.07,
-    237.01,
-    247.6,
-    255.64,
-    254.99,
-    253.37,
-    244.1,
-    244.76,
-    240.49,
-    238.24,
-    241.44,
-    259.21,
-    274.03,
-    262.11,
-    256.24,
-    258.42,
-    251.44,
-    244.99,
-    237.88,
-    233.38,
-    218.8,
-    204.02,
-    206.36,
-    207.32,
-    196.28,
-    195.16,
-    194.9,
-    197.43,
-    196.57,
-    193.41,
-    202.73,
-    206.43,
-    205.02,
-    210.98,
-    219.72,
-    218.07,
-    221.54,
-    220.94,
-    222.65,
-    223.64,
-    230.61,
-    220.78,
-    224.56,
-    235.31,
-    237.25,
-    234.74,
-    227.16,
-    218.36,
-    212.17,
-    225.11,
-    237.75,
-    249.18,
-    263.43,
-    247.9,
-    250.41,
-    251.34,
-    257.49,
-    259.32,
-    260.24,
-    265.21,
-    272.96,
-    263.71,
-    258.75,
-    270.49,
-    264.02,
-    254.04,
-    263.14,
-    272.47,
-    272.22,
-    275.3,
-    276.27,
-    273.92,
-    273.47,
-    289.15,
-    291.52,
-    292.79,
-    286.08,
-    279.79,
-    285.75,
-    266.51,
-    257.26,
-    254.86,
-    248.83,
-    252.23,
-    265.6,
-    257.76,
-    250.5,
-    252.67,
-    248.92,
-    249.52,
-    238.25,
-    240.69,
-    238.93,
-    235.47,
-    231.01,
-    233.17,
-    239.94,
-    241.28,
-    237.69,
-    238.79,
-    238.12,
-    232.77,
-    241.05,
-    242.27,
-    238.14,
-    236.28,
-    240.68,
-    251.67,
-    245.2,
-    247.09,
-    256.73,
-    255.06,
-    270.55,
-    263.82,
-    258.62,
-    248.36,
-    249.76,
-    248.12,
-    250.23,
-    251.47,
-    246.14,
-    248.48,
-    246.44,
-    239.3,
-    237.32,
-    236.7,
-    237.6,
-    238.54,
-    243.08,
-    246.0,
-    235.55,
-    226.2,
-    221.68,
-    217.71,
-    223.98,
-    232.08,
-    232.83,
-    234.79,
-    226.43,
-    223.14,
-    222.81,
-    217.81,
-    218.6,
-    214.91,
-    220.58,
-    208.1,
-    204.02
-   ],
-   "v": [
-    6690600,
-    17344900,
-    11395500,
-    5807000,
-    7514500,
-    6511100,
-    6479500,
-    8220000,
-    3781200,
-    1685000,
-    2131200,
-    2947200,
-    3473200,
-    2285100,
-    2504700,
-    5617000,
-    3994400,
-    4181400,
-    3508800,
-    5564300,
-    4558800,
-    3577100,
-    4345800,
-    4185600,
-    4012700,
-    3833300,
-    3391600,
-    2716700,
-    2631800,
-    5086300,
-    5376400,
-    2997600,
-    3290100,
-    4684300,
-    3348700,
-    2647700,
-    2937800,
-    2568100,
-    2693500,
-    3946700,
-    3257000,
-    3308500,
-    2794400,
-    2623000,
-    2973800,
-    2965500,
-    2337600,
-    3376000,
-    2807900,
-    2612700,
-    1947600,
-    2340200,
-    3936900,
-    2607700,
-    2942200,
-    2406200,
-    2732100,
-    3039500,
-    4001600,
-    3145200,
-    5515900,
-    14386600,
-    6134800,
-    4258500,
-    4297300,
-    4349900,
-    4009500,
-    7607300,
-    5223000,
-    3648600,
-    3425000,
-    2729700,
-    3830300,
-    3960700,
-    3847800,
-    2859100,
-    5324400,
-    5867600,
-    7690900,
-    6650800,
-    7186300,
-    5695000,
-    3941800,
-    3286000,
-    3030400,
-    3687900,
-    5229700,
-    3691200,
-    3250400,
-    3168000,
-    3085100,
-    3499300,
-    3163400,
-    2198300,
-    3305500,
-    2848800,
-    2340700,
-    2095600,
-    2970100,
-    2153000,
-    3383900,
-    2031300,
-    3157700,
-    2664100,
-    2409200,
-    2763800,
-    5391500,
-    3008000,
-    2453000,
-    2495800,
-    1889500,
-    2087700,
-    2680400,
-    2246500,
-    1780400,
-    4231300,
-    4153700,
-    2737500,
-    1843400,
-    2275500,
-    2146900,
-    3034200,
-    2627400,
-    3385400,
-    6313300,
-    10629700,
-    6798300,
-    6866300,
-    4808900,
-    8126900,
-    3841800,
-    4797100,
-    3718800,
-    3139700,
-    5083800,
-    4645500,
-    4516400,
-    6912200,
-    2863700,
-    3545100,
-    3708200,
-    4726600,
-    4022500,
-    3548700,
-    2898700,
-    2551000,
-    3592900,
-    3340500,
-    2459200,
-    2770400,
-    2449000,
-    1994600,
-    2692100,
-    2053200,
-    2984200,
-    4234200,
-    3295200,
-    4513100,
-    4307900,
-    6449300,
-    3909000,
-    3347200,
-    4661800,
-    3507800,
-    4366200,
-    3569400,
-    4375100,
-    3745600,
-    3718700,
-    2923000,
-    2808000,
-    3727900,
-    2363200,
-    3058600,
-    2259500,
-    4067400,
-    2353800,
-    3803100,
-    2639300,
-    4229400,
-    3035300,
-    4918300,
-    4662600,
-    5043300,
-    4324900,
-    4552500,
-    11804200,
-    14146600,
-    6768600,
-    6697000,
-    6449900,
-    4752400,
-    7693000,
-    4709600,
-    3831100,
-    6140000,
-    3336700,
-    3073000,
-    4075900,
-    5360700,
-    6505700,
-    3955400,
-    3122100,
-    5340200,
-    3275500,
-    3285000,
-    2895500,
-    4282400,
-    3020100,
-    3036900,
-    3929900,
-    4570900,
-    4035000,
-    3903200,
-    4389700,
-    3436000,
-    2408100,
-    2016900,
-    2828200,
-    3005600,
-    6746500,
-    4373200,
-    3763400,
-    3916600,
-    3694300,
-    2646700,
-    3888700,
-    4112600,
-    3087000,
-    2827200,
-    2990200,
-    3084600,
-    2761400,
-    3300000,
-    3286400,
-    3738400,
-    3884800,
-    4825400,
-    5414400,
-    3765000,
-    3025000,
-    1802200,
-    3651300,
-    3959500,
-    3082200,
-    3592300,
-    7650400,
-    4293600,
-    4267700,
-    6789900,
-    10158700,
-    5483900,
-    5480100,
-    4118200,
-    4371600,
-    3352700,
-    8706300,
-    2960800,
-    3052500,
-    1166500,
-    1455100,
-    2794000,
-    2252600,
-    2116200,
-    5643500,
-    5012100,
-    3187400,
-    3183100,
-    3107700,
-    3250100,
-    3541400,
-    7217300,
-    5712600,
-    4774300,
-    8534400,
-    6962000,
-    5645300,
-    4974500,
-    4368700,
-    4115300,
-    4166300,
-    3942800,
-    7410800,
-    5713000,
-    4357000,
-    8324900,
-    8554200,
-    6293600,
-    5448400,
-    6576300,
-    5718600,
-    8759900,
-    8657000,
-    6589700,
-    5208300,
-    5033200,
-    3616200,
-    6590800,
-    7602400,
-    5529100,
-    5108600,
-    6208100,
-    5098200,
-    3486900,
-    6206600,
-    4329200,
-    5822300,
-    4802300,
-    4728400,
-    4591600,
-    4862400,
-    10895000,
-    17406400,
-    11679200,
-    6456200,
-    7305600,
-    4459800,
-    10467300,
-    4080500,
-    6268300,
-    5441600,
-    4715300,
-    4429400,
-    4410200,
-    4575900,
-    3746700,
-    3588800,
-    2757700,
-    3331000,
-    4040100,
-    6802400,
-    5889200,
-    6115800,
-    6307500,
-    4749600,
-    5229500,
-    6194200,
-    5250000,
-    5779700,
-    7111000,
-    9617000,
-    6492900,
-    5067700,
-    4641700,
-    2664500,
-    5129100,
-    5068500,
-    5536900,
-    3952500,
-    4452100,
-    4479900,
-    3667500,
-    3225800,
-    3234000,
-    3870200,
-    4991700,
-    6421200,
-    5591800,
-    5854400,
-    4789600,
-    4131000,
-    3779300,
-    3211800,
-    3402000,
-    3386500,
-    10808900,
-    8535300,
-    5821800,
-    4871300,
-    5161900,
-    4909200,
-    4728000,
-    6747400,
-    5176900,
-    17786900,
-    25030700,
-    9676900,
-    7214600,
-    10731500,
-    15852500,
-    8282600,
-    6910500,
-    6947400,
-    6957500,
-    9172100,
-    7527300,
-    6269500,
-    5863800,
-    7903100,
-    4800200,
-    8615000,
-    4508400,
-    4552900,
-    3206800,
-    4624000,
-    5823400,
-    4771400,
-    5787300,
-    7269900,
-    5123700,
-    5060600,
-    4361300,
-    4363200,
-    4719900,
-    5541200,
-    8098700,
-    9881800,
-    6869000,
-    5589500,
-    4293800,
-    4203000,
-    4285500,
-    4700600,
-    4752600,
-    4052600,
-    4675200,
-    4191700,
-    5201600,
-    2876300,
-    3871100,
-    4774100,
-    5541800,
-    2631400,
-    4343100,
-    3593200,
-    3137600,
-    3630300,
-    6521600,
-    3649300,
-    5207600,
-    4449300,
-    3855000,
-    3538800,
-    6637100,
-    5484900,
-    4165500,
-    10397200,
-    10780400,
-    5718700,
-    4888900,
-    4469100,
-    5111400,
-    10194800,
-    5179400,
-    7368200,
-    3855100,
-    3673700,
-    3112700,
-    5228700,
-    4103800,
-    4516500,
-    4762900,
-    3113100,
-    3292400,
-    2641800,
-    6568300,
-    5802200,
-    3889700,
-    4527800,
-    3709600,
-    3475300,
-    6611900,
-    3917100,
-    2924300,
-    4405100,
-    3203900,
-    6847300,
-    3130800,
-    3335700,
-    4708800,
-    3429800,
-    3323900,
-    5822000,
-    3878600,
-    3207600,
-    4378000,
-    5908100,
-    3295500,
-    3497400,
-    2947600,
-    4097100,
-    3551400,
-    2437300,
-    3824400,
-    4727100,
-    4037300,
-    3563900,
-    5462700,
-    3905600,
-    3759400,
-    3752600,
-    1732500,
-    6302500,
-    3447300,
-    2978800,
-    4023700,
-    4568900,
-    4340700,
-    3852200,
-    12876100,
-    15622300
-   ],
-   "e10": [
-    549.93,
-    536.24,
-    523.41,
-    512.16,
-    501.81,
-    490.81,
-    481.1,
-    474.93,
-    469.8,
-    465.83,
-    462.98,
-    459.98,
-    457.4,
-    455.09,
-    452.53,
-    448.53,
-    445.38,
-    441.24,
-    437.3,
-    431.6,
-    427.4,
-    424.73,
-    423.37,
-    424.02,
-    425.11,
-    427.15,
-    429.0,
-    430.51,
-    431.39,
-    432.7,
-    434.55,
-    435.84,
-    437.69,
-    437.65,
-    437.82,
-    438.26,
-    438.14,
-    437.64,
-    436.81,
-    439.41,
-    442.94,
-    446.54,
-    448.85,
-    450.9,
-    453.31,
-    453.98,
-    454.11,
-    452.33,
-    450.89,
-    449.53,
-    448.07,
-    446.09,
-    444.72,
-    443.99,
-    444.36,
-    445.61,
-    445.46,
-    446.18,
-    444.16,
-    442.25,
-    441.59,
-    430.0,
-    423.59,
-    419.18,
-    414.12,
-    409.35,
-    405.76,
-    402.4,
-    400.96,
-    401.45,
-    400.78,
-    399.94,
-    397.35,
-    394.84,
-    392.72,
-    391.46,
-    387.06,
-    380.15,
-    372.98,
-    366.98,
-    366.56,
-    363.56,
-    361.54,
-    359.61,
-    357.93,
-    355.43,
-    354.23,
-    352.22,
-    351.8,
-    351.83,
-    353.48,
-    356.07,
-    358.35,
-    360.65,
-    363.25,
-    365.32,
-    368.15,
-    370.5,
-    372.77,
-    374.99,
-    376.62,
-    377.83,
-    381.13,
-    384.08,
-    386.88,
-    390.12,
-    395.03,
-    399.69,
-    402.95,
-    404.97,
-    406.67,
-    406.85,
-    407.99,
-    408.76,
-    409.6,
-    410.6,
-    409.29,
-    409.87,
-    410.6,
-    411.44,
-    412.44,
-    413.13,
-    413.66,
-    413.51,
-    413.54,
-    409.57,
-    408.14,
-    403.51,
-    398.88,
-    394.89,
-    392.2,
-    390.41,
-    389.89,
-    388.99,
-    388.42,
-    388.14,
-    388.86,
-    386.97,
-    385.58,
-    384.0,
-    383.68,
-    381.81,
-    379.92,
-    376.91,
-    375.11,
-    373.12,
-    371.06,
-    370.22,
-    369.41,
-    369.1,
-    369.78,
-    370.27,
-    370.53,
-    370.57,
-    370.37,
-    370.43,
-    369.26,
-    367.16,
-    363.64,
-    359.13,
-    355.42,
-    353.64,
-    350.85,
-    349.06,
-    346.26,
-    344.84,
-    345.97,
-    346.45,
-    347.97,
-    349.66,
-    351.73,
-    352.04,
-    352.29,
-    354.07,
-    355.73,
-    355.58,
-    355.72,
-    355.4,
-    355.64,
-    353.82,
-    352.85,
-    351.3,
-    350.88,
-    352.29,
-    352.61,
-    352.17,
-    351.87,
-    351.42,
-    350.63,
-    351.01,
-    353.02,
-    355.65,
-    357.51,
-    358.71,
-    359.27,
-    358.18,
-    357.45,
-    357.98,
-    358.24,
-    357.24,
-    354.78,
-    354.18,
-    352.83,
-    352.34,
-    351.61,
-    351.09,
-    350.43,
-    348.08,
-    346.49,
-    344.57,
-    342.04,
-    339.71,
-    338.54,
-    339.42,
-    342.72,
-    344.78,
-    346.48,
-    347.76,
-    349.59,
-    351.46,
-    348.99,
-    347.22,
-    345.96,
-    344.42,
-    342.77,
-    341.45,
-    338.89,
-    336.72,
-    335.29,
-    334.91,
-    335.3,
-    334.99,
-    334.29,
-    332.61,
-    331.13,
-    328.76,
-    325.79,
-    325.5,
-    324.27,
-    323.41,
-    322.34,
-    321.94,
-    322.1,
-    322.23,
-    323.06,
-    324.09,
-    328.12,
-    330.12,
-    332.7,
-    334.6,
-    337.48,
-    340.92,
-    342.78,
-    343.71,
-    345.7,
-    347.54,
-    349.05,
-    350.59,
-    350.93,
-    351.3,
-    351.75,
-    352.01,
-    352.1,
-    351.72,
-    348.37,
-    345.31,
-    343.62,
-    342.61,
-    341.96,
-    340.51,
-    338.17,
-    333.04,
-    327.84,
-    323.52,
-    318.54,
-    313.42,
-    309.93,
-    308.07,
-    306.8,
-    306.42,
-    304.79,
-    303.84,
-    301.62,
-    300.1,
-    298.88,
-    293.98,
-    291.38,
-    287.39,
-    283.93,
-    280.83,
-    277.89,
-    274.12,
-    272.01,
-    270.55,
-    268.71,
-    267.71,
-    266.16,
-    264.79,
-    261.5,
-    260.35,
-    259.88,
-    259.73,
-    260.22,
-    260.34,
-    262.28,
-    264.25,
-    267.43,
-    270.37,
-    272.57,
-    273.03,
-    273.16,
-    272.54,
-    268.32,
-    265.33,
-    263.3,
-    260.16,
-    257.58,
-    255.87,
-    254.37,
-    251.55,
-    248.95,
-    247.48,
-    245.19,
-    244.45,
-    244.2,
-    243.68,
-    243.55,
-    243.69,
-    243.05,
-    242.37,
-    240.11,
-    237.43,
-    237.91,
-    237.51,
-    238.81,
-    240.51,
-    241.23,
-    242.57,
-    243.41,
-    245.69,
-    244.47,
-    244.65,
-    243.68,
-    243.59,
-    243.59,
-    244.04,
-    245.26,
-    246.84,
-    248.43,
-    248.75,
-    250.16,
-    250.68,
-    249.86,
-    248.22,
-    246.01,
-    244.37,
-    244.96,
-    246.9,
-    248.37,
-    249.28,
-    248.34,
-    247.69,
-    246.38,
-    244.9,
-    244.27,
-    246.99,
-    251.9,
-    253.76,
-    254.21,
-    254.98,
-    254.33,
-    252.63,
-    249.95,
-    246.94,
-    241.82,
-    234.95,
-    229.75,
-    225.67,
-    220.33,
-    215.75,
-    211.96,
-    209.32,
-    207.0,
-    204.53,
-    204.2,
-    204.61,
-    204.68,
-    205.83,
-    208.35,
-    210.12,
-    212.2,
-    213.79,
-    215.4,
-    216.9,
-    219.39,
-    219.64,
-    220.54,
-    223.22,
-    225.77,
-    227.4,
-    227.36,
-    225.72,
-    223.26,
-    223.6,
-    226.17,
-    230.35,
-    236.37,
-    238.46,
-    240.64,
-    242.58,
-    245.29,
-    247.84,
-    250.1,
-    252.84,
-    256.5,
-    257.81,
-    257.98,
-    260.26,
-    260.94,
-    259.69,
-    260.31,
-    262.52,
-    264.29,
-    266.29,
-    268.1,
-    269.16,
-    269.94,
-    273.44,
-    276.72,
-    279.65,
-    280.82,
-    280.63,
-    281.56,
-    278.82,
-    274.9,
-    271.26,
-    267.18,
-    264.46,
-    264.67,
-    263.41,
-    261.07,
-    259.54,
-    257.61,
-    256.14,
-    252.89,
-    250.67,
-    248.53,
-    246.16,
-    243.4,
-    241.54,
-    241.25,
-    241.26,
-    240.61,
-    240.28,
-    239.89,
-    238.59,
-    239.04,
-    239.63,
-    239.36,
-    238.8,
-    239.14,
-    241.42,
-    242.11,
-    243.01,
-    245.51,
-    247.24,
-    251.48,
-    253.72,
-    254.61,
-    253.48,
-    252.8,
-    251.95,
-    251.64,
-    251.61,
-    250.61,
-    250.23,
-    249.54,
-    247.68,
-    245.79,
-    244.14,
-    242.95,
-    242.15,
-    242.32,
-    242.99,
-    241.64,
-    238.83,
-    235.71,
-    232.44,
-    230.9,
-    231.11,
-    231.43,
-    232.04,
-    231.02,
-    229.59,
-    228.35,
-    226.44,
-    225.01,
-    223.18,
-    222.7,
-    220.05,
-    217.13
-   ],
-   "e30": [
-    549.93,
-    545.07,
-    539.95,
-    534.89,
-    529.75,
-    524.05,
-    518.46,
-    513.86,
-    509.53,
-    505.55,
-    501.98,
-    498.4,
-    495.0,
-    491.76,
-    488.48,
-    484.75,
-    481.29,
-    477.51,
-    473.77,
-    469.39,
-    465.46,
-    462.06,
-    459.17,
-    457.09,
-    455.34,
-    454.12,
-    453.03,
-    452.02,
-    450.94,
-    450.15,
-    449.68,
-    449.16,
-    448.96,
-    448.21,
-    447.59,
-    447.12,
-    446.51,
-    445.79,
-    444.97,
-    445.36,
-    446.23,
-    447.3,
-    448.07,
-    448.85,
-    449.83,
-    450.29,
-    450.58,
-    450.17,
-    449.8,
-    449.39,
-    448.88,
-    448.13,
-    447.51,
-    447.07,
-    447.0,
-    447.28,
-    447.12,
-    447.26,
-    446.48,
-    445.65,
-    445.2,
-    440.85,
-    437.88,
-    435.39,
-    432.55,
-    429.67,
-    427.08,
-    424.51,
-    422.58,
-    421.35,
-    419.84,
-    418.31,
-    416.2,
-    414.1,
-    412.1,
-    410.4,
-    407.62,
-    403.84,
-    399.77,
-    395.91,
-    393.9,
-    391.07,
-    388.58,
-    386.15,
-    383.84,
-    381.28,
-    379.19,
-    376.87,
-    375.13,
-    373.63,
-    372.81,
-    372.48,
-    372.23,
-    372.15,
-    372.33,
-    372.48,
-    373.02,
-    373.54,
-    374.15,
-    374.85,
-    375.44,
-    375.94,
-    377.23,
-    378.54,
-    379.89,
-    381.49,
-    383.79,
-    386.17,
-    388.2,
-    389.86,
-    391.44,
-    392.49,
-    393.82,
-    395.01,
-    396.19,
-    397.41,
-    397.8,
-    398.74,
-    399.72,
-    400.72,
-    401.77,
-    402.7,
-    403.56,
-    404.16,
-    404.78,
-    403.93,
-    403.79,
-    402.43,
-    400.85,
-    399.31,
-    398.07,
-    397.06,
-    396.44,
-    395.7,
-    395.06,
-    394.54,
-    394.38,
-    393.35,
-    392.45,
-    391.45,
-    390.85,
-    389.72,
-    388.54,
-    386.92,
-    385.63,
-    384.25,
-    382.8,
-    381.74,
-    380.71,
-    379.87,
-    379.42,
-    378.97,
-    378.5,
-    378.0,
-    377.45,
-    377.02,
-    376.18,
-    374.98,
-    373.23,
-    371.01,
-    368.93,
-    367.43,
-    365.54,
-    363.96,
-    362.01,
-    360.49,
-    359.88,
-    359.15,
-    358.87,
-    358.77,
-    358.91,
-    358.56,
-    358.23,
-    358.48,
-    358.78,
-    358.53,
-    358.39,
-    358.11,
-    358.02,
-    357.22,
-    356.65,
-    355.86,
-    355.41,
-    355.62,
-    355.52,
-    355.18,
-    354.88,
-    354.52,
-    354.04,
-    353.96,
-    354.48,
-    355.32,
-    356.0,
-    356.52,
-    356.86,
-    356.63,
-    356.47,
-    356.72,
-    356.9,
-    356.63,
-    355.8,
-    355.52,
-    354.95,
-    354.64,
-    354.23,
-    353.88,
-    353.47,
-    352.44,
-    351.59,
-    350.58,
-    349.29,
-    348.0,
-    347.05,
-    346.81,
-    347.51,
-    347.93,
-    348.33,
-    348.66,
-    349.25,
-    349.94,
-    349.16,
-    348.52,
-    347.99,
-    347.31,
-    346.54,
-    345.83,
-    344.64,
-    343.5,
-    342.55,
-    341.95,
-    341.63,
-    341.12,
-    340.47,
-    339.48,
-    338.51,
-    337.19,
-    335.59,
-    334.86,
-    333.82,
-    332.9,
-    331.9,
-    331.14,
-    330.61,
-    330.11,
-    329.89,
-    329.82,
-    330.88,
-    331.41,
-    332.24,
-    332.94,
-    334.07,
-    335.52,
-    336.52,
-    337.26,
-    338.38,
-    339.5,
-    340.56,
-    341.65,
-    342.35,
-    343.04,
-    343.73,
-    344.34,
-    344.87,
-    345.2,
-    344.43,
-    343.6,
-    343.11,
-    342.78,
-    342.54,
-    341.99,
-    341.06,
-    339.05,
-    336.82,
-    334.71,
-    332.22,
-    329.52,
-    327.24,
-    325.47,
-    323.89,
-    322.66,
-    321.03,
-    319.65,
-    317.84,
-    316.25,
-    314.78,
-    312.01,
-    309.93,
-    307.31,
-    304.8,
-    302.36,
-    299.92,
-    297.17,
-    294.93,
-    292.93,
-    290.84,
-    289.05,
-    287.13,
-    285.29,
-    282.8,
-    281.01,
-    279.52,
-    278.2,
-    277.18,
-    276.13,
-    275.79,
-    275.62,
-    276.02,
-    276.51,
-    276.89,
-    276.78,
-    276.58,
-    276.14,
-    274.41,
-    272.95,
-    271.74,
-    270.08,
-    268.53,
-    267.21,
-    265.95,
-    264.2,
-    262.47,
-    261.07,
-    259.38,
-    258.2,
-    257.23,
-    256.2,
-    255.35,
-    254.64,
-    253.7,
-    252.77,
-    251.3,
-    249.63,
-    249.01,
-    248.16,
-    247.93,
-    247.94,
-    247.72,
-    247.78,
-    247.74,
-    248.27,
-    247.67,
-    247.53,
-    247.0,
-    246.75,
-    246.55,
-    246.52,
-    246.79,
-    247.25,
-    247.79,
-    247.94,
-    248.5,
-    248.79,
-    248.62,
-    248.12,
-    247.34,
-    246.67,
-    246.73,
-    247.31,
-    247.8,
-    248.16,
-    247.9,
-    247.7,
-    247.23,
-    246.65,
-    246.32,
-    247.15,
-    248.88,
-    249.74,
-    250.16,
-    250.69,
-    250.74,
-    250.37,
-    249.56,
-    248.52,
-    246.6,
-    243.85,
-    241.43,
-    239.23,
-    236.46,
-    233.8,
-    231.29,
-    229.1,
-    227.0,
-    224.84,
-    223.41,
-    222.32,
-    221.2,
-    220.54,
-    220.49,
-    220.33,
-    220.41,
-    220.44,
-    220.59,
-    220.78,
-    221.42,
-    221.38,
-    221.58,
-    222.47,
-    223.42,
-    224.15,
-    224.35,
-    223.96,
-    223.2,
-    223.32,
-    224.25,
-    225.86,
-    228.28,
-    229.55,
-    230.9,
-    232.21,
-    233.85,
-    235.49,
-    237.09,
-    238.9,
-    241.1,
-    242.56,
-    243.6,
-    245.34,
-    246.54,
-    247.03,
-    248.06,
-    249.64,
-    251.1,
-    252.66,
-    254.18,
-    255.45,
-    256.62,
-    258.72,
-    260.83,
-    262.89,
-    264.39,
-    265.38,
-    266.7,
-    266.69,
-    266.08,
-    265.35,
-    264.29,
-    263.51,
-    263.64,
-    263.26,
-    262.44,
-    261.81,
-    260.98,
-    260.24,
-    258.82,
-    257.65,
-    256.44,
-    255.09,
-    253.54,
-    252.22,
-    251.43,
-    250.78,
-    249.93,
-    249.21,
-    248.5,
-    247.48,
-    247.07,
-    246.76,
-    246.2,
-    245.56,
-    245.25,
-    245.66,
-    245.63,
-    245.73,
-    246.44,
-    246.99,
-    248.51,
-    249.5,
-    250.09,
-    249.98,
-    249.96,
-    249.84,
-    249.87,
-    249.97,
-    249.72,
-    249.64,
-    249.44,
-    248.78,
-    248.04,
-    247.31,
-    246.69,
-    246.16,
-    245.96,
-    245.96,
-    245.29,
-    244.06,
-    242.62,
-    241.01,
-    239.91,
-    239.41,
-    238.98,
-    238.71,
-    237.92,
-    236.97,
-    236.05,
-    234.88,
-    233.83,
-    232.6,
-    231.83,
-    230.3,
-    228.6
-   ],
-   "pat": [
-    {
-     "kind": "resistance line",
-     "end": "2025-12-12",
-     "lines": [
-      [
-       "2025-12-12",
-       362.7099914550781,
-       "2026-12-10",
-       267.8674318111143,
-       0
-      ]
-     ],
-     "label": null
-    },
-    {
-     "kind": "support line",
-     "end": "2026-11-10",
-     "fill": true,
-     "lines": [
-      [
-       "2026-06-18",
-       190.1199951171875,
-       "2026-12-10",
-       250.70768162824106,
-       0
-      ]
-     ],
-     "label": {
-      "time": "2026-11-10",
-      "up": false,
-      "text": "SUPPORT BREAK"
-     }
-    }
-   ]
   },
   "AMAT": {
    "d": [
@@ -17731,7 +13718,7 @@
     323.79,
     326.23,
     323.5,
-    303.0
+    305.95
    ],
    "l": [
     169.49,
@@ -18235,7 +14222,7 @@
     312.71,
     310.7,
     296.29,
-    299.93
+    298.18
    ],
    "c": [
     171.13,
@@ -18739,7 +14726,7 @@
     316.38,
     325.98,
     296.9,
-    301.34
+    305.28
    ],
    "v": [
     6698600,
@@ -19243,7 +15230,7 @@
     5025200,
     5625900,
     9370100,
-    256080
+    1575739
    ],
    "e10": [
     171.13,
@@ -19747,7 +15734,7 @@
     327.77,
     327.45,
     321.89,
-    318.16
+    318.87
    ],
    "e30": [
     171.13,
@@ -20251,7 +16238,7 @@
     355.41,
     353.51,
     349.86,
-    346.73
+    346.98
    ],
    "pat": [
     {
@@ -21896,7 +17883,7 @@
     484.05,
     487.24,
     480.1,
-    473.0
+    476.98
    ],
    "l": [
     270.58,
@@ -22400,7 +18387,7 @@
     477.2,
     477.0,
     469.78,
-    471.63
+    470.89
    ],
    "c": [
     273.41,
@@ -22904,7 +18891,7 @@
     481.12,
     481.92,
     471.67,
-    473.0
+    475.81
    ],
    "v": [
     4493500,
@@ -23408,7 +19395,7 @@
     1939700,
     1777700,
     2309800,
-    6359
+    322954
    ],
    "e10": [
     273.41,
@@ -23912,7 +19899,7 @@
     474.66,
     475.98,
     475.19,
-    474.79
+    475.31
    ],
    "e30": [
     273.41,
@@ -24416,7 +20403,7 @@
     461.55,
     462.86,
     463.43,
-    464.05
+    464.23
    ],
    "pat": [
     {
@@ -25016,7 +21003,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     226.41,
@@ -25519,7 +21507,8 @@
     255.83,
     256.85,
     259.67,
-    254.77
+    254.77,
+    251.0
    ],
    "h": [
     231.2,
@@ -26022,7 +22011,8 @@
     257.85,
     261.56,
     260.8,
-    258.53
+    258.53,
+    255.59
    ],
    "l": [
     226.26,
@@ -26525,7 +22515,8 @@
     254.15,
     255.66,
     254.09,
-    249.19
+    249.19,
+    250.6
    ],
    "c": [
     230.26,
@@ -27028,7 +23019,8 @@
     255.26,
     259.43,
     257.55,
-    249.89
+    249.89,
+    255.55
    ],
    "v": [
     35385800,
@@ -27531,7 +23523,8 @@
     30139500,
     30973200,
     28756900,
-    35268900
+    35268900,
+    7502213
    ],
    "e10": [
     230.26,
@@ -28034,7 +24027,8 @@
     256.94,
     257.39,
     257.42,
-    256.05
+    256.05,
+    255.96
    ],
    "e30": [
     230.26,
@@ -28537,7 +24531,8 @@
     256.97,
     257.13,
     257.15,
-    256.69
+    256.69,
+    256.61
    ],
    "pat": [
     {
@@ -28579,8 +24574,8 @@
       [
        "2026-08-03",
        287.20001220703125,
-       "2026-12-10",
-       271.5585420028023,
+       "2026-12-11",
+       271.38665771484375,
        0
       ]
      ],
@@ -28594,8 +24589,8 @@
       [
        "2026-02-17",
        196.0,
-       "2026-12-10",
-       219.10142408098494,
+       "2026-12-11",
+       219.2135669163295,
        0
       ]
      ],
@@ -28615,7 +24610,7 @@
       [
        "2026-11-10",
        305.75999450683594,
-       "2026-12-10",
+       "2026-12-11",
        305.75999450683594,
        1
       ],
@@ -28654,13 +24649,13 @@
       [
        "2026-10-07",
        265.16,
-       "2026-12-10",
+       "2026-12-11",
        265.16,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": true,
       "text": "BREAKOUT $265.16 \u00b7 your Oct 21 $260 call: breakeven vs thesis broken"
      }
@@ -28672,13 +24667,13 @@
       [
        "2026-10-07",
        250.0,
-       "2026-12-10",
+       "2026-12-11",
        250.0,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": false,
       "text": "BREAKDOWN $250.00 \u00b7 your Oct 21 $260 call: breakeven vs thesis broken"
      }
@@ -28690,13 +24685,13 @@
       [
        "2026-10-07",
        260.0,
-       "2026-12-10",
+       "2026-12-11",
        260.0,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": true,
       "text": "BREAKOUT $260.00 \u00b7 daily CLOSE back above the rising channel's lower line"
      }
@@ -28708,13 +24703,13 @@
       [
        "2026-10-07",
        240.0,
-       "2026-12-10",
+       "2026-12-11",
        240.0,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": false,
       "text": "BREAKDOWN $240.00 \u00b7 daily CLOSE back above the rising channel's lower line"
      }
@@ -28726,13 +24721,13 @@
       [
        "2026-10-08",
        257.5,
-       "2026-12-10",
+       "2026-12-11",
        257.5,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": true,
       "text": "BREAKOUT $257.50 \u00b7 your two AMZN calls: bounce target vs stop (today's low / daily 30 EMA)"
      }
@@ -28744,13 +24739,13 @@
       [
        "2026-10-08",
        253.5,
-       "2026-12-10",
+       "2026-12-11",
        253.5,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": false,
       "text": "BREAKDOWN $253.50 \u00b7 your two AMZN calls: bounce target vs stop (today's low / daily 30 EMA)"
      }
@@ -28762,13 +24757,13 @@
       [
        "2026-10-08",
        263.04,
-       "2026-12-10",
+       "2026-12-11",
        263.04,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": true,
       "text": "BREAKOUT $263.04 \u00b7 your two AMZN calls: both-call breakeven at expiry vs the old cut line"
      }
@@ -28780,13 +24775,13 @@
       [
        "2026-10-08",
        250.0,
-       "2026-12-10",
+       "2026-12-11",
        250.0,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": false,
       "text": "BREAKDOWN $250.00 \u00b7 your two AMZN calls: both-call breakeven at expiry vs the old cut line"
      }
@@ -28798,13 +24793,13 @@
       [
        "2026-10-09",
        260.0,
-       "2026-12-10",
+       "2026-12-11",
        260.0,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": true,
       "text": "BREAKOUT $260.00 \u00b7 breakout confirm: daily CLOSE above $260 (back in the rising channel)"
      }
@@ -28816,13 +24811,13 @@
       [
        "2026-10-09",
        250.0,
-       "2026-12-10",
+       "2026-12-11",
        250.0,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": false,
       "text": "BREAKDOWN $250.00 \u00b7 breakout confirm: daily CLOSE above $260 (back in the rising channel)"
      }
@@ -28834,13 +24829,13 @@
       [
        "2026-11-30",
        275.34,
-       "2026-12-10",
+       "2026-12-11",
        275.34,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": true,
       "text": "BREAKOUT $275.34 \u00b7 two-path kill lines: a close over the 275.34 lower high ends path 1 (down); a close under 229.36 ends path 2 (up). a drawing, not a signal"
      }
@@ -28852,13 +24847,13 @@
       [
        "2026-11-30",
        229.36,
-       "2026-12-10",
+       "2026-12-11",
        229.36,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": false,
       "text": "BREAKDOWN $229.36 \u00b7 two-path kill lines: a close over the 275.34 lower high ends path 1 (down); a close under 229.36 ends path 2 (up). a drawing, not a signal"
      }
@@ -29275,7 +25270,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      252.86,
@@ -29687,7 +25683,8 @@
      249.81,
      250.34,
      249.53,
-     251.0
+     251.0,
+     253.6
     ],
     "h": [
      254.49,
@@ -30099,7 +26096,8 @@
      250.82,
      250.99,
      250.65,
-     253.55
+     253.94,
+     255.9
     ],
     "l": [
      251.88,
@@ -30511,7 +26509,8 @@
      249.28,
      249.18,
      249.53,
-     250.77
+     250.6,
+     253.54
     ],
     "c": [
      252.65,
@@ -30923,7 +26922,8 @@
      250.38,
      249.58,
      249.9,
-     253.46
+     253.57,
+     255.74
     ],
     "v": [
      16087488,
@@ -31335,7 +27335,8 @@
      2742884,
      3265114,
      4402642,
-     1390188
+     5609413,
+     2005001
     ],
     "e10": [
      252.65,
@@ -31747,7 +27748,8 @@
      253.55,
      252.83,
      252.29,
-     252.51
+     252.53,
+     253.11
     ],
     "e30": [
      252.65,
@@ -32159,7 +28161,8 @@
      255.65,
      255.26,
      254.91,
-     254.82
+     254.83,
+     254.89
     ],
     "pat": []
    }
@@ -32666,7 +28669,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     180.01,
@@ -33169,7 +29173,8 @@
     306.63,
     311.91,
     311.56,
-    323.92
+    323.92,
+    330.16
    ],
    "h": [
     184.87,
@@ -33672,7 +29677,8 @@
     311.5,
     315.1,
     318.05,
-    345.7
+    345.7,
+    345.99
    ],
    "l": [
     176.43,
@@ -34175,7 +30181,8 @@
     300.75,
     305.55,
     306.69,
-    322.03
+    322.03,
+    329.5
    ],
    "c": [
     183.2,
@@ -34678,7 +30685,8 @@
     310.22,
     312.04,
     316.37,
-    322.66
+    322.66,
+    345.72
    ],
    "v": [
     41295200,
@@ -35181,7 +31189,8 @@
     22523600,
     24122200,
     37570100,
-    56953700
+    56953700,
+    15159098
    ],
    "e10": [
     183.2,
@@ -35684,7 +31693,8 @@
     324.59,
     322.3,
     321.23,
-    321.49
+    321.49,
+    325.89
    ],
    "e30": [
     183.2,
@@ -36187,7 +32197,8 @@
     329.84,
     328.69,
     327.9,
-    327.56
+    327.56,
+    328.73
    ],
    "pat": [
     {
@@ -36261,8 +32272,8 @@
       [
        "2026-06-03",
        495.0,
-       "2026-12-10",
-       348.7720439539546,
+       "2026-12-11",
+       347.66425640815123,
        0
       ]
      ],
@@ -36276,8 +32287,8 @@
       [
        "2026-06-03",
        374.76113675547913,
-       "2026-12-10",
-       228.53318070943376,
+       "2026-12-11",
+       227.4253931636304,
        1
       ]
      ]
@@ -36296,7 +32307,7 @@
       [
        "2026-04-09",
        414.7200012207031,
-       "2026-12-10",
+       "2026-12-11",
        414.7200012207031,
        1
       ],
@@ -37337,7 +33348,7 @@
     196.96,
     188.04,
     189.32,
-    189.32
+    180.0
    ],
    "h": [
     25.2,
@@ -38345,7 +34356,7 @@
     182.02,
     187.68,
     179.81,
-    178.41
+    170.91
    ],
    "c": [
     23.6,
@@ -38849,7 +34860,7 @@
     188.74,
     193.59,
     180.31,
-    179.66
+    176.71
    ],
    "v": [
     8092500,
@@ -39353,7 +35364,7 @@
     12354000,
     10830900,
     11627100,
-    732720
+    3661894
    ],
    "e10": [
     23.6,
@@ -39857,7 +35868,7 @@
     197.25,
     196.58,
     193.62,
-    191.08
+    190.55
    ],
    "e30": [
     23.6,
@@ -40361,7 +36372,7 @@
     198.74,
     198.4,
     197.24,
-    196.1
+    195.91
    ],
    "pat": [
     {
@@ -40805,7 +36816,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      284.32,
@@ -41217,7 +37229,8 @@
      180.61,
      182.54,
      181.68,
-     179.67
+     180.0,
+     176.12
     ],
     "h": [
      285.1,
@@ -41629,7 +37642,8 @@
      183.29,
      183.52,
      183.26,
-     181.33
+     181.33,
+     178.49
     ],
     "l": [
      266.66,
@@ -42041,7 +38055,8 @@
      179.9,
      181.25,
      179.81,
-     177.84
+     170.91,
+     175.92
     ],
     "c": [
      271.05,
@@ -42453,7 +38468,8 @@
      182.54,
      181.67,
      180.34,
-     178.14
+     176.04,
+     176.78
     ],
     "v": [
      4841666,
@@ -42865,7 +38881,8 @@
      1039212,
      944683,
      1427057,
-     806522
+     2995567,
+     674877
     ],
     "e10": [
      271.05,
@@ -43277,7 +39294,8 @@
      186.15,
      185.34,
      184.43,
-     183.29
+     182.9,
+     181.79
     ],
     "e30": [
      271.05,
@@ -43689,7 +39707,8 @@
      192.94,
      192.21,
      191.45,
-     190.59
+     190.45,
+     189.57
     ],
     "pat": []
    }
@@ -44701,7 +40720,7 @@
     181.37,
     181.95,
     172.4,
-    172.4
+    167.03
    ],
    "h": [
     360.2,
@@ -45205,7 +41224,7 @@
     186.47,
     182.39,
     174.43,
-    167.29
+    168.5
    ],
    "l": [
     351.88,
@@ -45709,7 +41728,7 @@
     180.6,
     173.41,
     166.85,
-    167.0
+    165.71
    ],
    "c": [
     354.85,
@@ -46213,7 +42232,7 @@
     183.38,
     174.77,
     169.42,
-    167.15
+    167.9
    ],
    "v": [
     7546600,
@@ -46717,7 +42736,7 @@
     5615200,
     7578000,
     11502700,
-    164228
+    1781371
    ],
    "e10": [
     354.85,
@@ -47221,7 +43240,7 @@
     187.96,
     185.56,
     182.63,
-    179.81
+    179.95
    ],
    "e30": [
     354.85,
@@ -47725,7 +43744,7 @@
     202.41,
     200.63,
     198.62,
-    196.59
+    196.63
    ],
    "pat": [
     {
@@ -48329,7 +44348,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     58.88,
@@ -48832,7 +44852,8 @@
     108.86,
     111.98,
     116.68,
-    119.5
+    119.5,
+    115.25
    ],
    "h": [
     58.96,
@@ -49335,7 +45356,8 @@
     114.07,
     119.62,
     121.0,
-    121.24
+    121.24,
+    117.56
    ],
    "l": [
     58.31,
@@ -49838,7 +45860,8 @@
     108.61,
     111.7,
     116.68,
-    115.89
+    115.89,
+    114.66
    ],
    "c": [
     58.59,
@@ -50341,7 +46364,8 @@
     110.64,
     117.01,
     120.57,
-    116.08
+    116.08,
+    117.33
    ],
    "v": [
     26842900,
@@ -50844,7 +46868,8 @@
     24660500,
     34027500,
     28866600,
-    27832200
+    27832200,
+    4542910
    ],
    "e10": [
     58.59,
@@ -51347,7 +47372,8 @@
     103.36,
     105.85,
     108.52,
-    109.9
+    109.9,
+    111.25
    ],
    "e30": [
     58.59,
@@ -51850,7 +47876,8 @@
     102.0,
     102.97,
     104.11,
-    104.88
+    104.88,
+    105.68
    ],
    "pat": [
     {
@@ -51924,8 +47951,8 @@
       [
        "2026-06-04",
        130.3699951171875,
-       "2026-12-10",
-       113.89311777750652,
+       "2026-12-11",
+       113.76734008789063,
        0
       ]
      ],
@@ -51943,8 +47970,8 @@
       [
        "2026-01-12",
        72.80000305175781,
-       "2026-12-10",
-       78.99995422363281,
+       "2026-12-11",
+       79.02691053307575,
        0
       ]
      ],
@@ -53463,7 +49490,7 @@
     176.0,
     175.55,
     171.73,
-    170.45
+    174.32
    ],
    "l": [
     173.41,
@@ -54471,7 +50498,7 @@
     174.04,
     172.51,
     166.38,
-    169.84
+    173.86
    ],
    "v": [
     3063400,
@@ -54975,7 +51002,7 @@
     6720600,
     3279200,
     4225400,
-    81259
+    662786
    ],
    "e10": [
     176.41,
@@ -55479,7 +51506,7 @@
     172.17,
     172.23,
     171.17,
-    170.93
+    171.66
    ],
    "e30": [
     176.41,
@@ -55983,7 +52010,7 @@
     174.1,
     174.0,
     173.51,
-    173.27
+    173.53
    ],
    "pat": [
     {
@@ -56577,7 +52604,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      194.56,
@@ -56989,7 +53017,8 @@
      165.25,
      165.48,
      166.03,
-     169.19
+     169.19,
+     171.49
     ],
     "h": [
      195.98,
@@ -57401,7 +53430,8 @@
      165.61,
      166.7,
      166.68,
-     170.45
+     172.82,
+     174.32
     ],
     "l": [
      193.04,
@@ -57813,7 +53843,8 @@
      164.22,
      165.43,
      165.69,
-     168.89
+     168.89,
+     171.49
     ],
     "c": [
      193.15,
@@ -58225,7 +54256,8 @@
      165.47,
      166.03,
      166.42,
-     169.63
+     171.19,
+     173.85
     ],
     "v": [
      1152728,
@@ -58637,7 +54669,8 @@
      463462,
      408139,
      797339,
-     77739
+     453401,
+     209056
     ],
     "e10": [
      193.15,
@@ -59049,7 +55082,8 @@
      168.38,
      167.95,
      167.67,
-     168.03
+     168.31,
+     169.32
     ],
     "e30": [
      193.15,
@@ -59461,7 +55495,8 @@
      171.18,
      170.85,
      170.56,
-     170.5
+     170.6,
+     170.81
     ],
     "pat": []
    }
@@ -60473,7 +56508,7 @@
     336.23,
     338.98,
     347.98,
-    347.98
+    302.23
    ],
    "h": [
     119.18,
@@ -60977,7 +57012,7 @@
     345.28,
     355.99,
     360.67,
-    302.23
+    311.75
    ],
    "l": [
     115.6,
@@ -61481,7 +57516,7 @@
     331.12,
     336.72,
     328.9,
-    301.67
+    295.01
    ],
    "c": [
     118.69,
@@ -61985,7 +58020,7 @@
     341.99,
     354.01,
     329.99,
-    301.67
+    305.7
    ],
    "v": [
     8156100,
@@ -62489,7 +58524,7 @@
     6251600,
     5764900,
     6546600,
-    1083168
+    5950670
    ],
    "e10": [
     118.69,
@@ -62993,7 +59028,7 @@
     341.35,
     343.66,
     341.17,
-    333.99
+    334.72
    ],
    "e30": [
     118.69,
@@ -63497,7 +59532,7 @@
     365.91,
     365.14,
     362.87,
-    358.92
+    359.18
    ],
    "pat": [
     {
@@ -65106,7 +61141,7 @@
     91.19,
     88.49,
     84.72,
-    82.87
+    82.94
    ],
    "l": [
     94.53,
@@ -65610,7 +61645,7 @@
     87.08,
     83.56,
     82.12,
-    82.75
+    81.77
    ],
    "c": [
     94.75,
@@ -66618,7 +62653,7 @@
     4317400,
     2309700,
     2305100,
-    18483
+    225494
    ],
    "e10": [
     94.75,
@@ -67674,16 +63709,16 @@
       ],
       [
        "2026-12-07",
-       93.51540069580078,
+       93.50152130126953,
        "2026-12-11",
-       82.67220001220703,
+       82.71383819580079,
        1
       ],
       [
        "2026-12-07",
-       87.53899841308593,
+       87.73495788574219,
        "2026-12-11",
-       81.69500122070312,
+       81.10712280273438,
        1
       ]
      ],
@@ -69221,7 +65256,7 @@
     286.39,
     280.96,
     278.45,
-    264.36
+    266.09
    ],
    "l": [
     186.26,
@@ -69725,7 +65760,7 @@
     279.84,
     274.45,
     267.1,
-    262.75
+    259.08
    ],
    "c": [
     196.71,
@@ -70229,7 +66264,7 @@
     280.06,
     278.59,
     268.34,
-    263.94
+    263.32
    ],
    "v": [
     41664500,
@@ -70733,7 +66768,7 @@
     18637400,
     19913700,
     24427100,
-    2523258
+    11098459
    ],
    "e10": [
     196.71,
@@ -71237,7 +67272,7 @@
     283.22,
     282.38,
     279.83,
-    276.94
+    276.83
    ],
    "e30": [
     196.71,
@@ -71741,7 +67776,7 @@
     290.48,
     289.71,
     288.33,
-    286.76
+    286.72
    ],
    "pat": [
     {
@@ -72298,7 +68333,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      351.22,
@@ -72710,7 +68746,8 @@
      268.38,
      268.8,
      267.33,
-     262.97
+     262.97,
+     261.46
     ],
     "h": [
      355.13,
@@ -73122,7 +69159,8 @@
      269.35,
      269.23,
      268.75,
-     265.35
+     266.09,
+     263.5
     ],
     "l": [
      346.1,
@@ -73534,7 +69572,8 @@
      267.8,
      267.1,
      267.33,
-     262.75
+     259.08,
+     261.44
     ],
     "c": [
      346.57,
@@ -73946,7 +69985,8 @@
      268.83,
      267.36,
      268.34,
-     264.93
+     261.47,
+     263.36
     ],
     "v": [
      10405963,
@@ -74358,7 +70398,8 @@
      2014779,
      1940252,
      2659927,
-     2715485
+     8955098,
+     2179671
     ],
     "e10": [
      346.57,
@@ -74770,7 +70811,8 @@
      273.05,
      272.01,
      271.35,
-     270.18
+     269.55,
+     268.42
     ],
     "e30": [
      346.57,
@@ -75182,7 +71224,8 @@
      278.19,
      277.49,
      276.9,
-     276.13
+     275.91,
+     275.1
     ],
     "pat": []
    }
@@ -76194,7 +72237,7 @@
     31.69,
     31.54,
     31.23,
-    31.23
+    29.03
    ],
    "h": [
     29.54,
@@ -76698,7 +72741,7 @@
     31.78,
     32.17,
     31.36,
-    29.08
+    29.12
    ],
    "l": [
     28.72,
@@ -77202,7 +73245,7 @@
     31.27,
     31.14,
     30.18,
-    28.89
+    28.43
    ],
    "c": [
     29.2,
@@ -77706,7 +73749,7 @@
     31.54,
     31.47,
     30.23,
-    28.97
+    28.55
    ],
    "v": [
     10506100,
@@ -78210,7 +74253,7 @@
     9128300,
     6560400,
     10756200,
-    458690
+    4318188
    ],
    "e10": [
     29.2,
@@ -78714,7 +74757,7 @@
     31.78,
     31.72,
     31.45,
-    31.0
+    30.92
    ],
    "e30": [
     29.2,
@@ -79218,7 +75261,7 @@
     32.33,
     32.27,
     32.14,
-    31.94
+    31.91
    ],
    "pat": [
     {
@@ -80826,7 +76869,7 @@
     70.16,
     74.49,
     75.3,
-    67.77
+    68.67
    ],
    "l": [
     37.7,
@@ -81330,7 +77373,7 @@
     67.29,
     70.7,
     69.08,
-    67.42
+    67.11
    ],
    "c": [
     37.84,
@@ -81834,7 +77877,7 @@
     69.38,
     74.35,
     69.2,
-    67.5
+    68.08
    ],
    "v": [
     23327700,
@@ -82338,7 +78381,7 @@
     16743300,
     24333400,
     18682600,
-    867911
+    4823247
    ],
    "e10": [
     37.84,
@@ -82842,7 +78885,7 @@
     70.53,
     71.22,
     70.86,
-    70.25
+    70.35
    ],
    "e30": [
     37.84,
@@ -83346,7 +79389,7 @@
     77.34,
     77.15,
     76.63,
-    76.04
+    76.08
    ],
    "pat": [
     {
@@ -84390,7 +80433,7 @@
     268.85,
     284.49,
     286.09,
-    286.09
+    280.31
    ],
    "h": [
     233.0,
@@ -84894,7 +80937,7 @@
     286.91,
     290.34,
     289.74,
-    280.31
+    282.73
    ],
    "l": [
     229.13,
@@ -85398,7 +81441,7 @@
     267.64,
     280.39,
     273.38,
-    279.4
+    272.4
    ],
    "c": [
     230.12,
@@ -85902,7 +81945,7 @@
     286.19,
     283.59,
     278.38,
-    280.15
+    276.82
    ],
    "v": [
     3872700,
@@ -86406,7 +82449,7 @@
     9425000,
     6899000,
     9052300,
-    160615
+    1471329
    ],
    "e10": [
     230.12,
@@ -86910,7 +82953,7 @@
     261.19,
     265.26,
     267.65,
-    269.92
+    269.31
    ],
    "e30": [
     230.12,
@@ -87414,7 +83457,7 @@
     249.37,
     251.57,
     253.3,
-    255.04
+    254.82
    ],
    "pat": [
     {
@@ -88089,7 +84132,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     623.37,
@@ -88592,7 +84636,8 @@
     638.06,
     659.97,
     661.95,
-    656.61
+    656.61,
+    667.14
    ],
    "h": [
     638.4,
@@ -89095,7 +85140,8 @@
     659.18,
     669.3,
     662.75,
-    673.42
+    673.42,
+    679.86
    ],
    "l": [
     621.53,
@@ -89598,7 +85644,8 @@
     637.32,
     655.2,
     639.75,
-    642.8
+    642.8,
+    660.53
    ],
    "c": [
     632.68,
@@ -90101,7 +86148,8 @@
     650.6,
     660.62,
     651.17,
-    649.34
+    649.34,
+    679.67
    ],
    "v": [
     10837200,
@@ -90604,7 +86652,8 @@
     15804100,
     16845500,
     12454800,
-    14842900
+    14842900,
+    7135520
    ],
    "e10": [
     632.68,
@@ -91107,7 +87156,8 @@
     630.03,
     635.59,
     638.43,
-    640.41
+    640.41,
+    647.55
    ],
    "e30": [
     632.68,
@@ -91610,7 +87660,8 @@
     632.93,
     634.72,
     635.78,
-    636.66
+    636.66,
+    639.43
    ],
    "pat": [
     {
@@ -91684,8 +87735,8 @@
       [
        "2026-09-24",
        779.8200073242188,
-       "2026-12-10",
-       571.1735444910386,
+       "2026-12-11",
+       567.309721105239,
        0
       ]
      ],
@@ -91703,8 +87754,8 @@
       [
        "2026-03-27",
        520.260009765625,
-       "2026-12-10",
-       529.1180865119485,
+       "2026-12-11",
+       529.1678509880514,
        0
       ]
      ],
@@ -91724,7 +87775,7 @@
       [
        "2026-04-16",
        825.280029296875,
-       "2026-12-10",
+       "2026-12-11",
        825.280029296875,
        1
       ],
@@ -92168,7 +88219,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      686.82,
@@ -92580,7 +88632,8 @@
      643.98,
      646.85,
      645.15,
-     673.0
+     673.0,
+     675.13
     ],
     "h": [
      690.15,
@@ -92992,7 +89045,8 @@
      648.27,
      648.92,
      651.11,
-     677.44
+     677.44,
+     681.15
     ],
     "l": [
      668.49,
@@ -93404,7 +89458,8 @@
      642.8,
      643.88,
      645.15,
-     672.35
+     660.53,
+     674.25
     ],
     "c": [
      673.62,
@@ -93816,7 +89871,8 @@
      647.05,
      645.1,
      649.2,
-     674.87
+     675.13,
+     680.0
     ],
     "v": [
      7130990,
@@ -94228,7 +90284,8 @@
      844214,
      988458,
      1415312,
-     1609207
+     5566081,
+     1704411
     ],
     "e10": [
      673.62,
@@ -94640,7 +90697,8 @@
      649.63,
      648.8,
      648.88,
-     653.6
+     653.65,
+     658.44
     ],
     "e30": [
      673.62,
@@ -95052,7 +91110,8 @@
      648.36,
      648.15,
      648.22,
-     649.94
+     649.96,
+     651.9
     ],
     "pat": []
    }
@@ -95559,7 +91618,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     99.5,
@@ -96062,7 +92122,8 @@
     682.13,
     682.31,
     664.65,
-    725.61
+    725.61,
+    727.86
    ],
    "h": [
     102.66,
@@ -96565,7 +92626,8 @@
     682.13,
     688.56,
     739.76,
-    776.73
+    776.73,
+    753.95
    ],
    "l": [
     98.3,
@@ -97068,7 +93130,8 @@
     653.88,
     658.35,
     664.01,
-    705.0
+    705.0,
+    719.57
    ],
    "c": [
     102.06,
@@ -97571,7 +93634,8 @@
     678.12,
     665.15,
     739.08,
-    709.77
+    709.77,
+    753.46
    ],
    "v": [
     15248400,
@@ -98074,7 +94138,8 @@
     31010300,
     25325500,
     50280700,
-    46365600
+    46365600,
+    18864481
    ],
    "e10": [
     102.06,
@@ -98577,7 +94642,8 @@
     703.78,
     696.75,
     704.45,
-    705.42
+    705.42,
+    714.15
    ],
    "e30": [
     102.06,
@@ -99080,7 +95146,8 @@
     754.31,
     748.56,
     747.95,
-    745.48
+    745.48,
+    746.0
    ],
    "pat": [
     {
@@ -99154,8 +95221,8 @@
       [
        "2026-06-25",
        1255.0,
-       "2026-12-10",
-       987.5818214416504,
+       "2026-12-11",
+       985.2961959838867,
        0
       ]
      ],
@@ -99169,8 +95236,8 @@
       [
        "2026-06-25",
        790.449390411377,
-       "2026-12-10",
-       523.0312118530273,
+       "2026-12-11",
+       520.7455863952637,
        1
       ]
      ]
@@ -99183,8 +95250,8 @@
       [
        "2025-12-17",
        221.69000244140625,
-       "2026-12-10",
-       537.2728166852678,
+       "2026-12-11",
+       538.5556736537388,
        0
       ]
      ],
@@ -99694,7 +95761,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     92.47,
@@ -100197,7 +96265,8 @@
     58.09,
     59.18,
     59.86,
-    59.57
+    59.57,
+    59.31
    ],
    "h": [
     94.18,
@@ -100700,7 +96769,8 @@
     59.64,
     60.68,
     60.64,
-    61.26
+    61.26,
+    60.79
    ],
    "l": [
     92.31,
@@ -101203,7 +97273,8 @@
     58.02,
     58.79,
     59.11,
-    59.21
+    59.21,
+    58.81
    ],
    "c": [
     93.66,
@@ -101706,7 +97777,8 @@
     58.98,
     59.46,
     59.94,
-    59.99
+    59.99,
+    60.72
    ],
    "v": [
     35017000,
@@ -102209,7 +98281,8 @@
     36495300,
     29290900,
     27393700,
-    35561000
+    35561000,
+    8480590
    ],
    "e10": [
     93.66,
@@ -102712,7 +98785,8 @@
     59.69,
     59.65,
     59.7,
-    59.75
+    59.75,
+    59.93
    ],
    "e30": [
     93.66,
@@ -103215,7 +99289,8 @@
     61.93,
     61.77,
     61.66,
-    61.55
+    61.55,
+    61.5
    ],
    "pat": [
     {
@@ -103289,8 +99364,8 @@
       [
        "2026-04-16",
        108.94999694824219,
-       "2026-12-10",
-       65.82886552319084,
+       "2026-12-11",
+       65.56752533273598,
        0
       ]
      ],
@@ -103304,8 +99379,8 @@
       [
        "2026-04-16",
        81.54443382971066,
-       "2026-12-10",
-       38.42330240465931,
+       "2026-12-11",
+       38.16196221420446,
        1
       ]
      ]
@@ -103317,13 +99392,13 @@
       [
        "2026-10-08",
        72.8,
-       "2026-12-10",
+       "2026-12-11",
        72.8,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": true,
       "text": "BREAKOUT $72.80 \u00b7 your Dec-18 69C: close back over the 30-day EMA vs close under the 20-day low"
      }
@@ -103335,13 +99410,13 @@
       [
        "2026-10-08",
        66.54,
-       "2026-12-10",
+       "2026-12-11",
        66.54,
        1
       ]
      ],
      "label": {
-      "time": "2026-12-10",
+      "time": "2026-12-11",
       "up": false,
       "text": "BREAKDOWN $66.54 \u00b7 your Dec-18 69C: close back over the 30-day EMA vs close under the 20-day low"
      }
@@ -103758,7 +99833,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      71.27,
@@ -104170,7 +100246,8 @@
      60.09,
      60.17,
      59.87,
-     59.31
+     59.31,
+     60.62
     ],
     "h": [
      72.18,
@@ -104582,7 +100659,8 @@
      60.19,
      60.27,
      60.1,
-     59.55
+     60.63,
+     60.79
     ],
     "l": [
      70.11,
@@ -104994,7 +101072,8 @@
      59.78,
      59.85,
      59.8,
-     58.81
+     58.81,
+     60.41
     ],
     "c": [
      72.04,
@@ -105406,7 +101485,8 @@
      60.17,
      59.87,
      60.0,
-     59.39
+     60.62,
+     60.77
     ],
     "v": [
      29171710,
@@ -105818,7 +101898,8 @@
      3439007,
      3083486,
      4842401,
-     1778875
+     6363518,
+     2196644
     ],
     "e10": [
      72.04,
@@ -106230,7 +102311,8 @@
      59.89,
      59.88,
      59.91,
-     59.81
+     60.04,
+     60.17
     ],
     "e30": [
      72.04,
@@ -106642,7 +102724,8 @@
      59.63,
      59.65,
      59.67,
-     59.65
+     59.73,
+     59.8
     ],
     "pat": []
    }
@@ -107654,7 +103737,7 @@
     83.75,
     85.48,
     83.13,
-    83.13
+    79.18
    ],
    "h": [
     231.58,
@@ -108158,7 +104241,7 @@
     87.42,
     85.8,
     84.52,
-    79.15
+    79.26
    ],
    "l": [
     227.21,
@@ -108662,7 +104745,7 @@
     83.39,
     83.0,
     79.79,
-    78.75
+    77.11
    ],
    "c": [
     229.44,
@@ -109166,7 +105249,7 @@
     86.17,
     83.98,
     79.95,
-    79.08
+    77.8
    ],
    "v": [
     6224000,
@@ -109670,7 +105753,7 @@
     14755600,
     14958500,
     20651900,
-    577614
+    7268329
    ],
    "e10": [
     229.44,
@@ -110174,7 +106257,7 @@
     88.56,
     87.73,
     86.31,
-    85.0
+    84.77
    ],
    "e30": [
     229.44,
@@ -110678,7 +106761,7 @@
     100.42,
     99.36,
     98.11,
-    96.88
+    96.8
    ],
    "pat": [
     {
@@ -111230,7 +107313,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      139.71,
@@ -111642,7 +107726,8 @@
      80.32,
      80.42,
      80.04,
-     79.15
+     79.18,
+     77.26
     ],
     "h": [
      139.94,
@@ -112054,7 +108139,8 @@
      80.62,
      80.59,
      80.35,
-     79.18
+     79.26,
+     78.04
     ],
     "l": [
      135.27,
@@ -112466,7 +108552,8 @@
      79.93,
      79.96,
      79.79,
-     78.75
+     77.11,
+     77.25
     ],
     "c": [
      136.12,
@@ -112878,7 +108965,8 @@
      80.44,
      80.04,
      79.95,
-     78.98
+     77.28,
+     77.73
     ],
     "v": [
      2915192,
@@ -113290,7 +109378,8 @@
      2050203,
      1972454,
      3232397,
-     769681
+     5397216,
+     1845370
     ],
     "e10": [
      136.12,
@@ -113702,7 +109791,8 @@
      81.99,
      81.64,
      81.33,
-     80.9
+     80.6,
+     80.07
     ],
     "e30": [
      136.12,
@@ -114114,7 +110204,8 @@
      84.03,
      83.77,
      83.53,
-     83.23
+     83.12,
+     82.78
     ],
     "pat": []
    }
@@ -114621,7 +110712,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     137.36,
@@ -115124,7 +111216,8 @@
     129.68,
     130.77,
     129.96,
-    130.74
+    130.74,
+    125.33
    ],
    "h": [
     140.17,
@@ -115627,7 +111720,8 @@
     132.46,
     132.93,
     134.39,
-    132.89
+    132.89,
+    126.48
    ],
    "l": [
     135.21,
@@ -116130,7 +112224,8 @@
     126.54,
     128.75,
     128.76,
-    125.08
+    125.08,
+    123.88
    ],
    "c": [
     139.31,
@@ -116633,7 +112728,8 @@
     130.87,
     129.86,
     132.82,
-    125.57
+    125.57,
+    125.58
    ],
    "v": [
     184905200,
@@ -117136,7 +113232,8 @@
     330417400,
     232135800,
     274179900,
-    265929300
+    265929300,
+    93083652
    ],
    "e10": [
     139.31,
@@ -117639,7 +113736,8 @@
     147.44,
     144.24,
     142.16,
-    139.15
+    139.15,
+    136.68
    ],
    "e30": [
     139.31,
@@ -118142,7 +114240,8 @@
     167.3,
     164.89,
     162.82,
-    160.41
+    160.41,
+    158.17
    ],
    "pat": [
     {
@@ -118191,7 +114290,7 @@
       [
        "2026-04-27",
        260.11000061035156,
-       "2026-12-10",
+       "2026-12-11",
        260.11000061035156,
        1
       ],
@@ -118635,7 +114734,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      219.36,
@@ -119047,7 +115147,8 @@
      125.7,
      126.51,
      126.49,
-     125.75
+     125.75,
+     125.04
     ],
     "h": [
      220.89,
@@ -119459,7 +115560,8 @@
      127.09,
      126.74,
      126.9,
-     126.28
+     126.48,
+     126.15
     ],
     "l": [
      218.04,
@@ -119871,7 +115973,8 @@
      125.41,
      126.02,
      125.08,
-     125.6
+     123.88,
+     124.88
     ],
     "c": [
      219.52,
@@ -120283,7 +116386,8 @@
      126.53,
      126.49,
      125.51,
-     125.78
+     125.04,
+     125.58
     ],
     "v": [
      35875935,
@@ -120695,7 +116799,8 @@
      26360278,
      21168244,
      25326943,
-     27772186
+     75250009,
+     18685070
     ],
     "e10": [
      219.52,
@@ -121107,7 +117212,8 @@
      128.54,
      128.16,
      127.68,
-     127.34
+     127.2,
+     126.91
     ],
     "e30": [
      219.52,
@@ -121519,7 +117625,8 @@
      132.61,
      132.22,
      131.78,
-     131.4
+     131.35,
+     130.98
     ],
     "pat": []
    }
@@ -122531,7 +118638,7 @@
     54.6,
     54.08,
     53.95,
-    53.95
+    50.58
    ],
    "h": [
     48.64,
@@ -123035,7 +119142,7 @@
     54.89,
     54.76,
     54.41,
-    50.45
+    50.55
    ],
    "l": [
     47.94,
@@ -123539,7 +119646,7 @@
     54.0,
     53.94,
     52.53,
-    50.25
+    49.74
    ],
    "c": [
     48.47,
@@ -124043,7 +120150,7 @@
     54.42,
     54.4,
     52.58,
-    50.3
+    50.0
    ],
    "v": [
     9617300,
@@ -124547,7 +120654,7 @@
     7108200,
     7581800,
     10328400,
-    370796
+    2829151
    ],
    "e10": [
     48.47,
@@ -125051,7 +121158,7 @@
     54.87,
     54.78,
     54.38,
-    53.64
+    53.58
    ],
    "e30": [
     48.47,
@@ -125555,7 +121662,7 @@
     56.35,
     56.23,
     55.99,
-    55.62
+    55.6
    ],
    "pat": [
     {
@@ -127214,7 +123321,7 @@
     481.24,
     466.98,
     461.15,
-    440.0
+    454.35
    ],
    "l": [
     195.32,
@@ -127718,7 +123825,7 @@
     458.0,
     451.24,
     437.3,
-    437.45
+    432.5
    ],
    "c": [
     199.21,
@@ -128222,7 +124329,7 @@
     471.11,
     455.87,
     439.12,
-    438.14
+    453.83
    ],
    "v": [
     3376400,
@@ -128726,7 +124833,7 @@
     10141600,
     8079800,
     6641100,
-    363739
+    2010101
    ],
    "e10": [
     199.21,
@@ -129230,7 +125337,7 @@
     423.25,
     429.18,
     430.99,
-    432.29
+    435.14
    ],
    "e30": [
     199.21,
@@ -129734,7 +125841,7 @@
     384.43,
     389.04,
     392.27,
-    395.23
+    396.24
    ],
    "pat": [
     {
@@ -129782,16 +125889,16 @@
       ],
       [
        "2026-12-07",
-       483.49199829101565,
+       480.62299804687495,
        "2026-12-11",
-       446.6559997558594,
+       455.2630004882812,
        1
       ],
       [
        "2026-12-07",
-       453.2348327636719,
+       454.2239929199219,
        "2026-12-11",
-       438.54347534179686,
+       435.5759948730469,
        1
       ]
      ],
@@ -131407,7 +127514,7 @@
     187.02,
     189.35,
     192.22,
-    178.29
+    179.5
    ],
    "l": [
     68.07,
@@ -131911,7 +128018,7 @@
     178.8,
     181.69,
     180.36,
-    177.03
+    173.11
    ],
    "c": [
     72.51,
@@ -132415,7 +128522,7 @@
     184.42,
     188.41,
     180.87,
-    177.31
+    178.78
    ],
    "v": [
     89477700,
@@ -132919,7 +129026,7 @@
     16700500,
     17085500,
     17793500,
-    696932
+    5183830
    ],
    "e10": [
     72.51,
@@ -133423,7 +129530,7 @@
     175.85,
     178.13,
     178.63,
-    178.39
+    178.66
    ],
    "e30": [
     72.51,
@@ -133927,7 +130034,7 @@
     174.19,
     175.11,
     175.48,
-    175.6
+    175.69
    ],
    "pat": [
     {
@@ -134457,7 +130564,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      177.04,
@@ -134869,7 +130977,8 @@
      183.6,
      182.7,
      180.99,
-     178.29
+     178.29,
+     177.27
     ],
     "h": [
      177.75,
@@ -135281,7 +131390,8 @@
      183.77,
      183.35,
      182.25,
-     178.29
+     178.29,
+     179.5
     ],
     "l": [
      172.0,
@@ -135693,7 +131803,8 @@
      181.81,
      180.73,
      180.38,
-     176.42
+     173.11,
+     177.21
     ],
     "c": [
      174.31,
@@ -136105,7 +132216,8 @@
      182.74,
      181.01,
      180.85,
-     176.79
+     177.33,
+     178.7
     ],
     "v": [
      8849026,
@@ -136517,7 +132629,8 @@
      1297831,
      1728197,
      2080484,
-     945920
+     3932335,
+     1280334
     ],
     "e10": [
      174.31,
@@ -136929,7 +133042,8 @@
      184.99,
      184.27,
      183.65,
-     182.4
+     182.5,
+     181.81
     ],
     "e30": [
      174.31,
@@ -137341,7 +133455,8 @@
      183.28,
      183.13,
      182.98,
-     182.58
+     182.62,
+     182.37
     ],
     "pat": []
    }
@@ -137848,7 +133963,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     157.29,
@@ -138351,7 +134467,8 @@
     159.87,
     156.73,
     155.84,
-    156.77
+    156.77,
+    153.19
    ],
    "h": [
     160.46,
@@ -138854,7 +134971,8 @@
     160.54,
     158.31,
     161.08,
-    159.76
+    159.76,
+    154.74
    ],
    "l": [
     156.97,
@@ -139357,7 +135475,8 @@
     154.48,
     155.06,
     153.5,
-    151.75
+    151.75,
+    151.62
    ],
    "c": [
     159.83,
@@ -139860,7 +135979,8 @@
     155.93,
     156.7,
     160.97,
-    151.96
+    151.96,
+    154.13
    ],
    "v": [
     7081800,
@@ -140363,7 +136483,8 @@
     10762300,
     6419400,
     7372300,
-    9700300
+    9700300,
+    1171055
    ],
    "e10": [
     159.83,
@@ -140866,7 +136987,8 @@
     165.26,
     163.7,
     163.21,
-    161.16
+    161.16,
+    159.88
    ],
    "e30": [
     159.83,
@@ -141369,7 +137491,8 @@
     168.66,
     167.89,
     167.44,
-    166.45
+    166.45,
+    165.65
    ],
    "pat": [
     {
@@ -141443,8 +137566,8 @@
       [
        "2026-05-29",
        259.9200134277344,
-       "2026-12-10",
-       170.9023184427401,
+       "2026-12-11",
+       170.2429281095179,
        0
       ]
      ],
@@ -141462,8 +137585,8 @@
       [
        "2026-04-07",
        121.98999786376953,
-       "2026-12-10",
-       151.34899916738834,
+       "2026-12-11",
+       151.51969103543263,
        0
       ]
      ],
@@ -141483,7 +137606,7 @@
       [
        "2026-09-22",
        249.2899932861328,
-       "2026-12-10",
+       "2026-12-11",
        249.2899932861328,
        1
       ],
@@ -141927,7 +138050,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      191.61,
@@ -142339,7 +138463,8 @@
      154.03,
      153.74,
      154.39,
-     153.19
+     153.19,
+     153.85
     ],
     "h": [
      192.12,
@@ -142751,7 +138876,8 @@
      154.12,
      154.59,
      154.85,
-     153.5
+     154.55,
+     154.74
     ],
     "l": [
      181.74,
@@ -143163,7 +139289,8 @@
      153.13,
      153.45,
      151.78,
-     152.5
+     151.62,
+     153.33
     ],
     "c": [
      183.08,
@@ -143575,7 +139702,8 @@
      153.78,
      154.4,
      151.93,
-     152.61
+     153.85,
+     154.18
     ],
     "v": [
      4054658,
@@ -143987,7 +140115,8 @@
      593350,
      620862,
      2047260,
-     286695
+     888676,
+     303857
     ],
     "e10": [
      183.08,
@@ -144399,7 +140528,8 @@
      155.54,
      155.33,
      154.71,
-     154.33
+     154.56,
+     154.49
     ],
     "e30": [
      183.08,
@@ -144811,7 +140941,8 @@
      158.09,
      157.85,
      157.47,
-     157.15
+     157.23,
+     157.04
     ],
     "pat": []
    }
@@ -145068,7 +141199,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     623.82,
@@ -145321,7 +141453,8 @@
     646.74,
     646.23,
     646.68,
-    646.71
+    646.71,
+    633.65
    ],
    "h": [
     625.78,
@@ -145574,7 +141707,8 @@
     648.66,
     652.18,
     655.39,
-    657.43
+    657.43,
+    640.69
    ],
    "l": [
     617.72,
@@ -145827,7 +141961,8 @@
     641.28,
     643.97,
     641.4,
-    631.66
+    631.66,
+    631.67
    ],
    "c": [
     625.58,
@@ -146080,7 +142215,8 @@
     644.16,
     649.73,
     653.69,
-    632.6
+    632.6,
+    640.45
    ],
    "v": [
     58272800,
@@ -146333,7 +142469,8 @@
     39523900,
     33117100,
     44792400,
-    57969800
+    57969800,
+    18030997
    ],
    "e10": [
     625.58,
@@ -146586,7 +142723,8 @@
     655.95,
     654.82,
     654.61,
-    650.61
+    650.61,
+    648.76
    ],
    "e30": [
     625.58,
@@ -146839,7 +142977,8 @@
     670.42,
     669.09,
     668.09,
-    665.8
+    665.8,
+    664.17
    ],
    "pat": [],
    "h1": {
@@ -147253,7 +143392,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      718.84,
@@ -147665,7 +143805,8 @@
      634.9,
      635.6,
      634.35,
-     635.03
+     635.03,
+     636.91
     ],
     "h": [
      719.54,
@@ -148077,7 +144218,8 @@
      636.7,
      636.84,
      636.39,
-     635.62
+     637.8,
+     640.88
     ],
     "l": [
      715.9,
@@ -148489,7 +144631,8 @@
      633.74,
      633.63,
      631.67,
-     634.41
+     631.67,
+     636.89
     ],
     "c": [
      716.7,
@@ -148901,7 +145044,8 @@
      635.58,
      634.4,
      632.42,
-     634.45
+     637.05,
+     640.3
     ],
     "v": [
      9758801,
@@ -149313,7 +145457,8 @@
      5793464,
      4325351,
      9224441,
-     3759259
+     14111067,
+     4198901
     ],
     "e10": [
      716.7,
@@ -149725,7 +145870,8 @@
      642.37,
      640.92,
      639.38,
-     638.48
+     638.95,
+     639.2
     ],
     "e30": [
      716.7,
@@ -150137,7 +146283,8 @@
      647.75,
      646.89,
      645.95,
-     645.21
+     645.38,
+     645.05
     ],
     "pat": []
    }
@@ -151149,7 +147296,7 @@
     13.26,
     13.7,
     13.16,
-    13.16
+    13.1
    ],
    "h": [
     39.2,
@@ -151653,7 +147800,7 @@
     13.86,
     13.89,
     13.41,
-    13.46
+    13.73
    ],
    "l": [
     36.41,
@@ -152661,7 +148808,7 @@
     13.5,
     13.32,
     12.88,
-    13.46
+    13.65
    ],
    "v": [
     2097900,
@@ -153165,7 +149312,7 @@
     3954400,
     3754800,
     3994000,
-    73745
+    804396
    ],
    "e10": [
     38.83,
@@ -153669,7 +149816,7 @@
     13.17,
     13.2,
     13.14,
-    13.2
+    13.24
    ],
    "e30": [
     38.83,
@@ -154173,7 +150320,7 @@
     12.21,
     12.29,
     12.32,
-    12.4
+    12.41
    ],
    "pat": [
     {
@@ -154210,7 +150357,7 @@
     },
     {
      "kind": "bull flag",
-     "end": "2026-12-09",
+     "end": "2026-12-11",
      "lines": [
       [
        "2026-11-27",
@@ -154235,9 +150382,9 @@
       ]
      ],
      "label": {
-      "time": "2026-12-09",
+      "time": "2026-12-11",
       "up": true,
-      "text": "BULL FLAG \u00b7 forming"
+      "text": "BULL FLAG"
      }
     },
     {
@@ -154785,7 +150932,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      6.95,
@@ -155197,7 +151345,8 @@
      12.89,
      13.01,
      12.98,
-     13.1
+     13.1,
+     13.52
     ],
     "h": [
      7.1,
@@ -155609,7 +151758,8 @@
      13.02,
      13.07,
      13.01,
-     13.5
+     13.65,
+     13.73
     ],
     "l": [
      6.93,
@@ -156021,7 +152171,8 @@
      12.85,
      12.9,
      12.77,
-     12.96
+     12.96,
+     13.47
     ],
     "c": [
      6.96,
@@ -156433,7 +152584,8 @@
      13.01,
      12.98,
      12.88,
-     13.5
+     13.52,
+     13.67
     ],
     "v": [
      570640,
@@ -156845,7 +152997,8 @@
      254048,
      403479,
      1042960,
-     2025
+     485979,
+     304951
     ],
     "e10": [
      6.96,
@@ -157257,7 +153410,8 @@
      13.11,
      13.09,
      13.05,
-     13.13
+     13.13,
+     13.23
     ],
     "e30": [
      6.96,
@@ -157669,7 +153823,8 @@
      13.32,
      13.3,
      13.27,
-     13.29
+     13.29,
+     13.31
     ],
     "pat": []
    }
@@ -159185,7 +155340,7 @@
     152.57,
     157.27,
     155.41,
-    147.95
+    156.31
    ],
    "l": [
     114.16,
@@ -159689,7 +155844,7 @@
     146.2,
     150.2,
     144.97,
-    146.74
+    146.62
    ],
    "c": [
     117.37,
@@ -160193,7 +156348,7 @@
     150.85,
     154.08,
     146.2,
-    147.62
+    156.22
    ],
    "v": [
     6459000,
@@ -160697,7 +156852,7 @@
     7066600,
     8956400,
     9620700,
-    81473
+    3527898
    ],
    "e10": [
     117.37,
@@ -161201,7 +157356,7 @@
     142.93,
     144.96,
     145.18,
-    145.63
+    147.19
    ],
    "e30": [
     117.37,
@@ -161705,7 +157860,7 @@
     145.35,
     145.91,
     145.93,
-    146.04
+    146.6
    ],
    "pat": [
     {
@@ -162842,7 +158997,7 @@
     47.61,
     48.33,
     48.04,
-    48.04
+    45.2
    ],
    "h": [
     41.79,
@@ -163850,7 +160005,7 @@
     47.38,
     47.93,
     46.52,
-    44.93
+    44.3
    ],
    "c": [
     41.56,
@@ -164354,7 +160509,7 @@
     48.12,
     48.6,
     46.58,
-    45.0
+    44.93
    ],
    "v": [
     9958300,
@@ -164858,7 +161013,7 @@
     8297500,
     8016300,
     11020200,
-    310605
+    4235631
    ],
    "e10": [
     41.56,
@@ -165362,7 +161517,7 @@
     48.56,
     48.57,
     48.21,
-    47.62
+    47.61
    ],
    "e30": [
     41.56,
@@ -167021,7 +163176,7 @@
     5.35,
     5.34,
     5.16,
-    5.16
+    5.14
    ],
    "h": [
     12.74,
@@ -167525,7 +163680,7 @@
     5.42,
     5.34,
     5.39,
-    5.26
+    5.43
    ],
    "l": [
     11.99,
@@ -168533,7 +164688,7 @@
     5.31,
     5.33,
     5.24,
-    5.26
+    5.41
    ],
    "v": [
     21680000,
@@ -169037,7 +165192,7 @@
     32468800,
     31697700,
     26615400,
-    565097
+    6154727
    ],
    "e10": [
     12.0,
@@ -169541,7 +165696,7 @@
     5.38,
     5.37,
     5.35,
-    5.33
+    5.36
    ],
    "e30": [
     12.0,
@@ -170045,7 +166200,7 @@
     5.42,
     5.41,
     5.4,
-    5.39
+    5.4
    ],
    "pat": [
     {
@@ -170525,7 +166680,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      5.64,
@@ -170937,7 +167093,8 @@
      5.25,
      5.28,
      5.25,
-     5.24
+     5.14,
+     5.36
     ],
     "h": [
      5.65,
@@ -171349,7 +167506,8 @@
      5.3,
      5.31,
      5.28,
-     5.38
+     5.41,
+     5.43
     ],
     "l": [
      5.54,
@@ -171761,7 +167919,8 @@
      5.24,
      5.24,
      5.23,
-     5.14
+     5.14,
+     5.36
     ],
     "c": [
      5.59,
@@ -172173,7 +168332,8 @@
      5.28,
      5.25,
      5.24,
-     5.36
+     5.36,
+     5.41
     ],
     "v": [
      5267087,
@@ -172585,7 +168745,8 @@
      3420111,
      2199366,
      3363094,
-     926661
+     4144912,
+     2088917
     ],
     "e10": [
      5.59,
@@ -172997,7 +169158,8 @@
      5.22,
      5.23,
      5.23,
-     5.26
+     5.25,
+     5.28
     ],
     "e30": [
      5.59,
@@ -173409,7 +169571,8 @@
      5.29,
      5.29,
      5.29,
-     5.29
+     5.29,
+     5.3
     ],
     "pat": []
    }
@@ -173800,7 +169963,7 @@
     135.65,
     139.34,
     143.29,
-    139.2
+    142.45
    ],
    "l": [
     149.34,
@@ -173929,7 +170092,7 @@
     127.98,
     130.78,
     137.38,
-    137.23
+    136.6
    ],
    "c": [
     160.95,
@@ -174058,7 +170221,7 @@
     135.13,
     137.98,
     139.22,
-    138.06
+    141.66
    ],
    "v": [
     519234800,
@@ -174187,7 +170350,7 @@
     80343800,
     119543400,
     93787900,
-    5827299
+    35963491
    ],
    "e10": [
     160.95,
@@ -174316,7 +170479,7 @@
     134.39,
     135.04,
     135.8,
-    136.21
+    136.87
    ],
    "e30": [
     160.95,
@@ -174445,7 +170608,7 @@
     137.74,
     137.76,
     137.85,
-    137.86
+    138.1
    ],
    "pat": [],
    "h1": {
@@ -174859,7 +171022,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      154.66,
@@ -175271,7 +171435,8 @@
      137.63,
      138.32,
      138.27,
-     138.43
+     138.43,
+     140.38
     ],
     "h": [
      156.6,
@@ -175683,7 +171848,8 @@
      138.57,
      138.65,
      139.85,
-     139.2
+     140.87,
+     142.45
     ],
     "l": [
      150.91,
@@ -176095,7 +172261,8 @@
      137.38,
      137.46,
      138.24,
-     137.77
+     136.6,
+     140.29
     ],
     "c": [
      151.96,
@@ -176507,7 +172674,8 @@
      138.34,
      138.27,
      139.18,
-     137.88
+     140.41,
+     141.81
     ],
     "v": [
      25802628,
@@ -176919,7 +173087,8 @@
      7220427,
      7493453,
      9084341,
-     5539129
+     25836117,
+     10004244
     ],
     "e10": [
      151.96,
@@ -177331,7 +173500,8 @@
      137.77,
      137.86,
      138.1,
-     138.06
+     138.52,
+     139.12
     ],
     "e30": [
      151.96,
@@ -177743,7 +173913,8 @@
      135.85,
      136.01,
      136.21,
-     136.32
+     136.48,
+     136.82
     ],
     "pat": []
    }
@@ -178755,7 +174926,7 @@
     637.24,
     648.0,
     646.91,
-    646.91
+    633.16
    ],
    "h": [
     478.94,
@@ -179259,7 +175430,7 @@
     649.02,
     657.49,
     647.09,
-    634.99
+    645.9
    ],
    "l": [
     469.51,
@@ -179763,7 +175934,7 @@
     636.91,
     643.74,
     625.56,
-    632.1
+    631.0
    ],
    "c": [
     476.91,
@@ -180267,7 +176438,7 @@
     646.42,
     648.36,
     635.77,
-    632.1
+    645.9
    ],
    "v": [
     1949000,
@@ -180771,7 +176942,7 @@
     870500,
     1279900,
     928800,
-    16437
+    208324
    ],
    "e10": [
     476.91,
@@ -181275,7 +177446,7 @@
     627.43,
     631.24,
     632.06,
-    632.07
+    634.58
    ],
    "e30": [
     476.91,
@@ -181779,7 +177950,7 @@
     602.95,
     605.88,
     607.81,
-    609.37
+    610.26
    ],
    "pat": [
     {
@@ -182916,7 +179087,7 @@
     722.79,
     722.22,
     717.96,
-    717.96
+    702.84
    ],
    "h": [
     608.43,
@@ -183420,7 +179591,7 @@
     725.82,
     727.64,
     725.58,
-    703.34
+    708.43
    ],
    "l": [
     605.5,
@@ -183924,7 +180095,7 @@
     719.36,
     714.55,
     702.75,
-    702.84
+    701.8
    ],
    "c": [
     607.46,
@@ -184428,7 +180599,7 @@
     724.36,
     724.75,
     703.5,
-    703.23
+    708.06
    ],
    "v": [
     28677700,
@@ -184932,7 +181103,7 @@
     33818600,
     46578800,
     69569000,
-    1775246
+    16501782
    ],
    "e10": [
     607.46,
@@ -185436,7 +181607,7 @@
     728.81,
     728.07,
     723.6,
-    719.9
+    720.78
    ],
    "e30": [
     607.46,
@@ -185940,7 +182111,7 @@
     738.21,
     737.34,
     735.16,
-    733.1
+    733.41
    ],
    "pat": [
     {
@@ -186502,7 +182673,8 @@
      1796927400,
      1796931000,
      1796934600,
-     1796999400
+     1796999400,
+     1797003000
     ],
     "o": [
      761.31,
@@ -186914,7 +183086,8 @@
      705.78,
      706.66,
      704.64,
-     702.84
+     702.84,
+     705.32
     ],
     "h": [
      761.76,
@@ -187326,7 +183499,8 @@
      707.59,
      707.74,
      706.43,
-     704.64
+     706.2,
+     708.43
     ],
     "l": [
      758.75,
@@ -187738,7 +183912,8 @@
      704.86,
      704.21,
      702.75,
-     702.84
+     701.8,
+     705.25
     ],
     "c": [
      759.34,
@@ -188150,7 +184325,8 @@
      706.69,
      704.65,
      703.42,
-     704.13
+     705.33,
+     708.02
     ],
     "v": [
      13609453,
@@ -188562,7 +184738,8 @@
      5910862,
      7505119,
      13670988,
-     2902069
+     11855619,
+     4722922
     ],
     "e10": [
      759.34,
@@ -188974,7 +185151,8 @@
      713.6,
      711.98,
      710.42,
-     709.28
+     709.49,
+     709.23
     ],
     "e30": [
      759.34,
@@ -189386,7 +185564,8 @@
      720.32,
      719.31,
      718.28,
-     717.37
+     717.45,
+     716.84
     ],
     "pat": []
    }
@@ -189893,7 +186072,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     409.7,
@@ -190396,7 +186576,8 @@
     370.81,
     360.03,
     359.58,
-    349.3
+    349.3,
+    345.82
    ],
    "h": [
     424.88,
@@ -190899,7 +187080,8 @@
     371.6,
     366.54,
     361.2,
-    362.45
+    362.45,
+    352.95
    ],
    "l": [
     402.38,
@@ -191402,7 +187584,8 @@
     357.7,
     351.93,
     348.17,
-    345.75
+    345.75,
+    344.18
    ],
    "c": [
     424.77,
@@ -191905,7 +188088,8 @@
     368.12,
     364.7,
     349.02,
-    347.87
+    347.87,
+    345.74
    ],
    "v": [
     104287600,
@@ -192408,7 +188592,8 @@
     73601300,
     41199900,
     38871000,
-    32647600
+    32647600,
+    9222695
    ],
    "e10": [
     424.77,
@@ -192911,7 +189096,8 @@
     398.96,
     392.73,
     384.78,
-    378.07
+    378.07,
+    372.19
    ],
    "e30": [
     424.77,
@@ -193414,7 +189600,8 @@
     389.92,
     388.3,
     385.76,
-    383.32
+    383.32,
+    380.89
    ],
    "pat": [
     {
@@ -193456,8 +189643,8 @@
       [
        "2025-12-22",
        498.8299865722656,
-       "2026-12-10",
-       403.65501403808594,
+       "2026-12-11",
+       403.2633474844473,
        0
       ]
      ],
@@ -193475,8 +189662,8 @@
       [
        "2025-12-22",
        355.73832137496385,
-       "2026-12-10",
-       260.56334884078416,
+       "2026-12-11",
+       260.1716822871456,
        1
       ]
      ]
@@ -193489,8 +189676,8 @@
       [
        "2026-07-29",
        297.3800048828125,
-       "2026-12-10",
-       351.86516881872103,
+       "2026-12-11",
+       352.44479822229454,
        0
       ]
      ],
@@ -193507,7 +189694,7 @@
       [
        "2025-12-22",
        498.8299865722656,
-       "2026-12-10",
+       "2026-12-11",
        498.8299865722656,
        1
       ],
@@ -194029,7 +190216,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     133.93,
@@ -194532,7 +190720,8 @@
     15.07,
     14.16,
     15.4,
-    15.43
+    15.43,
+    14.56
    ],
    "h": [
     135.0,
@@ -195035,7 +191224,8 @@
     15.59,
     15.36,
     15.97,
-    15.58
+    15.58,
+    15.06
    ],
    "l": [
     133.16,
@@ -195538,7 +191728,8 @@
     14.12,
     14.16,
     15.32,
-    14.51
+    14.51,
+    14.44
    ],
    "c": [
     134.1,
@@ -196041,7 +192232,8 @@
     14.19,
     15.35,
     15.55,
-    14.54
+    14.54,
+    14.95
    ],
    "v": [
     2743700,
@@ -196544,7 +192736,8 @@
     21720800,
     17377700,
     13483400,
-    13522600
+    13522600,
+    1855908
    ],
    "e10": [
     134.1,
@@ -197047,7 +193240,8 @@
     14.54,
     14.69,
     14.84,
-    14.79
+    14.79,
+    14.82
    ],
    "e30": [
     134.1,
@@ -197550,7 +193744,8 @@
     14.18,
     14.26,
     14.34,
-    14.35
+    14.35,
+    14.39
    ],
    "pat": [
     {
@@ -197560,8 +193755,8 @@
       [
        "2026-01-06",
        40.900001525878906,
-       "2026-12-10",
-       14.131056616239459,
+       "2026-12-11",
+       14.016659415770913,
        0
       ]
      ],
@@ -198075,7 +194270,8 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "o": [
     273.61,
@@ -198578,7 +194774,8 @@
     176.96,
     170.34,
     175.81,
-    169.3
+    169.3,
+    165.93
    ],
    "h": [
     276.74,
@@ -199081,7 +195278,8 @@
     177.73,
     177.0,
     177.0,
-    172.43
+    172.43,
+    166.9
    ],
    "l": [
     271.22,
@@ -199584,7 +195782,8 @@
     170.8,
     169.63,
     169.45,
-    165.22
+    165.22,
+    164.71
    ],
    "c": [
     272.36,
@@ -200087,7 +196286,8 @@
     171.19,
     176.4,
     172.24,
-    166.35
+    166.35,
+    165.87
    ],
    "v": [
     3849100,
@@ -200590,7 +196790,8 @@
     2615700,
     1834200,
     2283000,
-    2038300
+    2038300,
+    217401
    ],
    "e10": [
     272.36,
@@ -201093,7 +197294,8 @@
     175.77,
     175.88,
     175.22,
-    173.61
+    173.61,
+    172.2
    ],
    "e30": [
     272.36,
@@ -201596,7 +197798,8 @@
     183.28,
     182.83,
     182.15,
-    181.13
+    181.13,
+    180.15
    ],
    "pat": [
     {
@@ -201606,8 +197809,8 @@
       [
        "2026-08-13",
        227.49000549316406,
-       "2026-12-10",
-       203.76176721909468,
+       "2026-12-11",
+       203.47588483025046,
        0
       ]
      ],
@@ -201621,8 +197824,8 @@
       [
        "2026-08-13",
        188.6858762853286,
-       "2026-12-10",
-       164.9576380112592,
+       "2026-12-11",
+       164.671755622415,
        1
       ]
      ]
@@ -201635,8 +197838,8 @@
       [
        "2026-04-09",
        110.36000061035156,
-       "2026-12-10",
-       114.23599853515626,
+       "2026-12-11",
+       114.25879852294922,
        0
       ]
      ],
@@ -203155,7 +199358,7 @@
     304.43,
     315.46,
     321.8,
-    298.09
+    304.75
    ],
    "l": [
     52.28,
@@ -203659,7 +199862,7 @@
     288.91,
     294.22,
     296.23,
-    294.18
+    290.11
    ],
    "c": [
     52.83,
@@ -204163,7 +200366,7 @@
     298.52,
     315.12,
     296.74,
-    295.5
+    300.66
    ],
    "v": [
     3414398,
@@ -204667,7 +200870,7 @@
     3768000,
     5084500,
     3844000,
-    142757
+    1030377
    ],
    "e10": [
     52.83,
@@ -205171,7 +201374,7 @@
     306.85,
     308.36,
     306.24,
-    304.29
+    305.23
    ],
    "e30": [
     52.83,
@@ -205675,7 +201878,7 @@
     318.55,
     318.33,
     316.93,
-    315.55
+    315.88
    ],
    "pat": [
     {
@@ -206756,7 +202959,7 @@
     162.12,
     162.89,
     162.8,
-    162.8
+    154.5
    ],
    "h": [
     112.39,
@@ -207260,7 +203463,7 @@
     163.31,
     164.3,
     163.64,
-    154.57
+    154.75
    ],
    "l": [
     111.11,
@@ -207764,7 +203967,7 @@
     161.76,
     161.66,
     160.04,
-    154.1
+    152.32
    ],
    "c": [
     111.92,
@@ -208268,7 +204471,7 @@
     162.74,
     163.31,
     161.01,
-    154.57
+    152.61
    ],
    "v": [
     32392200,
@@ -208772,7 +204975,7 @@
     9478100,
     11764000,
     11111700,
-    154258
+    4297893
    ],
    "e10": [
     111.92,
@@ -209276,7 +205479,7 @@
     162.06,
     162.29,
     162.05,
-    160.69
+    160.34
    ],
    "e30": [
     111.92,
@@ -209780,7 +205983,7 @@
     164.87,
     164.77,
     164.53,
-    163.89
+    163.76
    ],
    "pat": [
     {
@@ -211375,7 +207578,7 @@
     294.0,
     282.81,
     278.65,
-    260.06
+    265.16
    ],
    "l": [
     204.0,
@@ -211879,7 +208082,7 @@
     274.6,
     273.74,
     260.67,
-    260.0
+    255.99
    ],
    "c": [
     207.92,
@@ -212383,7 +208586,7 @@
     287.36,
     275.07,
     262.33,
-    260.01
+    264.67
    ],
    "v": [
     1543400,
@@ -212887,7 +209090,7 @@
     2539500,
     1768000,
     1923600,
-    29399
+    460056
    ],
    "e10": [
     207.92,
@@ -213391,7 +209594,7 @@
     265.8,
     267.49,
     266.55,
-    265.36
+    266.21
    ],
    "e30": [
     207.92,
@@ -213895,7 +210098,7 @@
     238.17,
     240.55,
     241.96,
-    243.12
+    243.42
    ],
    "pat": [
     {
@@ -215536,7 +211739,7 @@
     7270.1,
     7287.51,
     7266.13,
-    7054.1
+    7094.6
    ],
    "l": [
     6060.15,
@@ -216040,7 +212243,7 @@
     7204.89,
     7157.31,
     7038.67,
-    7035.73
+    7029.13
    ],
    "c": [
     6084.19,
@@ -216544,7 +212747,7 @@
     7257.08,
     7258.07,
     7046.57,
-    7048.4
+    7090.2
    ],
    "v": [
     4269950000,
@@ -217048,7 +213251,7 @@
     4994790000,
     5412050000,
     5421020000,
-    140030108
+    778239464
    ],
    "e10": [
     6084.19,
@@ -217552,7 +213755,7 @@
     7302.37,
     7294.32,
     7249.27,
-    7212.75
+    7220.35
    ],
    "e30": [
     6084.19,
@@ -218056,7 +214259,7 @@
     7399.53,
     7390.4,
     7368.22,
-    7347.59
+    7350.28
    ],
    "pat": []
   }
@@ -218074,8 +214277,8 @@
    "as_of": "2026-10-21",
    "open_n": 29,
    "real_n": 4,
-   "real_pl": 37.0,
-   "paper_pl": -22.3,
+   "real_pl": 40.0,
+   "paper_pl": -20.1,
    "fired": 1,
    "sessions": 5
   },
@@ -218091,18 +214294,18 @@
    {
     "label": "Open \u00b7 real",
     "before": 43.6,
-    "after": 37.0,
+    "after": 40.0,
     "fmt": "pct",
     "sub": "4 positions",
-    "delta": -6.6
+    "delta": -3.6
    },
    {
     "label": "Open \u00b7 paper",
     "before": -15.2,
-    "after": -22.3,
+    "after": -20.1,
     "fmt": "pct",
     "sub": "25 positions",
-    "delta": -7.1
+    "delta": -4.9
    },
    {
     "label": "Closed real money",
@@ -218123,9 +214326,9 @@
     "acct": "real",
     "setup": "none",
     "before": 11.309999999999999,
-    "after": 10.59,
+    "after": 10.86,
     "before_pl": 142.88107202680064,
-    "after_pl": 127.41914701713695,
+    "after_pl": 133.21736889576084,
     "isnew": false
    },
    {
@@ -218136,9 +214339,9 @@
     "acct": "real",
     "setup": "none",
     "before": 13.819999694824219,
-    "after": 13.460000038146973,
+    "after": 13.654999732971191,
     "before_pl": 99.1182274561885,
-    "after_pl": 93.93136095073874,
+    "after_pl": 96.74091192362609,
     "isnew": false
    },
    {
@@ -218149,9 +214352,9 @@
     "acct": "real",
     "setup": "none",
     "before": 1.6749999999999998,
-    "after": 1.63,
+    "after": 1.73,
     "before_pl": -28.620131253728808,
-    "after_pl": -30.537799369300267,
+    "after_pl": -26.27631466803034,
     "isnew": false
    },
    {
@@ -218162,9 +214365,9 @@
     "acct": "real",
     "setup": "F",
     "before": 84.45999908447266,
-    "after": 79.08000183105469,
+    "after": 77.79979705810547,
     "before_pl": -38.845848175749296,
-    "after_pl": -42.741291846314766,
+    "after_pl": -43.66823759459455,
     "isnew": false
    },
    {
@@ -218175,9 +214378,9 @@
     "acct": "big",
     "setup": "E",
     "before": 50.855000000000004,
-    "after": 44.94499999999999,
+    "after": 45.39,
     "before_pl": 93.8810522302707,
-    "after_pl": 71.3495996950057,
+    "after_pl": 73.04613038505528,
     "isnew": false
    },
    {
@@ -218188,9 +214391,9 @@
     "acct": "bot-leaps",
     "setup": "F",
     "before": 144.94,
-    "after": 114.31,
+    "after": 117.89500000000001,
     "before_pl": 109.29963898916965,
-    "after_pl": 65.06859205776175,
+    "after_pl": 70.24548736462096,
     "isnew": false
    },
    {
@@ -218201,9 +214404,9 @@
     "acct": "bot",
     "setup": "F",
     "before": 296.94000244140625,
-    "after": 260.010009765625,
+    "after": 264.6650085449219,
     "before_pl": 47.885852104888826,
-    "after_pl": 29.49350553594552,
+    "after_pl": 31.81184747493495,
     "isnew": false
    },
    {
@@ -218214,9 +214417,9 @@
     "acct": "paper",
     "setup": "E",
     "before": 270.6099853515625,
-    "after": 280.1510009765625,
+    "after": 276.82000732421875,
     "before_pl": 15.295464765694899,
-    "after_pl": 19.360487826067274,
+    "after_pl": 17.941292371104222,
     "isnew": false
    },
    {
@@ -218227,9 +214430,9 @@
     "acct": "paper",
     "setup": "F",
     "before": 141.6699981689453,
-    "after": 147.61500549316406,
+    "after": 156.22000122070312,
     "before_pl": 5.6450396487288,
-    "after_pl": 10.078303872605577,
+    "after_pl": 16.495153781284966,
     "isnew": false
    },
    {
@@ -218240,9 +214443,9 @@
     "acct": "bot-leaps",
     "setup": "F",
     "before": 51.66,
-    "after": 56.165,
+    "after": 61.195,
     "before_pl": -3.439252336448606,
-    "after_pl": 4.9813084112149575,
+    "after_pl": 14.383177570093464,
     "isnew": false
    },
    {
@@ -218253,9 +214456,9 @@
     "acct": "paper-auto",
     "setup": "F",
     "before": 141.6699981689453,
-    "after": 147.61500549316406,
+    "after": 156.22000122070312,
     "before_pl": -0.6242998253750631,
-    "after_pl": 3.5458792741049905,
+    "after_pl": 9.581931271536991,
     "isnew": false
    },
    {
@@ -218266,9 +214469,9 @@
     "acct": "paper",
     "setup": "E",
     "before": 317.17999267578125,
-    "after": 322.6600036621094,
+    "after": 345.7200012207031,
     "before_pl": -11.193864745273485,
-    "after_pl": -9.65953531691417,
+    "after_pl": -3.203045911999358,
     "isnew": false
    },
    {
@@ -218279,9 +214482,9 @@
     "acct": "bot",
     "setup": "F",
     "before": 317.17999267578125,
-    "after": 322.6600036621094,
+    "after": 345.7200012207031,
     "before_pl": -14.5528036972572,
-    "after_pl": -13.076507634130019,
+    "after_pl": -6.864223809077819,
     "isnew": false
    },
    {
@@ -218292,9 +214495,9 @@
     "acct": "paper",
     "setup": "C",
     "before": 161.97000122070312,
-    "after": 151.9600067138672,
+    "after": 154.1300048828125,
     "before_pl": -11.766627869094549,
-    "after_pl": -17.219585600115927,
+    "after_pl": -16.03747623096775,
     "isnew": false
    },
    {
@@ -218305,9 +214508,35 @@
     "acct": "paper",
     "setup": "D",
     "before": 173.52000427246094,
-    "after": 166.35000610351562,
+    "after": 165.8699951171875,
     "before_pl": -16.141501898095424,
-    "after_pl": -19.60660830102666,
+    "after_pl": -19.838587320129754,
+    "isnew": false
+   },
+   {
+    "sym": "MU",
+    "kind": "shares",
+    "strike": "",
+    "dte": null,
+    "acct": "bot",
+    "setup": "F",
+    "before": 727.0800170898438,
+    "after": 753.4550170898438,
+    "before_pl": -26.70564343852382,
+    "after_pl": -24.046873277233495,
+    "isnew": false
+   },
+   {
+    "sym": "MU",
+    "kind": "shares",
+    "strike": "",
+    "dte": null,
+    "acct": "paper",
+    "setup": "F",
+    "before": 727.0800170898438,
+    "after": 753.4550170898438,
+    "before_pl": -27.31089745767663,
+    "after_pl": -24.674083029427972,
     "isnew": false
    },
    {
@@ -218318,48 +214547,9 @@
     "acct": "paper",
     "setup": "E",
     "before": 57.97999954223633,
-    "after": 59.9900016784668,
+    "after": 60.724998474121094,
     "before_pl": -29.865731774239357,
-    "after_pl": -27.434375615741146,
-    "isnew": false
-   },
-   {
-    "sym": "MU",
-    "kind": "shares",
-    "strike": "",
-    "dte": null,
-    "acct": "bot",
-    "setup": "F",
-    "before": 727.0800170898438,
-    "after": 709.77001953125,
-    "before_pl": -26.70564343852382,
-    "after_pl": -28.450602869833673,
-    "isnew": false
-   },
-   {
-    "sym": "MU",
-    "kind": "shares",
-    "strike": "",
-    "dte": null,
-    "acct": "paper",
-    "setup": "F",
-    "before": 727.0800170898438,
-    "after": 709.77001953125,
-    "before_pl": -27.31089745767663,
-    "after_pl": -29.04144727058465,
-    "isnew": false
-   },
-   {
-    "sym": "BE",
-    "kind": "shares",
-    "strike": "",
-    "dte": null,
-    "acct": "paper-auto",
-    "setup": "F",
-    "before": 215.50999450683594,
-    "after": 179.66000366210938,
-    "before_pl": -21.638428293638302,
-    "after_pl": -34.6738405708278,
+    "after_pl": -26.54530243846487,
     "isnew": false
    },
    {
@@ -218370,9 +214560,22 @@
     "acct": "bot",
     "setup": "F",
     "before": 355.1700134277344,
-    "after": 301.6700134277344,
+    "after": 305.7049865722656,
     "before_pl": -23.429985247874452,
-    "after_pl": -34.96388629347109,
+    "after_pl": -34.09399879869234,
+    "isnew": false
+   },
+   {
+    "sym": "BE",
+    "kind": "shares",
+    "strike": "",
+    "dte": null,
+    "acct": "paper-auto",
+    "setup": "F",
+    "before": 215.50999450683594,
+    "after": 176.7100067138672,
+    "before_pl": -21.638428293638302,
+    "after_pl": -35.74648872305025,
     "isnew": false
    },
    {
@@ -218383,9 +214586,9 @@
     "acct": "paper",
     "setup": "F",
     "before": 215.50999450683594,
-    "after": 179.66000366210938,
+    "after": 176.7100067138672,
     "before_pl": -22.260300661266896,
-    "after_pl": -35.19226474925714,
+    "after_pl": -36.25640043508146,
     "isnew": false
    },
    {
@@ -218396,35 +214599,9 @@
     "acct": "paper",
     "setup": "F",
     "before": 69.05999755859375,
-    "after": 67.5,
+    "after": 68.08000183105469,
     "before_pl": -41.145391547133336,
-    "after_pl": -42.47485938298961,
-    "isnew": false
-   },
-   {
-    "sym": "NOW",
-    "kind": "shares",
-    "strike": "",
-    "dte": null,
-    "acct": "paper-auto",
-    "setup": "F",
-    "before": 84.45999908447266,
-    "after": 79.08000183105469,
-    "before_pl": -39.93742064822027,
-    "after_pl": -43.76333250529464,
-    "isnew": false
-   },
-   {
-    "sym": "NOW",
-    "kind": "shares",
-    "strike": "",
-    "dte": null,
-    "acct": "paper",
-    "setup": "F",
-    "before": 84.45999908447266,
-    "after": 79.08000183105469,
-    "before_pl": -40.20954333535845,
-    "after_pl": -44.01812131455848,
+    "after_pl": -41.980567725366726,
     "isnew": false
    },
    {
@@ -218435,9 +214612,35 @@
     "acct": "paper-auto",
     "setup": "F",
     "before": 69.05999755859375,
-    "after": 67.5,
+    "after": 68.08000183105469,
     "before_pl": -43.55998891909631,
-    "after_pl": -44.83491337038248,
+    "after_pl": -44.36090075919034,
+    "isnew": false
+   },
+   {
+    "sym": "NOW",
+    "kind": "shares",
+    "strike": "",
+    "dte": null,
+    "acct": "paper-auto",
+    "setup": "F",
+    "before": 84.45999908447266,
+    "after": 77.79979705810547,
+    "before_pl": -39.93742064822027,
+    "after_pl": -44.67373271362148,
+    "isnew": false
+   },
+   {
+    "sym": "NOW",
+    "kind": "shares",
+    "strike": "",
+    "dte": null,
+    "acct": "paper",
+    "setup": "F",
+    "before": 84.45999908447266,
+    "after": 77.79979705810547,
+    "before_pl": -40.20954333535845,
+    "after_pl": -44.924396815725984,
     "isnew": false
    },
    {
@@ -218448,9 +214651,9 @@
     "acct": "bot-leaps",
     "setup": "F",
     "before": 16.025,
-    "after": 13.875,
+    "after": 14.075,
     "before_pl": -67.95,
-    "after_pl": -72.24999999999999,
+    "after_pl": -71.85000000000001,
     "isnew": false
    },
    {
@@ -218461,9 +214664,9 @@
     "acct": "bot-leaps",
     "setup": "F",
     "before": 14.985,
-    "after": 13.105,
+    "after": 12.575,
     "before_pl": -68.28571428571428,
-    "after_pl": -72.26455026455027,
+    "after_pl": -73.3862433862434,
     "isnew": false
    },
    {
@@ -218474,9 +214677,9 @@
     "acct": "big",
     "setup": "E",
     "before": 8.435,
-    "after": 2.9699999999999998,
+    "after": 2.9,
     "before_pl": -77.71466314398943,
-    "after_pl": -92.15323645970938,
+    "after_pl": -92.33817701453104,
     "isnew": false
    },
    {
@@ -218487,15 +214690,15 @@
     "acct": "small",
     "setup": "F",
     "before": 2.135562216099345,
-    "after": 0.0,
+    "after": 0.24435463528698897,
     "before_pl": -64.10819804875051,
-    "after_pl": -100.0,
+    "after_pl": -95.89319940694136,
     "isnew": false
    }
   ],
   "gone": [],
   "notes": [
-   "SG is up 93.9% on a trade that broke a rule going in. A good outcome is not a good decision.",
+   "SG is up 96.7% on a trade that broke a rule going in. A good outcome is not a good decision.",
    "2 calls under 21 days: WDAY 7d, NOW 7d. The rule cannot undo a position you already own \u2014 it only says do not add another.",
    "3 closed real trades is a tally, not a track record. Until there are more, the deposits are what move the account."
   ],
