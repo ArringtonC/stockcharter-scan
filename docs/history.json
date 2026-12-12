@@ -2175,5 +2175,26 @@
    "NOW",
    "HAL"
   ]
+ },
+ {
+  "date": "2026-12-12",
+  "vix": 23.25,
+  "regime": "ELEVATED",
+  "vix_fires": false,
+  "F": [],
+  "D": [
+   "IBM",
+   "META",
+   "SHOP",
+   "SG",
+   "PANW",
+   "U"
+  ],
+  "C": [],
+  "S": [
+   "CRM",
+   "NOW",
+   "HAL"
+  ]
  }
 ]
